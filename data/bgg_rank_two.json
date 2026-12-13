@@ -1,0 +1,246 @@
+{
+  "convention": "s=s_alpha, t=s_beta; alpha short in B2 and G2; pairs are simple-root coordinates of w(rho)-rho. Educational examples, not new center certificates.",
+  "examples": [
+    {
+      "type": "A2",
+      "q": 1,
+      "N": 3,
+      "rho_twice": [
+        2,
+        2
+      ],
+      "terms": [
+        {
+          "length": 0,
+          "word": "e",
+          "weight": [
+            0,
+            0
+          ]
+        },
+        {
+          "length": 1,
+          "word": "s",
+          "weight": [
+            -1,
+            0
+          ]
+        },
+        {
+          "length": 1,
+          "word": "t",
+          "weight": [
+            0,
+            -1
+          ]
+        },
+        {
+          "length": 2,
+          "word": "st",
+          "weight": [
+            -2,
+            -1
+          ]
+        },
+        {
+          "length": 2,
+          "word": "ts",
+          "weight": [
+            -1,
+            -2
+          ]
+        },
+        {
+          "length": 3,
+          "word": "sts",
+          "weight": [
+            -2,
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "B2",
+      "q": 2,
+      "N": 4,
+      "rho_twice": [
+        4,
+        3
+      ],
+      "terms": [
+        {
+          "length": 0,
+          "word": "e",
+          "weight": [
+            0,
+            0
+          ]
+        },
+        {
+          "length": 1,
+          "word": "s",
+          "weight": [
+            -1,
+            0
+          ]
+        },
+        {
+          "length": 1,
+          "word": "t",
+          "weight": [
+            0,
+            -1
+          ]
+        },
+        {
+          "length": 2,
+          "word": "st",
+          "weight": [
+            -3,
+            -1
+          ]
+        },
+        {
+          "length": 2,
+          "word": "ts",
+          "weight": [
+            -1,
+            -2
+          ]
+        },
+        {
+          "length": 3,
+          "word": "sts",
+          "weight": [
+            -4,
+            -2
+          ]
+        },
+        {
+          "length": 3,
+          "word": "tst",
+          "weight": [
+            -3,
+            -3
+          ]
+        },
+        {
+          "length": 4,
+          "word": "stst",
+          "weight": [
+            -4,
+            -3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "G2",
+      "q": 3,
+      "N": 6,
+      "rho_twice": [
+        10,
+        6
+      ],
+      "terms": [
+        {
+          "length": 0,
+          "word": "e",
+          "weight": [
+            0,
+            0
+          ]
+        },
+        {
+          "length": 1,
+          "word": "s",
+          "weight": [
+            -1,
+            0
+          ]
+        },
+        {
+          "length": 1,
+          "word": "t",
+          "weight": [
+            0,
+            -1
+          ]
+        },
+        {
+          "length": 2,
+          "word": "st",
+          "weight": [
+            -4,
+            -1
+          ]
+        },
+        {
+          "length": 2,
+          "word": "ts",
+          "weight": [
+            -1,
+            -2
+          ]
+        },
+        {
+          "length": 3,
+          "word": "sts",
+          "weight": [
+            -6,
+            -2
+          ]
+        },
+        {
+          "length": 3,
+          "word": "tst",
+          "weight": [
+            -4,
+            -4
+          ]
+        },
+        {
+          "length": 4,
+          "word": "stst",
+          "weight": [
+            -9,
+            -4
+          ]
+        },
+        {
+          "length": 4,
+          "word": "tsts",
+          "weight": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "length": 5,
+          "word": "ststs",
+          "weight": [
+            -10,
+            -5
+          ]
+        },
+        {
+          "length": 5,
+          "word": "tstst",
+          "weight": [
+            -9,
+            -6
+          ]
+        },
+        {
+          "length": 6,
+          "word": "ststst",
+          "weight": [
+            -10,
+            -6
+          ]
+        }
+      ]
+    }
+  ]
+}

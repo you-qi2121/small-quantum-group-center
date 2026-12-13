@@ -1,6 +1,6 @@
 # Small Quantum Group Center Atlas
 
-Four-page research website and downloadable catalog of the G-structure on
+Five-page research website and downloadable catalog of the G-structure on
 the center of the principal block, together with singular blocks and other types.
 
 Open `index.html` directly, or run `python -m http.server 8000` and visit
@@ -12,6 +12,7 @@ http://localhost:8000. The website needs no build step or external service.
 1. Type A principal blocks (sl_m, m=2,...,7): `type-a.html`
 2. Type A singular blocks: `singular.html`
 3. Other Lie types: `other-types.html`
+4. References and computation methods: `references.html`
 
 ## Code and verification
 

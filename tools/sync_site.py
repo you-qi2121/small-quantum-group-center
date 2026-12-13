@@ -41,7 +41,7 @@ def main():
     if stage.exists():
         raise SystemExit('_site already exists. Choose a clean checkout for a new staged build.')
     stage.mkdir()
-    for name in ['index.html', 'type-a.html', 'singular.html', 'other-types.html',
+    for name in ['index.html', 'type-a.html', 'singular.html', 'other-types.html', 'references.html',
                  '.nojekyll', 'README.md', 'PROVENANCE.md', 'VALIDATION.md', 'requirements.txt']:
         shutil.copy2(ROOT / name, stage / name)
     for name in ['assets', 'data', 'downloads']:

@@ -42,7 +42,7 @@ class Links(HTMLParser):
             assert p.is_file(),str(p)
     def handle_endtag(self,tag):
         if tag=='article':self.in_record=False
-for name in ['index','type-a','singular','other-types']:Links().feed((ROOT/f'{name}.html').read_text(encoding='utf-8'))
+for name in ['index','type-a','singular','other-types','references']:Links().feed((ROOT/f'{name}.html').read_text(encoding='utf-8'))
 for m in range(2,8):
     with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:
         assert z.testzip() is None
@@ -67,5 +67,5 @@ for m in (6,7):
         assert hashlib.sha256(p.read_bytes()).hexdigest()==digest,name
     with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:
         assert f'packages/flag_induction/verify_sl{m}_flag_induction.py' in z.namelist()
-print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, four pages, six ZIP archives, {len(inv)} original-file hashes.')
+print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, five pages, six ZIP archives, {len(inv)} original-file hashes.')
 print(f'PASS: {len(flag["files"])} flag-archive hashes and both rerun certificate bindings.')

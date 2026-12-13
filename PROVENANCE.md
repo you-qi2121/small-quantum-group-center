@@ -1,5 +1,9 @@
 # Sources and attribution
 
+- Bezrukavnikov–Lachowska, *The small quantum group and the Springer resolution*, https://arxiv.org/abs/math/0609819
+- Hemelsoet–Voorhaar, *A computer algorithm for the BGG resolution*, https://arxiv.org/abs/1911.00871
+- Rank-two educational tables: dot orbits computed directly using the reflection formulas on the methods page. The displayed diamond maps are obtained by expanding the Serre relation.
+
 - Bezrukavnikov, Boixeda Alvarez, Shan and Vasserot, *A geometric realization of the center of the small quantum group*, https://arxiv.org/abs/2205.05951
 - Boixeda Alvarez and Losev, *Affine Springer Fibers, Procesi bundles, and Cherednik algebras*, https://arxiv.org/abs/2104.09543
 
