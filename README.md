@@ -43,6 +43,27 @@ JSON is canonical; CSV and SQLite are portable exports. Null means unknown.
 See `data/README.md` for grading and highest-weight conventions.
 Run `python tools/validate.py` for data, source inventory, and link checks.
 
+## Automatic synchronization
+
+The atlas repository is the source of record. Every push to `main` triggers
+`.github/workflows/publish.yml`. It regenerates CSV and SQLite from
+`data/centers.json`, builds the pages and all six downloads, checks their
+consistency and original source hashes, and reruns the recovered sl6 b=2 stored
+witness checker. Only a successful build is deployed to GitHub Pages; a failed
+build leaves the previous website live. Pull requests run the checks without
+publishing. The workflow can also be started manually in GitHub Actions.
+
+Add new results, source references, verifier code and certificates to this
+repository, update `data/centers.json` and its `snapshot_date`, then push.
+The build does not fetch results from other chats or local folders and does not
+upgrade evidence labels automatically. New mathematical claims need their own
+explicit verification checks before being labeled locally reproduced.
+
+In a clean checkout, run `python tools/sync_site.py --check-certificates` to
+reproduce the publication build. It stages the website in `_site` and records
+the source commit, catalog hash and check scope in `data/build-status.json` on
+the deployed site. That build report does not certify every result in the atlas.
+
 ## Acknowledgments
 
 We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).

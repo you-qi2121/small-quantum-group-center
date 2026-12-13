@@ -1,7 +1,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
-import hashlib,json,sqlite3,zipfile
+import csv,hashlib,json,sqlite3,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 records=json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))['records']
 assert len({r['id'] for r in records})==len(records)
@@ -13,7 +13,15 @@ for r in records:
         assert 0<=r['invariant_dimension']<=r['dimension'],r['id']
     if r['status']=='Partial computation':assert r['dimension'] is None
     if r['m'] and r['block']=='Principal':assert r['dimension']==(r['m']+1)**(r['m']-1)
-with sqlite3.connect(ROOT/'data/centers.sqlite') as db:assert db.execute('SELECT COUNT(*) FROM centers').fetchone()[0]==len(records)
+with sqlite3.connect(ROOT/'data/centers.sqlite') as db:
+    actual=db.execute('SELECT id, lie_type, m, block, dimension, invariant_dimension, status, record_json FROM centers ORDER BY id').fetchall()
+    expected=[(r['id'],r['lie_type'],r['m'],r['block'],r['dimension'],r['invariant_dimension'],r['status'],r) for r in sorted(records,key=lambda r:r['id'])]
+    assert [(*row[:-1],json.loads(row[-1])) for row in actual]==expected,'SQLite differs from canonical JSON'
+with (ROOT/'data/centers.csv').open(newline='',encoding='utf-8') as f:
+    reader=csv.DictReader(f)
+    actual=list(reader)
+    expected=[{key:'' if r[key] is None else str(r[key]) for key in reader.fieldnames} for r in records]
+    assert actual==expected,'CSV differs from canonical JSON'
 class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):
         for k,v in attrs:
@@ -28,6 +36,8 @@ for m in range(2,8):
         assert z.testzip() is None
         assert f'packages/sl{m}/__main__.py' in z.namelist()
         assert 'packages/common/cli.py' in z.namelist()
+        for name in z.namelist():
+            assert z.read(name)==(ROOT/name).read_bytes(),f'Stale ZIP member: sl{m}/{name}'
 inv=json.loads((ROOT/'data/code_inventory.json').read_text())
 for entry in inv:
     paths=[ROOT/'packages/legacy'/entry['file'],ROOT/'archive/b2'/entry['file']]
