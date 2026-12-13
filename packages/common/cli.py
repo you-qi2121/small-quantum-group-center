@@ -17,11 +17,13 @@ def main(m):
             else: print(r['id'],'no complete bigraded table bundled')
         return
     scripts=sorted((ROOT/'legacy').glob('*.py'))
-    applicable=[p for p in scripts if f'sl{m}' in p.name or p.name.startswith(('typeA_','audit_','uniform_','verify_typeA'))]
+    applicable=[p for p in scripts if f'sl{m}' in p.name or p.name=='typeA_support_audit.py' or (m==6 and p.name=='verify_typeA_center_bgg.py')]
     if args.command=='list-code':
         print('\n'.join(p.name for p in applicable));return
     selected=next((p for p in applicable if p.name==args.script),None)
     if selected is None:parser.error('Choose a script from list-code with --script NAME')
+    if any(x=='--n' or x.startswith('--n=') for x in extra):parser.error('The package fixes m; choose another rank package instead of --n')
+    if selected.name=='typeA_support_audit.py':extra.extend(['--n',str(m),'--output',f'sl{m}_support_audit.json'])
     out=args.output.resolve()
     if out.exists():parser.error('Output directory already exists; choose a new directory to preserve prior results')
     shutil.copytree(ROOT/'legacy',out)
