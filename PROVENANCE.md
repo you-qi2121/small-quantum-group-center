@@ -14,4 +14,4 @@ Published table import is distinct from rerunning the original algorithm.
 
 ## Acknowledgments
 
-We gratefully acknowledge the support of Simons Collaboration-Johns Hopkins University Research provided by OpenAI.
+We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).

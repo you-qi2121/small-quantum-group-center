@@ -9,8 +9,8 @@ http://localhost:8000. The website needs no build step or external service.
 ## Pages
 
 0. Introduction: `index.html`
-1. Type A sl_m, m=2,...,7: `type-a.html`
-2. Singular blocks in type A: `singular.html`
+1. Type A principal blocks (sl_m, m=2,...,7): `type-a.html`
+2. Type A singular blocks: `singular.html`
 3. Other Lie types: `other-types.html`
 
 ## Code and verification
@@ -45,4 +45,4 @@ Run `python tools/validate.py` for data, source inventory, and link checks.
 
 ## Acknowledgments
 
-We gratefully acknowledge the support of Simons Collaboration-Johns Hopkins University Research provided by OpenAI.
+We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).
