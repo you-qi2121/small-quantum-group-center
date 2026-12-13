@@ -1,7 +1,7 @@
 # Sources and attribution
 
-- [BBASV] Roman Bezrukavnikov, Pablo Boixeda Alvarez, Peng Shan and Eric Vasserot, *A geometric realization of the center of the small quantum group*, https://arxiv.org/abs/2205.05951
-- [BA–Losev] Pablo Boixeda Alvarez and Ivan Losev, *Affine Springer Fibers, Procesi bundles, and Cherednik algebras*, https://arxiv.org/abs/2104.09543
+- Bezrukavnikov, Boixeda Alvarez, Shan and Vasserot, *A geometric realization of the center of the small quantum group*, https://arxiv.org/abs/2205.05951
+- Boixeda Alvarez and Losev, *Affine Springer Fibers, Procesi bundles, and Cherednik algebras*, https://arxiv.org/abs/2104.09543
 
 - Anna Lachowska and You Qi, *The center of small quantum groups I: the principal block in type A*, https://arxiv.org/abs/1604.07380
 - Anna Lachowska and You Qi, *The center of small quantum groups II: singular blocks*, https://arxiv.org/abs/1703.02457

@@ -33,8 +33,8 @@ def card(r):
 <div class="metrics"><div><span>Center dimension</span><strong>{fmt(r['dimension'])}</strong></div><div><span>G-invariant dimension</span><strong>{fmt(r['invariant_dimension'])}</strong></div><div><span>G-action</span><strong class="action">{esc(r['g_action'])}</strong></div></div>
 <details><summary>Explore bigrading &amp; evidence <span>＋</span></summary>{table(r)}{representation(r)}<p class="muted">{esc(r['local_verification'])}</p><p class="muted">{esc(r['assumptions'])}</p><p class="source">{esc(r['source'])}<br>{src}</p></details></article>'''
 def refs():return '''<section class="references" id="references"><h2>Research foundations</h2>
-<a href="https://arxiv.org/abs/2205.05951">BBASV — Roman Bezrukavnikov, Pablo Boixeda Alvarez, Peng Shan and Eric Vasserot <span>A geometric realization of the center of the small quantum group ↗</span></a>
-<a href="https://arxiv.org/abs/2104.09543">BA–Losev — Pablo Boixeda Alvarez and Ivan Losev <span>Affine Springer Fibers, Procesi bundles, and Cherednik algebras ↗</span></a>
+<a href="https://arxiv.org/abs/2205.05951">Bezrukavnikov, Boixeda Alvarez, Shan and Vasserot <span>A geometric realization of the center of the small quantum group ↗</span></a>
+<a href="https://arxiv.org/abs/2104.09543">Boixeda Alvarez and Losev <span>Affine Springer Fibers, Procesi bundles, and Cherednik algebras ↗</span></a>
 <a href="https://arxiv.org/abs/1604.07380">Lachowska–Qi I <span>Principal block in type A ↗</span></a>
 <a href="https://arxiv.org/abs/1703.02457">Lachowska–Qi II <span>Singular blocks ↗</span></a>
 <a href="https://arxiv.org/abs/1912.08783">Lachowska–Qi <span>Derived center and the g-action ↗</span></a>
