@@ -1,0 +1,11 @@
+Flag-induction positive-Hochschild BGG certificate: PASS
+2/2 cases; both adjacent original-matrix minors checked modulo 1000003.
+Rational ranks are exact because the two lower bounds sum to the middle dimension.
+No inference of incoming rank from negative-Hochschild exactness is used.
+
+n  r  s  Cprev  Cmiddle  Cnext  rank_in  rank_out
+4 3 3 6 3 0 3 0
+4 3 4 26 4 0 4 0
+
+Independent minor check elapsed seconds: 0.125
+Completeness of the cases must also be checked by the flag-support iteration.

@@ -1,0 +1,237 @@
+{
+  "n": 4,
+  "F_bidegree": [
+    3,
+    4
+  ],
+  "Hochschild_degree": 2,
+  "F_cohomology_degree": 5,
+  "a": 3,
+  "b": 4,
+  "E_cohomology_degree": 1,
+  "highest_weight_e": [
+    2,
+    0,
+    0,
+    -2
+  ],
+  "prime": 1000003,
+  "E_chain_dimensions": {
+    "1": 4,
+    "2": 26,
+    "3": 18
+  },
+  "F_adjacent_dimensions": [
+    26,
+    4,
+    0
+  ],
+  "F_adjacent_ranks": [
+    4,
+    0
+  ],
+  "differentials": {
+    "0": {
+      "shape": [
+        4,
+        0
+      ],
+      "rank_mod_p": 0,
+      "nonzero_entries": 0,
+      "sha256_int64_little_endian": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rank_witness_pivots": []
+    },
+    "1": {
+      "shape": [
+        26,
+        4
+      ],
+      "rank_mod_p": 4,
+      "nonzero_entries": 26,
+      "sha256_int64_little_endian": "7b082cf5ddc36e42be2ef0f5534c5ee363e31985ff60ec77a86b8431d2e317e0",
+      "rank_witness_pivots": [
+        {
+          "row": 5,
+          "column": 0,
+          "elimination_pivot": 999999
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "elimination_pivot": 4
+        },
+        {
+          "row": 12,
+          "column": 2,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 16,
+          "column": 3,
+          "elimination_pivot": 999999
+        }
+      ]
+    }
+  },
+  "composition_zero_mod_p": true,
+  "target_cohomology_dimension_mod_p": 0,
+  "characteristic_zero_vanishing_certified": true,
+  "rank_justification": "Both actual adjacent matrices computed; modular ranks are rational lower bounds. Rational d^2=0 follows from audited BGG maps acting on the integral B-module.",
+  "operator_cache_file": "audit_bgg_block_validation/A3_2theta_block.jsonl",
+  "operator_cache_sha256": "6552bd1127d01a095d1981a1108f349daa60fce844a5bb49de567cb793f47716",
+  "rational_operator_audit_file": "audit_bgg_block_validation/A3_2theta_block.audit.json",
+  "rational_operator_audit_sha256": "171a8ac55cee7b72e10a72f37a3ac9c71e7291b26b2ed2eea4c61ffb92611977",
+  "used_edges": 6,
+  "coefficient_denominators_used": [
+    1
+  ],
+  "sign_system": {
+    "equations": 63,
+    "rank": 35,
+    "variables": 58,
+    "free": 23
+  },
+  "vertices": {
+    "0": [],
+    "1": [
+      {
+        "permutation": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "weight": [
+          2,
+          0,
+          -3,
+          1
+        ],
+        "dimension": 2,
+        "offset": 0
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "weight": [
+          -1,
+          3,
+          0,
+          -2
+        ],
+        "dimension": 2,
+        "offset": 2
+      }
+    ],
+    "2": [
+      {
+        "permutation": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "weight": [
+          2,
+          -4,
+          1,
+          1
+        ],
+        "dimension": 5,
+        "offset": 0
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "weight": [
+          2,
+          -1,
+          -3,
+          2
+        ],
+        "dimension": 5,
+        "offset": 5
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "weight": [
+          -1,
+          3,
+          -3,
+          1
+        ],
+        "dimension": 6,
+        "offset": 10
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "weight": [
+          -2,
+          3,
+          1,
+          -2
+        ],
+        "dimension": 5,
+        "offset": 16
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "weight": [
+          -1,
+          -1,
+          4,
+          -2
+        ],
+        "dimension": 5,
+        "offset": 21
+      }
+    ]
+  },
+  "source_sha256": {
+    "verify_flag_positive_hh.py": "28454ff69ca1a46c254295b8c159ad1af70b91e15370215ab85447ffc2f6c055",
+    "typeA_normal_form.py": "9bc51fdf21fbec04cce389b6b6471f3e74e85fb50cda22b80f95723679482f37",
+    "typeA_streaming_normal_form.py": "3bdc20e12b7043fdec257156c0a47c5d7eff41e5f32d541d4e58e911ba9b9f25",
+    "typeA_support_audit.py": "1e1a1d6ed1e81aa136bd809bf3db867a52f36abb69da962475b2e407427bf664",
+    "typeA_bgg_maps.py": "1dd620eaf3695be4f3b6b838139388694b9ab04a641f9e40c1b1bc895d9b5338",
+    "typeA_bgg_certificate.py": "85f211246aa6049923e38e75627d789e4861e45e5a26540f54d3f8135489dc98",
+    "verify_sl6_adjoint_b2.py": "04fc58fa3e950ae30f18b48d47afcf3484f80bf8508aae2bb70ee536d3950e33"
+  },
+  "seconds": 0.011,
+  "cache_statistics": {
+    "basis_cache_budget": 1000000,
+    "weight_space_cache_budget": 512,
+    "maximum_cached_basis_vectors": 200,
+    "weight_space_cache_hits": 67,
+    "weight_space_cache_misses": 18,
+    "weight_space_cache_evictions": 0,
+    "basis_action_cache_hits": 16,
+    "basis_action_cache_misses": 81,
+    "basis_action_cache_size": 81,
+    "basis_action_cache_budget": 100000
+  },
+  "matches_note_dimensions": true,
+  "matches_note_ranks": true
+}

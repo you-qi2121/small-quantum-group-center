@@ -10,8 +10,11 @@
   23 positive-size nonzero minors passed; complete b=2 support was audited
   for a=2,...,15. This checks saved finite-field witnesses and recorded
   rational-map provenance, not a fresh reconstruction of all rational maps.
-- The full flag-induction archive for SL6/SL7 is missing. Its full proof
-  verifiers were not run. The b=3 checker and SL7 support computation were
-  not rerun during this website assembly.
+- The recovered flag archive has 149 unchanged computational files. Both sl6/sl7
+  flag-induction verifiers passed (2 and 13 matrix inputs respectively).
+  Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.
+- The earlier b=3 checker and standalone SL7 support script were not rerun.
+- G-invariance retains the stated geometric premises; total dimensions also
+  use the manuscript invariant-center formula.
 
 To repeat catalog validation: `python tools/validate.py`.

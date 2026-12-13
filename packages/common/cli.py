@@ -3,9 +3,18 @@ import argparse,json,pathlib,shutil,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main(m):
     parser=argparse.ArgumentParser(description=f"SL{m} center data and recovered computations")
-    parser.add_argument('command',choices=['data','check-table','list-code','run'],nargs='?',default='data')
+    parser.add_argument('command',choices=['data','check-table','list-code','run','verify-flag'],nargs='?',default='data')
     parser.add_argument('--script');parser.add_argument('--output',type=pathlib.Path,default=pathlib.Path(f'run-sl{m}'))
     args,extra=parser.parse_known_args()
+    if args.command=='verify-flag':
+        if m not in (6,7):parser.error('Flag-induction entry points are provided for sl6 and sl7')
+        if extra or args.script:parser.error('verify-flag accepts only --output')
+        out=args.output.resolve()
+        if out.exists():parser.error('Output directory already exists; choose a new directory')
+        shutil.copytree(ROOT/'flag_induction',out)
+        subprocess.run([sys.executable,str(ROOT/'common/flag_runner.py'),
+                        str(out/f'verify_sl{m}_flag_induction.py')],cwd=out,check=True)
+        return
     data=json.loads((ROOT.parent/'data/centers.json').read_text(encoding='utf-8'))['records']
     rows=[r for r in data if r['m']==m]
     if args.command=='data': print(json.dumps(rows,indent=2,ensure_ascii=False));return

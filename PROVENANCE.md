@@ -10,7 +10,8 @@
 - Nicolas Hemelsoet, Oscar Kivinen and Anna Lachowska, *On the affine Springer fibers inside the invariant center of the small quantum group*, https://arxiv.org/abs/2205.09700 (context; conjectural identifications are not used as computed data).
 - Hemelsoet–Voorhaar source repository: https://github.com/RikVoorhaar/bgg-cohomology/tree/685452dddd7665b171b0f4274f4fac01b9294df0
 - Project archives: typeA_center_b2_complete_2026-12-13.zip and typeA_center_b3_complete_2026-12-13.zip, downloaded from the user's Prove Type A Equality chat.
-- Full sl6/sl7 results: final report in that chat, dated 2026-12-13; full flag-induction bundle still missing.
+- Full sl6/sl7 computational certificates: recovered typeA_flag_induction_verified_2026-12-13.zip from that chat; 149 original files and archive hash listed in data/flag_inventory.json. Both verifiers rerun successfully.
+- Website logo: user-supplied Gemini_Generated_Image_ot69jdot69jdot69.jpeg, preserved unchanged in assets/atlas-logo.jpeg.
 
 Upstream numeric data, representation tables and source TeX are retained with attribution.
 Published table import is distinct from rerunning the original algorithm.

@@ -1,0 +1,2 @@
+case_dimensions 3 5 [20, 15, 0] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 4928, "full_fiber_dimension": 4406640}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s5.json [15, 0] seconds 0.334

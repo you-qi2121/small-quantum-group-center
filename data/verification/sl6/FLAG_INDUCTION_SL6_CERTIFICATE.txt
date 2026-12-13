@@ -1,0 +1,6 @@
+SL6 flag-induction certificate: PASS
+Only two positive-Hochschild BGG inputs at rank four are required.
+Matrices in the F convention: 3 by 6, rank 3; 4 by 26, rank 4.
+The following differentials have zero target.
+No rank-five BGG input is used.
+Pieri pair counts: [22, 139, 186, 86, 1]

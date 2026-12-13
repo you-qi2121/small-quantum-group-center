@@ -1,0 +1,8 @@
+positive-HH case 4 3 3 a,b,q 3 3 2 dimensions [0, 3, 6]
+rank D 1 0 seconds 0.007
+rank D 2 3 seconds 0.008
+RESULT 4 3 3 F ranks [3, 0] defect 0
+positive-HH case 4 3 4 a,b,q 3 4 1 dimensions [0, 4, 26]
+rank D 0 0 seconds 0.006
+rank D 1 4 seconds 0.01
+RESULT 4 3 4 F ranks [4, 0] defect 0

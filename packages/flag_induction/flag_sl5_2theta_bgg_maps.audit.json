@@ -1,0 +1,25 @@
+{
+  "n": 5,
+  "lambda_e_coordinates": [
+    2,
+    0,
+    0,
+    0,
+    -2
+  ],
+  "prime": 1000003,
+  "maps_checked": 444,
+  "available_maps": 444,
+  "total_edges": 444,
+  "completed_diamonds_checked": 778,
+  "incomplete_diamonds": 0,
+  "coefficient_denominator_primes": [],
+  "failures": [],
+  "passed": true,
+  "elapsed_seconds": 21.975,
+  "diamond_verification_method": "exact full PBW product expansion over Q",
+  "missing_edges_entire_graph": 0,
+  "requested_minimum_target_length": 1,
+  "missing_requested_edges": 0,
+  "operator_cache_sha256": "05ee33e7ed41dc3dc5429853f33e898edb9f335283abef666f0af1cabce916da"
+}

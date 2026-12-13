@@ -17,12 +17,21 @@ def run(*args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check-certificates', action='store_true',
-                        help='Rerun the recovered sl6 b=2 witness checker; not a full-center proof.')
+                        help='Rerun sl6 b=2 and the sl6/sl7 flag-induction certificates.')
     args = parser.parse_args()
     if args.check_certificates:
         with tempfile.TemporaryDirectory(prefix='atlas-verification-') as tmp:
             run('-m', 'packages.sl6', 'run', '--script', 'certify_sl6_b2.py',
                 '--output', str(Path(tmp) / 'sl6-b2'))
+            for m in (6,7):
+                output=Path(tmp)/f'sl{m}-flag'
+                run('-m', f'packages.sl{m}', 'verify-flag', '--output', str(output))
+                target=ROOT/'data/verification'/f'sl{m}'
+                target.mkdir(parents=True,exist_ok=True)
+                subsidiary='FLAG_SL6_BGG_INPUTS' if m==6 else 'FLAG_POSITIVE_HH_CERTIFICATE'
+                for stem in [f'FLAG_INDUCTION_SL{m}_CERTIFICATE',subsidiary]:
+                    for suffix in ('.json','.txt'):
+                        shutil.copy2(output/(stem+suffix),target/(stem+suffix))
     run('tools/build_exports.py')
     run('tools/build_site.py')
     run('tools/build_downloads.py')
@@ -44,7 +53,9 @@ def main():
         'catalog_sha256': hashlib.sha256((ROOT / 'data/centers.json').read_bytes()).hexdigest(),
         'consistency_checks': 'passed',
         'sl6_b2_stored_witness_check': 'passed' if args.check_certificates else 'not run',
-        'scope': 'Stored sl6 b=2 minors, compositions and support only. Rational-map audit is read from the saved report. No full-center verification is asserted.'
+        'sl6_flag_induction': 'passed' if args.check_certificates else 'not run',
+        'sl7_flag_induction': 'passed' if args.check_certificates else 'not run',
+        'scope': 'SL6/SL7 original matrix minors, stored compositions, source/cache hashes and exhaustive flag support regenerated. Rational PBW audits are read from saved reports, not reconstructed in this workflow. G-invariance uses the stated flag-projection, duality and Hochschild comparison premises; total dimensions additionally use the manuscript invariant-center formula.'
     }
     (stage / 'data/build-status.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print('Validated publication staged in _site.')

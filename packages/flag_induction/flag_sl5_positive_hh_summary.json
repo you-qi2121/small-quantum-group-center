@@ -1,0 +1,236 @@
+{
+  "rows": [
+    {
+      "n": 5,
+      "F_bidegree": [
+        3,
+        4
+      ],
+      "F_adjacent_dimensions": [
+        12,
+        8,
+        0
+      ],
+      "F_adjacent_ranks": [
+        8,
+        0
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 0.072
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        3,
+        5
+      ],
+      "F_adjacent_dimensions": [
+        76,
+        26,
+        4
+      ],
+      "F_adjacent_ranks": [
+        22,
+        4
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 0.264
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        3,
+        6
+      ],
+      "F_adjacent_dimensions": [
+        180,
+        58,
+        5
+      ],
+      "F_adjacent_ranks": [
+        53,
+        5
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 0.566
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        3,
+        7
+      ],
+      "F_adjacent_dimensions": [
+        272,
+        59,
+        4
+      ],
+      "F_adjacent_ranks": [
+        55,
+        4
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 1.169
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        3,
+        8
+      ],
+      "F_adjacent_dimensions": [
+        239,
+        44,
+        4
+      ],
+      "F_adjacent_ranks": [
+        40,
+        4
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 0.636
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        4,
+        4
+      ],
+      "F_adjacent_dimensions": [
+        141,
+        60,
+        10
+      ],
+      "F_adjacent_ranks": [
+        50,
+        10
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 0.431
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        4,
+        5
+      ],
+      "F_adjacent_dimensions": [
+        574,
+        212,
+        24
+      ],
+      "F_adjacent_ranks": [
+        188,
+        24
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 1.838
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        4,
+        6
+      ],
+      "F_adjacent_dimensions": [
+        1326,
+        344,
+        36
+      ],
+      "F_adjacent_ranks": [
+        309,
+        35
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 2.368
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        4,
+        7
+      ],
+      "F_adjacent_dimensions": [
+        1705,
+        366,
+        40
+      ],
+      "F_adjacent_ranks": [
+        326,
+        40
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 1.645
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        5,
+        5
+      ],
+      "F_adjacent_dimensions": [
+        2189,
+        580,
+        66
+      ],
+      "F_adjacent_ranks": [
+        518,
+        62
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 3.57
+    },
+    {
+      "n": 5,
+      "F_bidegree": [
+        5,
+        6
+      ],
+      "F_adjacent_dimensions": [
+        4251,
+        950,
+        112
+      ],
+      "F_adjacent_ranks": [
+        838,
+        112
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 4.49
+    }
+  ],
+  "all_vanish": true
+}

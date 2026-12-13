@@ -28,14 +28,28 @@ have not been modified. `data/upstream` contains pinned Hemelsoet–Voorhaar
 tables with their upstream GPL license. Their software is linked, not relabeled
 as project-authored code. No new license is imposed on the user's original code.
 
-## Evidence gap
+## Recovered flag-induction certificates
 
-The project report establishes full G-invariance for sl6 and sl7, but its later
-`typeA_flag_induction_verified_2026-12-13.zip` was not available through the
-downloadable chat attachments recovered here. The website labels these as
-project-reported verification. The b2/b3 archives are available and bundled.
-Do not promote full-center results to locally reproduced until that archive
-and its complete verifier pass. Higher-rank proposed proofs are not included.
+The computational contents of `typeA_flag_induction_verified_2026-12-13.zip`
+are now in `packages/flag_induction`: 149 files preserved byte-for-byte and
+checked against `data/flag_inventory.json`. Only the accompanying manuscript
+PDF is omitted; the inventory records this omission. The original manifest
+also lists that PDF. Historical partial sl8 files are retained as archive
+context, not as a verified atlas result.
+
+```sh
+python -m packages.sl6 verify-flag --output run-sl6-flag
+python -m packages.sl7 verify-flag --output run-sl7-flag
+```
+
+Both verifiers passed on recovery: two matrix inputs for sl6 and thirteen for
+sl7, plus exhaustive support. Fresh outputs are in `data/verification`.
+Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.
+G-invariance uses the stated flag-projection, duality and Hochschild-comparison
+premises. The totals 16807 and 262144 additionally use the manuscript
+invariant-center formula. Full bigraded tables are not bundled.
+On Windows the runner disables only unavailable peak-memory telemetry;
+GitHub Actions runs the original verifier with native Linux resource telemetry.
 
 ## Data
 
@@ -49,7 +63,7 @@ The atlas repository is the source of record. Every push to `main` triggers
 `.github/workflows/publish.yml`. It regenerates CSV and SQLite from
 `data/centers.json`, builds the pages and all six downloads, checks their
 consistency and original source hashes, and reruns the recovered sl6 b=2 stored
-witness checker. Only a successful build is deployed to GitHub Pages; a failed
+witness checker and both sl6/sl7 flag-induction verifiers. Only a successful build is deployed to GitHub Pages; a failed
 build leaves the previous website live. Pull requests run the checks without
 publishing. The workflow can also be started manually in GitHub Actions.
 

@@ -1,0 +1,217 @@
+{
+  "status": "PASS",
+  "n": 6,
+  "positive_HH_degree": 2,
+  "highest_weight_parameter": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    -2
+  ],
+  "completed_obligations": 9,
+  "all_rank6_obligations": 68,
+  "remaining_obligations": 59,
+  "rank8_center_invariance_claimed": false,
+  "scope": "The r=3, s=5..13, highest-label 2theta part of the conditional M8 list only",
+  "obligations_path": "flag_induction_support_v1_checks.json",
+  "obligations_sha256": "43958c349f80d712fe59c7022ec7264f7394a079cc3d7195fdf670781c5916e3",
+  "source_sha256": {
+    "flag_audit_summarize_n6_r3.py": "1fc5d74ac43e1e3c0bd75712942c53ef9f28565147b7aca4df376cb3ee55f5d8",
+    "flag_audit_positive_F_certificate.py": "56250a3dfc9d3a427b863270e7524b927795a10bda682fb069642d81e8d2740d",
+    "flag_audit_positive_F.py": "fa475ecf0082a45e889150e2a32ef53ae0964f99d550ca0a0b876b5eb63bdcbb"
+  },
+  "all_original_minors_reverified": true,
+  "cases": [
+    {
+      "r": 3,
+      "s": 5,
+      "F_degree": 6,
+      "chain_dimensions": [
+        20,
+        15,
+        0
+      ],
+      "modular_ranks": [
+        15,
+        0
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        735,
+        1
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s5.json",
+      "certificate_sha256": "d6e8831324f1cdd9a655490627439ee05976d4d4e55f5095e3d70ee0f3837465"
+    },
+    {
+      "r": 3,
+      "s": 6,
+      "F_degree": 7,
+      "chain_dimensions": [
+        166,
+        73,
+        10
+      ],
+      "modular_ranks": [
+        63,
+        10
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        893,
+        409
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s6.json",
+      "certificate_sha256": "327ce0314c27247caeeca02f2096f67c4c51afdd09992b6ac473b59f9e05a131"
+    },
+    {
+      "r": 3,
+      "s": 7,
+      "F_degree": 8,
+      "chain_dimensions": [
+        557,
+        227,
+        32
+      ],
+      "modular_ranks": [
+        195,
+        32
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        591,
+        893
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s7.json",
+      "certificate_sha256": "6cd10987b144af151e4c9658ca6a64da6229004fb547db788e43c53044c68a38"
+    },
+    {
+      "r": 3,
+      "s": 8,
+      "F_degree": 9,
+      "chain_dimensions": [
+        1251,
+        450,
+        66
+      ],
+      "modular_ranks": [
+        389,
+        61
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        589,
+        49
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s8.json",
+      "certificate_sha256": "33ee70982b78f5330fbb47ea24b0432a36e4098b7952ba716abb4eb5efc05855"
+    },
+    {
+      "r": 3,
+      "s": 9,
+      "F_degree": 10,
+      "chain_dimensions": [
+        2052,
+        677,
+        108
+      ],
+      "modular_ranks": [
+        575,
+        102
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        588,
+        167
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s9.json",
+      "certificate_sha256": "b4041ecb77230fb3dc6acbccb1c32b370491c39a2468170a670449c4f2f9d664"
+    },
+    {
+      "r": 3,
+      "s": 10,
+      "F_degree": 11,
+      "chain_dimensions": [
+        2609,
+        778,
+        104
+      ],
+      "modular_ranks": [
+        679,
+        99
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        287,
+        432
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s10.json",
+      "certificate_sha256": "d5bdfec834372eb8ae16a93f2d71181e4bb10aa4be37b4d4dcb34f24a179075f"
+    },
+    {
+      "r": 3,
+      "s": 11,
+      "F_degree": 12,
+      "chain_dimensions": [
+        2539,
+        652,
+        82
+      ],
+      "modular_ranks": [
+        574,
+        78
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        287,
+        896
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s11.json",
+      "certificate_sha256": "d79ec3dc8b364617bb72e245a0dd8a92ca65a41a2524065b0215ac279d8661d6"
+    },
+    {
+      "r": 3,
+      "s": 12,
+      "F_degree": 13,
+      "chain_dimensions": [
+        1897,
+        444,
+        56
+      ],
+      "modular_ranks": [
+        392,
+        52
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        1005,
+        609
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s12.json",
+      "certificate_sha256": "bce2bbe049f01a2056843c8882e66024ef3125a093406c65a5b8e2080ed74bf6"
+    },
+    {
+      "r": 3,
+      "s": 13,
+      "F_degree": 14,
+      "chain_dimensions": [
+        1113,
+        232,
+        25
+      ],
+      "modular_ranks": [
+        207,
+        25
+      ],
+      "prime": 1009,
+      "original_minor_determinants_mod_p": [
+        583,
+        14
+      ],
+      "certificate": "flag_audit_sl6_2theta_r3_s13.json",
+      "certificate_sha256": "f4f6ebb74fb6896b0fc86335096f47b7136719d9c19e6d40f0893da567a70fd1"
+    }
+  ]
+}

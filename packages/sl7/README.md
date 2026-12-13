@@ -16,6 +16,8 @@ Use `run --script NAME --output NEW_DIRECTORY` for scripts listed by list-code.
 Runs copy the original sources and data to a new output directory.
 For m=2..5, historical published BGG software is linked in the source records;
 the project archives do not supply a separate original full-center script for every m.
-For m=6, the recovered archive certifies b=2 and b=3 columns. For m=7,
-the recovered script checks support, not full-center equality. The later full
-flag-induction archive must be imported before full proof reproduction is available.
+For m=6 and m=7, the recovered flag-induction archive is available in
+`packages/flag_induction` and included in both rank downloads. Run
+`python -m packages.sl6 verify-flag --output run-sl6-flag` or the sl7 analogue.
+Both certificate verifiers passed; see the root README for verification scope
+and mathematical premises. Older column and support scripts remain available.

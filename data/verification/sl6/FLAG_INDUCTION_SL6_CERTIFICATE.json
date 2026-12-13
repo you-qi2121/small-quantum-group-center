@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "m": 6,
+  "all_zero_degree_constituents_trivial": true,
+  "statement": "z_0=z_0^G for SL6 under the standard root-of-unity hypotheses.",
+  "actual_BGG_inputs": [
+    [
+      4,
+      3,
+      3
+    ],
+    [
+      4,
+      3,
+      4
+    ]
+  ],
+  "uses_rank_five_BGG_input": false,
+  "mathematical_premises": "Flag-projection lemma and duality; published Hochschild/sheaf comparison.",
+  "pair_counts_before_BGG_removal": [
+    22,
+    139,
+    186,
+    86,
+    1
+  ],
+  "Pieri_controls": {
+    "Pieri_dimension_identities_checked": 68,
+    "BWB_insertion_compared_with_full_sort_for_every_nonsingular_case": true,
+    "determinant_twists_handled_by_integer_interlacing": true
+  },
+  "source_sha256": {
+    "verify_sl6_flag_induction.py": "eb79a6da6f6efd913b100ebc39bc4cfe62d72d2118b980c32a650cab78ddb6e3",
+    "certify_flag_positive_hh.py": "7e192a91bd3be9531415abbd3e7e6d78d7a6691a5d743f20cd6d8e1bfc30ebba",
+    "flag_induction_support_v1.py": "b377bd6d0e24a0f1c691a62e39130830a3c986d48ead8ab50b6c216cf417d2b3",
+    "FLAG_SL6_BGG_INPUTS.json": "1dbad6733fd75a0410b237b7e334ad2a1b765c850c0d7e551bda040986249061"
+  },
+  "seconds": 0.25
+}

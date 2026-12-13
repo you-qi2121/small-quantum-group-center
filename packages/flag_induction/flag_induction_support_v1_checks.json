@@ -1,0 +1,3308 @@
+{
+  "version": 1,
+  "support_certificate": "flag_induction_support_v1.json",
+  "support_certificate_sha256": "11686ec8221d87127d5f6919409f5b0a8b817204c0c31ae13d3fd9d1a8ff3bec",
+  "source_sha256": {
+    "flag_induction_support_v1.py": "b377bd6d0e24a0f1c691a62e39130830a3c986d48ead8ab50b6c216cf417d2b3",
+    "type_A_flag_induction_source.txt": "0a0298e637481302d9f899766770a11386773b59a2419dfe5e8cceea6c20b8e0"
+  },
+  "conditional_removal_checks": [
+    {
+      "n": 4,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 3,
+      "F_cohomological_degree": 4,
+      "Serre_dual_E_parameters": {
+        "a": 3,
+        "b": 3,
+        "degree": 2,
+        "polyvector_degree": 6,
+        "fiber_weight": -6
+      }
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 4,
+      "F_cohomological_degree": 5,
+      "Serre_dual_E_parameters": {
+        "a": 3,
+        "b": 4,
+        "degree": 1,
+        "polyvector_degree": 7,
+        "fiber_weight": -6
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 4,
+      "F_cohomological_degree": 5,
+      "Serre_dual_E_parameters": {
+        "a": 7,
+        "b": 4,
+        "degree": 5,
+        "polyvector_degree": 11,
+        "fiber_weight": -14
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 5,
+      "F_cohomological_degree": 6,
+      "Serre_dual_E_parameters": {
+        "a": 7,
+        "b": 5,
+        "degree": 4,
+        "polyvector_degree": 12,
+        "fiber_weight": -14
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 6,
+      "F_cohomological_degree": 7,
+      "Serre_dual_E_parameters": {
+        "a": 7,
+        "b": 6,
+        "degree": 3,
+        "polyvector_degree": 13,
+        "fiber_weight": -14
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 7,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 7,
+        "b": 7,
+        "degree": 2,
+        "polyvector_degree": 14,
+        "fiber_weight": -14
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 8,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 7,
+        "b": 8,
+        "degree": 1,
+        "polyvector_degree": 15,
+        "fiber_weight": -14
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 4,
+      "F_cohomological_degree": 6,
+      "Serre_dual_E_parameters": {
+        "a": 6,
+        "b": 4,
+        "degree": 4,
+        "polyvector_degree": 10,
+        "fiber_weight": -12
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 5,
+      "F_cohomological_degree": 7,
+      "Serre_dual_E_parameters": {
+        "a": 6,
+        "b": 5,
+        "degree": 3,
+        "polyvector_degree": 11,
+        "fiber_weight": -12
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 6,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 6,
+        "b": 6,
+        "degree": 2,
+        "polyvector_degree": 12,
+        "fiber_weight": -12
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 7,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 6,
+        "b": 7,
+        "degree": 1,
+        "polyvector_degree": 13,
+        "fiber_weight": -12
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 5,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 5,
+        "b": 5,
+        "degree": 2,
+        "polyvector_degree": 10,
+        "fiber_weight": -10
+      }
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 6,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 5,
+        "b": 6,
+        "degree": 1,
+        "polyvector_degree": 11,
+        "fiber_weight": -10
+      }
+    }
+  ],
+  "conditional_removal_check_count_up_to_r_s_exchange": 13,
+  "n6_positive_HH_candidates_for_M8": [
+    {
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "condition_indices_a_b": [
+        [
+          1,
+          1
+        ]
+      ],
+      "bidegrees": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "bidegrees_up_to_exchange": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "condition_indices_a_b": [
+        [
+          1,
+          1
+        ]
+      ],
+      "bidegrees": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          4
+        ]
+      ],
+      "bidegrees_up_to_exchange": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "condition_indices_a_b": [
+        [
+          1,
+          1
+        ]
+      ],
+      "bidegrees": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          4
+        ]
+      ],
+      "bidegrees_up_to_exchange": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          7
+        ]
+      ]
+    }
+  ],
+  "n6_positive_HH_checks_for_M8": [
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 5,
+      "F_cohomological_degree": 6,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 5,
+        "degree": 9,
+        "polyvector_degree": 17,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 6,
+      "F_cohomological_degree": 7,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 6,
+        "degree": 8,
+        "polyvector_degree": 18,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 7,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 7,
+        "degree": 7,
+        "polyvector_degree": 19,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 8,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 8,
+        "degree": 6,
+        "polyvector_degree": 20,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 9,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 9,
+        "degree": 5,
+        "polyvector_degree": 21,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 10,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 10,
+        "degree": 4,
+        "polyvector_degree": 22,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 11,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 11,
+        "degree": 3,
+        "polyvector_degree": 23,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 12,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 12,
+        "degree": 2,
+        "polyvector_degree": 24,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 3,
+      "s": 13,
+      "F_cohomological_degree": 14,
+      "Serre_dual_E_parameters": {
+        "a": 12,
+        "b": 13,
+        "degree": 1,
+        "polyvector_degree": 25,
+        "fiber_weight": -24
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 4,
+      "F_cohomological_degree": 6,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 4,
+        "degree": 9,
+        "polyvector_degree": 15,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 5,
+      "F_cohomological_degree": 7,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 5,
+        "degree": 8,
+        "polyvector_degree": 16,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 6,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 6,
+        "degree": 7,
+        "polyvector_degree": 17,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 7,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 7,
+        "degree": 6,
+        "polyvector_degree": 18,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 8,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 8,
+        "degree": 5,
+        "polyvector_degree": 19,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 9,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 9,
+        "degree": 4,
+        "polyvector_degree": 20,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 10,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 10,
+        "degree": 3,
+        "polyvector_degree": 21,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 11,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 11,
+        "degree": 2,
+        "polyvector_degree": 22,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 4,
+      "s": 12,
+      "F_cohomological_degree": 14,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 12,
+        "degree": 1,
+        "polyvector_degree": 23,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 5,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 5,
+        "degree": 7,
+        "polyvector_degree": 15,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 6,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 6,
+        "degree": 6,
+        "polyvector_degree": 16,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 7,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 7,
+        "degree": 5,
+        "polyvector_degree": 17,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 8,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 8,
+        "degree": 4,
+        "polyvector_degree": 18,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 9,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 9,
+        "degree": 3,
+        "polyvector_degree": 19,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 10,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 10,
+        "degree": 2,
+        "polyvector_degree": 20,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 5,
+      "s": 11,
+      "F_cohomological_degree": 14,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 11,
+        "degree": 1,
+        "polyvector_degree": 21,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 6,
+      "s": 6,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 6,
+        "degree": 5,
+        "polyvector_degree": 15,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 6,
+      "s": 7,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 7,
+        "degree": 4,
+        "polyvector_degree": 16,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 6,
+      "s": 8,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 8,
+        "degree": 3,
+        "polyvector_degree": 17,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 6,
+      "s": 9,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 9,
+        "degree": 2,
+        "polyvector_degree": 18,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 6,
+      "s": 10,
+      "F_cohomological_degree": 14,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 10,
+        "degree": 1,
+        "polyvector_degree": 19,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 7,
+      "s": 7,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 8,
+        "b": 7,
+        "degree": 3,
+        "polyvector_degree": 15,
+        "fiber_weight": -16
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 7,
+      "s": 8,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 8,
+        "b": 8,
+        "degree": 2,
+        "polyvector_degree": 16,
+        "fiber_weight": -16
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 7,
+      "s": 9,
+      "F_cohomological_degree": 14,
+      "Serre_dual_E_parameters": {
+        "a": 8,
+        "b": 9,
+        "degree": 1,
+        "polyvector_degree": 17,
+        "fiber_weight": -16
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "dynkin_labels": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "r": 8,
+      "s": 8,
+      "F_cohomological_degree": 14,
+      "Serre_dual_E_parameters": {
+        "a": 7,
+        "b": 8,
+        "degree": 1,
+        "polyvector_degree": 15,
+        "fiber_weight": -14
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 4,
+      "F_cohomological_degree": 6,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 4,
+        "degree": 9,
+        "polyvector_degree": 15,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 5,
+      "F_cohomological_degree": 7,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 5,
+        "degree": 8,
+        "polyvector_degree": 16,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 6,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 6,
+        "degree": 7,
+        "polyvector_degree": 17,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 7,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 7,
+        "degree": 6,
+        "polyvector_degree": 18,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 8,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 8,
+        "degree": 5,
+        "polyvector_degree": 19,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 9,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 9,
+        "degree": 4,
+        "polyvector_degree": 20,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 10,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 10,
+        "degree": 3,
+        "polyvector_degree": 21,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 4,
+      "s": 11,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 11,
+        "degree": 2,
+        "polyvector_degree": 22,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 5,
+      "s": 5,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 5,
+        "degree": 7,
+        "polyvector_degree": 15,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 5,
+      "s": 6,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 6,
+        "degree": 6,
+        "polyvector_degree": 16,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 5,
+      "s": 7,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 7,
+        "degree": 5,
+        "polyvector_degree": 17,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 5,
+      "s": 8,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 8,
+        "degree": 4,
+        "polyvector_degree": 18,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 5,
+      "s": 9,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 9,
+        "degree": 3,
+        "polyvector_degree": 19,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 5,
+      "s": 10,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 10,
+        "degree": 2,
+        "polyvector_degree": 20,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 6,
+      "s": 6,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 6,
+        "degree": 5,
+        "polyvector_degree": 15,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 6,
+      "s": 7,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 7,
+        "degree": 4,
+        "polyvector_degree": 16,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 6,
+      "s": 8,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 8,
+        "degree": 3,
+        "polyvector_degree": 17,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 6,
+      "s": 9,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 9,
+        "degree": 2,
+        "polyvector_degree": 18,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 7,
+      "s": 7,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 8,
+        "b": 7,
+        "degree": 3,
+        "polyvector_degree": 15,
+        "fiber_weight": -16
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "r": 7,
+      "s": 8,
+      "F_cohomological_degree": 13,
+      "Serre_dual_E_parameters": {
+        "a": 8,
+        "b": 8,
+        "degree": 2,
+        "polyvector_degree": 16,
+        "fiber_weight": -16
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 4,
+      "s": 6,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 6,
+        "degree": 7,
+        "polyvector_degree": 17,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 4,
+      "s": 7,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 7,
+        "degree": 6,
+        "polyvector_degree": 18,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 4,
+      "s": 8,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 8,
+        "degree": 5,
+        "polyvector_degree": 19,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 4,
+      "s": 9,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 9,
+        "degree": 4,
+        "polyvector_degree": 20,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 4,
+      "s": 10,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 11,
+        "b": 10,
+        "degree": 3,
+        "polyvector_degree": 21,
+        "fiber_weight": -22
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 5,
+      "s": 5,
+      "F_cohomological_degree": 8,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 5,
+        "degree": 7,
+        "polyvector_degree": 15,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 5,
+      "s": 6,
+      "F_cohomological_degree": 9,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 6,
+        "degree": 6,
+        "polyvector_degree": 16,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 5,
+      "s": 7,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 7,
+        "degree": 5,
+        "polyvector_degree": 17,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 5,
+      "s": 8,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 8,
+        "degree": 4,
+        "polyvector_degree": 18,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 5,
+      "s": 9,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 10,
+        "b": 9,
+        "degree": 3,
+        "polyvector_degree": 19,
+        "fiber_weight": -20
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 6,
+      "s": 6,
+      "F_cohomological_degree": 10,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 6,
+        "degree": 5,
+        "polyvector_degree": 15,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 6,
+      "s": 7,
+      "F_cohomological_degree": 11,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 7,
+        "degree": 4,
+        "polyvector_degree": 16,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 6,
+      "s": 8,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 9,
+        "b": 8,
+        "degree": 3,
+        "polyvector_degree": 17,
+        "fiber_weight": -18
+      }
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "r": 7,
+      "s": 7,
+      "F_cohomological_degree": 12,
+      "Serre_dual_E_parameters": {
+        "a": 8,
+        "b": 7,
+        "degree": 3,
+        "polyvector_degree": 15,
+        "fiber_weight": -16
+      }
+    }
+  ],
+  "n6_check_count_up_to_r_s_exchange": 68,
+  "n6_distinct_bidegrees_up_to_exchange": [
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      8,
+      8
+    ]
+  ],
+  "n6_deletions_performed": false,
+  "BGG_ranks_computed_by_this_script": false,
+  "interpretation": "The n4/n5 rows are the only conditional deletions; n6 rows are future obligations."
+}

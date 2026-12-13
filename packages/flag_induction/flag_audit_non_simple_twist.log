@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "convention": "tau(E_ba)=-E_ab; each PBW term receives (-1)^PBW_length",
+  "matrix_unit_checks": [
+    {
+      "n": 4,
+      "all_negative_matrix_unit_bracket_tests": 648,
+      "naive_unsigned_transpose_failures": 52,
+      "passed": true
+    },
+    {
+      "n": 5,
+      "all_negative_matrix_unit_bracket_tests": 3000,
+      "naive_unsigned_transpose_failures": 210,
+      "passed": true
+    }
+  ],
+  "diagnostic_simple_word_vs_PBW": {
+    "source_vectors_checked": 2,
+    "simple_word_to_twisted_PBW_overall_sign": -1,
+    "reason": "total simple-root height is three",
+    "PBW_terms": [
+      [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "1"
+      ],
+      [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "-3"
+      ],
+      [
+        [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "4"
+      ],
+      [
+        [
+          [
+            3,
+            0
+          ]
+        ],
+        "-16"
+      ]
+    ],
+    "operator_cache_sha256": "6552bd1127d01a095d1981a1108f349daa60fce844a5bb49de567cb793f47716",
+    "passed": true
+  },
+  "source_sha256": {
+    "flag_audit_non_simple_twist.py": "c3027fdd9ff94ec73521d2c1bf4be37ae2c92495b76316cec148549acceb889f",
+    "flag_audit_positive_F.py": "fa475ecf0082a45e889150e2a32ef53ae0964f99d550ca0a0b876b5eb63bdcbb",
+    "typeA_shapovalov.py": "0161a25eb0102803f3af589868af066514beb27956424b2c844e6cef726d31ce"
+  }
+}

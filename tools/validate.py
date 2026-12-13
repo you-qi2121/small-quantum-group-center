@@ -54,4 +54,18 @@ inv=json.loads((ROOT/'data/code_inventory.json').read_text())
 for entry in inv:
     paths=[ROOT/'packages/legacy'/entry['file'],ROOT/'archive/b2'/entry['file']]
     assert any(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==entry['sha256'] for p in paths),entry['file']
+flag=json.loads((ROOT/'data/flag_inventory.json').read_text())
+for entry in flag['files']:
+    p=ROOT/'packages/flag_induction'/entry['file']
+    assert p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==entry['sha256'],entry['file']
+for m in (6,7):
+    root=ROOT/'data/verification'/f'sl{m}'
+    cert=json.loads((root/f'FLAG_INDUCTION_SL{m}_CERTIFICATE.json').read_text())
+    assert cert['status']=='PASS'
+    for name,digest in cert['source_sha256'].items():
+        p=root/name if (root/name).exists() else ROOT/'packages/flag_induction'/name
+        assert hashlib.sha256(p.read_bytes()).hexdigest()==digest,name
+    with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:
+        assert f'packages/flag_induction/verify_sl{m}_flag_induction.py' in z.namelist()
 print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, four pages, six ZIP archives, {len(inv)} original-file hashes.')
+print(f'PASS: {len(flag["files"])} flag-archive hashes and both rerun certificate bindings.')

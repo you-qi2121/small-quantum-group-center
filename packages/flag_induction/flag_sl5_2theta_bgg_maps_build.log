@@ -1,0 +1,87 @@
+starting {'n': 5, 'highest_weight_e': [2, 0, 0, 0, -2], 'format': 'edge-PBW-rational-jsonl-v1'} minimum_target_length 1 existing_maps 0
+maps 300 seconds 0.03
+maps 400 seconds 0.19
+new_maps 204 total_maps 444
+construction_complete maps 444 starting_exact_audit
+{
+  "n": 5,
+  "highest_weight": [
+    2,
+    0,
+    0,
+    0,
+    -2
+  ],
+  "minimum_target_length": 1,
+  "maps": 444,
+  "all_cached_edges_singular": true,
+  "complete_rational_squares_checked": 778,
+  "diamond_verification_method": "exact full PBW product expansion over Q",
+  "missing_requested_edges": 0,
+  "counts_by_target_length": {
+    "1": {
+      "available": 4,
+      "total": 4
+    },
+    "2": {
+      "available": 18,
+      "total": 18
+    },
+    "3": {
+      "available": 42,
+      "total": 42
+    },
+    "4": {
+      "available": 70,
+      "total": 70
+    },
+    "5": {
+      "available": 88,
+      "total": 88
+    },
+    "6": {
+      "available": 88,
+      "total": 88
+    },
+    "7": {
+      "available": 70,
+      "total": 70
+    },
+    "8": {
+      "available": 42,
+      "total": 42
+    },
+    "9": {
+      "available": 18,
+      "total": 18
+    },
+    "10": {
+      "available": 4,
+      "total": 4
+    }
+  },
+  "sign_system": {
+    "equations": 778,
+    "rank": 325,
+    "variables": 444,
+    "free": 119
+  },
+  "coefficient_denominator_primes": [],
+  "max_denominator": 1,
+  "division_method": "exact PBW leading-term division with rational product verification",
+  "square_selection": "least available total root height; incrementally updated",
+  "maximum_division_steps": 112,
+  "pbw_cache": {
+    "retained_term_bound": 50000,
+    "retained_entry_bound": 2048,
+    "maximum_retained_terms": 32346,
+    "maximum_single_polynomial_terms": 429,
+    "hits": 292176,
+    "misses": 1419215
+  },
+  "operator_cache_sha256": "05ee33e7ed41dc3dc5429853f33e898edb9f335283abef666f0af1cabce916da",
+  "sha256": "05ee33e7ed41dc3dc5429853f33e898edb9f335283abef666f0af1cabce916da",
+  "seconds": 22.801,
+  "passed": true,
+  "peak_rss_kib": 53256
+}

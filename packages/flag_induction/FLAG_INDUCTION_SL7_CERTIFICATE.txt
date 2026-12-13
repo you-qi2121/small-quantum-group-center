@@ -1,0 +1,9 @@
+Flag-induction certificate: PASS
+z_0 = z_0^G for SL_m, 2 <= m <= 7, under the stated hypotheses.
+All 13 BGG inputs are certified by two original-matrix minors per case.
+Pieri/BWB support is independently regenerated from rank one.
+Pair counts before each BGG removal: [31, 329, 710, 698, 260, 1]
+No negative-k state is discarded by the enumeration.
+SL8 remains unproved by this certificate.
+Mathematical premises: see FLAG_INDUCTION_THEORY_AUDIT.md.
+Elapsed seconds: 5.584

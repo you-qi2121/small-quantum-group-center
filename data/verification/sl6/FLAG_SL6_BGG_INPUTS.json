@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "number_of_cases": 2,
+  "prime": 1000003,
+  "independent_of_matrix_assembly_and_rank_code": true,
+  "both_adjacent_original_matrix_minors_checked": true,
+  "no_negative_Hochschild_rank_shortcut": true,
+  "claim": "All listed positive-Hochschild multiplicities vanish over Q. Exhaustiveness is a separate flag-support certificate.",
+  "cases": [
+    {
+      "n": 4,
+      "r": 3,
+      "s": 3,
+      "F_adjacent_dimensions": [
+        6,
+        3,
+        0
+      ],
+      "F_adjacent_rank_lower_bounds": [
+        3,
+        0
+      ],
+      "cohomology_over_Q": 0,
+      "minors": [
+        {
+          "E_differential_degree": 1,
+          "rank_lower_bound": 0,
+          "determinant_mod_p": 1,
+          "original_rows": [],
+          "original_columns": []
+        },
+        {
+          "E_differential_degree": 2,
+          "rank_lower_bound": 3,
+          "determinant_mod_p": 16,
+          "original_rows": [
+            0,
+            2,
+            4
+          ],
+          "original_columns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "record_file": "flag_sl4_r3_s3_hh2_mod1000003.json",
+      "record_sha256": "e1d381972bb3b764287b7fc6ea291f3a7ce16bc79591eccd8c23ad9ffed3b430",
+      "matrix_file": "flag_sl4_r3_s3_hh2_mod1000003.npz",
+      "matrix_sha256": "a0b8bdab9c996ff5b2473e764cb87a086370ec219207d09a89abe56c7e45bdae"
+    },
+    {
+      "n": 4,
+      "r": 3,
+      "s": 4,
+      "F_adjacent_dimensions": [
+        26,
+        4,
+        0
+      ],
+      "F_adjacent_rank_lower_bounds": [
+        4,
+        0
+      ],
+      "cohomology_over_Q": 0,
+      "minors": [
+        {
+          "E_differential_degree": 0,
+          "rank_lower_bound": 0,
+          "determinant_mod_p": 1,
+          "original_rows": [],
+          "original_columns": []
+        },
+        {
+          "E_differential_degree": 1,
+          "rank_lower_bound": 4,
+          "determinant_mod_p": 384,
+          "original_rows": [
+            5,
+            6,
+            12,
+            16
+          ],
+          "original_columns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "record_file": "flag_sl4_r3_s4_hh2_mod1000003.json",
+      "record_sha256": "dc73e4af770a4eb1bd839e459babdcd73fd12645420434d5803fb719072db15f",
+      "matrix_file": "flag_sl4_r3_s4_hh2_mod1000003.npz",
+      "matrix_sha256": "e3b605fd6675199870b85d0810e2ca222980433354d3c9cdec48f9a8db1269de"
+    }
+  ],
+  "seconds": 0.125,
+  "checker_sha256": "7e192a91bd3be9531415abbd3e7e6d78d7a6691a5d743f20cd6d8e1bfc30ebba"
+}

@@ -1,0 +1,8 @@
+case_dimensions 3 6 [166, 73, 10] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 9828, "full_fiber_dimension": 9773400}
+case_dimensions 3 7 [557, 227, 32] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 15808, "full_fiber_dimension": 17144400}
+case_dimensions 3 8 [1251, 450, 66] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 20878, "full_fiber_dimension": 24114090}
+case_dimensions 3 9 [2052, 677, 108] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 22880, "full_fiber_dimension": 27398800}
+case_dimensions 3 10 [2609, 778, 104] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 20878, "full_fiber_dimension": 25208040}
+case_dimensions 3 11 [2539, 652, 82] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 15808, "full_fiber_dimension": 18735600}
+case_dimensions 3 12 [1897, 444, 56] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 9828, "full_fiber_dimension": 11165700}
+case_dimensions 3 13 [1113, 232, 25] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 4928, "full_fiber_dimension": 5263440}

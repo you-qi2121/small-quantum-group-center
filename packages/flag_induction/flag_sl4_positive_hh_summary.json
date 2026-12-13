@@ -1,0 +1,47 @@
+{
+  "rows": [
+    {
+      "n": 4,
+      "F_bidegree": [
+        3,
+        3
+      ],
+      "F_adjacent_dimensions": [
+        6,
+        3,
+        0
+      ],
+      "F_adjacent_ranks": [
+        3,
+        0
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 0.01
+    },
+    {
+      "n": 4,
+      "F_bidegree": [
+        3,
+        4
+      ],
+      "F_adjacent_dimensions": [
+        26,
+        4,
+        0
+      ],
+      "F_adjacent_ranks": [
+        4,
+        0
+      ],
+      "target_cohomology_dimension_mod_p": 0,
+      "characteristic_zero_vanishing_certified": true,
+      "matches_note_dimensions": true,
+      "matches_note_ranks": true,
+      "seconds": 0.011
+    }
+  ],
+  "all_vanish": true
+}

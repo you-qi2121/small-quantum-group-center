@@ -1,0 +1,16 @@
+case_dimensions 3 6 [166, 73, 10] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 9828, "full_fiber_dimension": 9773400}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s6.json [63, 10] seconds 0.507
+case_dimensions 3 7 [557, 227, 32] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 15808, "full_fiber_dimension": 17144400}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s7.json [195, 32] seconds 2.126
+case_dimensions 3 8 [1251, 450, 66] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 20878, "full_fiber_dimension": 24114090}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s8.json [389, 61] seconds 4.984
+case_dimensions 3 9 [2052, 677, 108] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 22880, "full_fiber_dimension": 27398800}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s9.json [575, 102] seconds 8.86
+case_dimensions 3 10 [2609, 778, 104] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 20878, "full_fiber_dimension": 25208040}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s10.json [679, 99] seconds 9.368
+case_dimensions 3 11 [2539, 652, 82] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 15808, "full_fiber_dimension": 18735600}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s11.json [574, 78] seconds 7.155
+case_dimensions 3 12 [1897, 444, 56] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 9828, "full_fiber_dimension": 11165700}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s12.json [392, 52] seconds 1.935
+case_dimensions 3 13 [1113, 232, 25] costs {"alpha_gamma_pairs": 4510, "beta_monomials": 4928, "full_fiber_dimension": 5263440}
+CERTIFIED_VANISHING flag_audit_sl6_2theta_r3_s13.json [207, 25] seconds 0.501

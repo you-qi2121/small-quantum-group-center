@@ -1,0 +1,2309 @@
+{
+  "status": "PASS",
+  "arithmetic": "Exact rational evaluation, all entries integral; exact determinants.",
+  "source_sha256": {
+    "flag_sl4_explicit_minors.py": "af616c41f9a56275d5cda3989dbab31e07cbb8e102fb3c429f581a79d5925423",
+    "typeA_normal_form.py": "9bc51fdf21fbec04cce389b6b6471f3e74e85fb50cda22b80f95723679482f37",
+    "typeA_bgg_maps.py": "1dd620eaf3695be4f3b6b838139388694b9ab04a641f9e40c1b1bc895d9b5338",
+    "typeA_bgg_certificate.py": "85f211246aa6049923e38e75627d789e4861e45e5a26540f54d3f8135489dc98"
+  },
+  "operator_cache_sha256": "6552bd1127d01a095d1981a1108f349daa60fce844a5bb49de567cb793f47716",
+  "cases": [
+    {
+      "n": 4,
+      "F_bidegree": [
+        3,
+        3
+      ],
+      "Hochschild_degree": 2,
+      "E_parameters": {
+        "a": 3,
+        "b": 3,
+        "cohomological_degree": 2
+      },
+      "matrix_shape": [
+        6,
+        3
+      ],
+      "integer_matrix": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          -16,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "selected_rows": [
+        0,
+        2,
+        4
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2
+      ],
+      "integer_minor": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "integer_determinant": 16,
+      "injective": true,
+      "coordinate_bases": {
+        "2": [
+          {
+            "permutation": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              1,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "weight": [
+              -1,
+              3,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "weight": [
+              -1,
+              -1,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        ],
+        "3": [
+          {
+            "permutation": [
+              0,
+              3,
+              2,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              0,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              3,
+              2,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              0,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "weight": [
+              -2,
+              3,
+              -3,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "weight": [
+              -2,
+              3,
+              -3,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "weight": [
+              -2,
+              0,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "weight": [
+              -2,
+              0,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "F_bidegree": [
+        3,
+        4
+      ],
+      "Hochschild_degree": 2,
+      "E_parameters": {
+        "a": 3,
+        "b": 4,
+        "cohomological_degree": 1
+      },
+      "matrix_shape": [
+        26,
+        4
+      ],
+      "integer_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          -4,
+          0,
+          0,
+          0
+        ],
+        [
+          -4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -4,
+          0,
+          0
+        ],
+        [
+          -6,
+          6,
+          0,
+          0
+        ],
+        [
+          6,
+          -6,
+          0,
+          0
+        ],
+        [
+          6,
+          -6,
+          6,
+          6
+        ],
+        [
+          -6,
+          6,
+          6,
+          6
+        ],
+        [
+          0,
+          0,
+          -6,
+          -6
+        ],
+        [
+          0,
+          0,
+          -6,
+          -6
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "selected_rows": [
+        5,
+        6,
+        12,
+        16
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "integer_minor": [
+        [
+          -4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          6,
+          -6,
+          6,
+          6
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ]
+      ],
+      "integer_determinant": 384,
+      "injective": true,
+      "coordinate_bases": {
+        "1": [
+          {
+            "permutation": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "weight": [
+              2,
+              0,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "weight": [
+              2,
+              0,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "weight": [
+              -1,
+              3,
+              0,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "weight": [
+              -1,
+              3,
+              0,
+              -2
+            ],
+            "symmetric_upper_roots": [],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          }
+        ],
+        "2": [
+          {
+            "permutation": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              1,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              1,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              1,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              1,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "weight": [
+              2,
+              -4,
+              1,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                1
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "weight": [
+              2,
+              -1,
+              -3,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "weight": [
+              2,
+              -1,
+              -3,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "weight": [
+              2,
+              -1,
+              -3,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "weight": [
+              2,
+              -1,
+              -3,
+              2
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "weight": [
+              2,
+              -1,
+              -3,
+              2
+            ],
+            "symmetric_upper_roots": [],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "weight": [
+              -1,
+              3,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "weight": [
+              -1,
+              3,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "weight": [
+              -1,
+              3,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "weight": [
+              -1,
+              3,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "weight": [
+              -1,
+              3,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                2
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "weight": [
+              -1,
+              3,
+              -3,
+              1
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "weight": [
+              -2,
+              3,
+              1,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "weight": [
+              -2,
+              3,
+              1,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "weight": [
+              -2,
+              3,
+              1,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "weight": [
+              -2,
+              3,
+              1,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                1,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "weight": [
+              -2,
+              3,
+              1,
+              -2
+            ],
+            "symmetric_upper_roots": [],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "weight": [
+              -1,
+              -1,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "weight": [
+              -1,
+              -1,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "weight": [
+              -1,
+              -1,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "weight": [
+              -1,
+              -1,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          {
+            "permutation": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "weight": [
+              -1,
+              -1,
+              4,
+              -2
+            ],
+            "symmetric_upper_roots": [
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_upper_roots": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "exterior_lower_roots": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

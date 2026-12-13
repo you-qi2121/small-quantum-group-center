@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "certified_type_A_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "statement": "Every constituent of E_m^0 is trivial, hence z_0=z_0^G for SL_m, 2<=m<=7, under the stated geometric comparison and root-of-unity hypotheses.",
+  "root_of_unity_hypotheses": "q has odd order ell>m and gcd(ell,m)=1",
+  "computational_inputs_fully_discharged": true,
+  "number_of_actual_BGG_multiplicity_cases": 13,
+  "pair_counts_before_BGG_removal": [
+    31,
+    329,
+    710,
+    698,
+    260,
+    1
+  ],
+  "rank_records": [
+    {
+      "m": 2,
+      "zero_degree_highest_weights": [
+        [
+          0,
+          0
+        ]
+      ],
+      "number_of_possible_zero_degree_bidegrees": 3,
+      "all_zero_degree_constituents_trivial": true
+    },
+    {
+      "m": 3,
+      "zero_degree_highest_weights": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "number_of_possible_zero_degree_bidegrees": 10,
+      "all_zero_degree_constituents_trivial": true
+    },
+    {
+      "m": 4,
+      "zero_degree_highest_weights": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "number_of_possible_zero_degree_bidegrees": 28,
+      "all_zero_degree_constituents_trivial": true
+    },
+    {
+      "m": 5,
+      "zero_degree_highest_weights": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "number_of_possible_zero_degree_bidegrees": 66,
+      "all_zero_degree_constituents_trivial": true
+    },
+    {
+      "m": 6,
+      "zero_degree_highest_weights": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "number_of_possible_zero_degree_bidegrees": 136,
+      "all_zero_degree_constituents_trivial": true
+    },
+    {
+      "m": 7,
+      "zero_degree_highest_weights": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "number_of_possible_zero_degree_bidegrees": 253,
+      "all_zero_degree_constituents_trivial": true
+    }
+  ],
+  "positive_degree_exclusions": [
+    {
+      "n": 2,
+      "cutoff": 20,
+      "all_Theorem_3_1_exclusions_certified": true
+    },
+    {
+      "n": 3,
+      "cutoff": 18,
+      "all_Theorem_3_1_exclusions_certified": true
+    },
+    {
+      "n": 4,
+      "cutoff": 15,
+      "all_Theorem_3_1_exclusions_certified": true
+    },
+    {
+      "n": 5,
+      "cutoff": 11,
+      "all_Theorem_3_1_exclusions_certified": true
+    }
+  ],
+  "Pieri_controls": {
+    "Pieri_dimension_identities_checked": 68,
+    "BWB_insertion_compared_with_full_sort_for_every_nonsingular_case": true,
+    "determinant_twists_handled_by_integer_interlacing": true
+  },
+  "negative_k_retained": true,
+  "source_sha256": {
+    "certify_flag_induction.py": "1db8103193d8de09b2cabd8a4c151cfa2e4aaee5e724784c584b511767727fb1",
+    "flag_induction_support_v1.py": "b377bd6d0e24a0f1c691a62e39130830a3c986d48ead8ab50b6c216cf417d2b3",
+    "certify_flag_positive_hh.py": "7e192a91bd3be9531415abbd3e7e6d78d7a6691a5d743f20cd6d8e1bfc30ebba",
+    "FLAG_POSITIVE_HH_CERTIFICATE.json": "bb900b5ac75adde51d93805ec59b051b85cfe603c373c3dcfa945cab0a9a28a3",
+    "type_A_flag_induction_source.txt": "0a0298e637481302d9f899766770a11386773b59a2419dfe5e8cceea6c20b8e0"
+  },
+  "SL8_equality_proved": false,
+  "normality_consequence": "Using the manuscript Corollary 5.2, the reduced isospectral commuting variety is normal for these sizes; this consequence uses the manuscript identification.",
+  "seconds": 9.39
+}

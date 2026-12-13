@@ -1,0 +1,287 @@
+<PARSED TEXT FOR PAGE: 1 / 6>
+                                  R ESEARCH NOTE            · F OR VERIFICATION
+
+          A flag induction for the principal center in type A
+                              Can z0 contain a nontrivial SLm -module?
+
+Assume the conventions of the manuscript [1]. In particular q has odd order ℓ > m prime to
+m. Write G = SLm , Ym = Fl(Cm ), Nm = (m2 ) and Mm = T ∗ Ym . Our starting point is (1.1) of [1].
+Theorem 1.1 of [1] determines the invariant summand. The calculation of [4, Theorem 4.5] reaches
+m = 5.
+Main result of this calculation. The projection to the first line, followed by two BGG calculations
+on Y4 and Y5 , gives a computer-assisted argument for z0 = z0G through m = 7. In particular the
+predicted dimensions at m = 6, 7 are 16 807 and 262 144. The general induction reduces the question
+to an explicit family of weight exclusions in positive degrees (Theorem 3.1). These exclusions
+remain conjectural in general. The finite checks and their inputs are given in Sections 4 and 5.
+
+
+1    The bundles that carry the induction
+For a smooth Y of dimension N, form the algebra on local coordinates xi with two odd derivations
+d1 , d2 , each square-zero and anticommuting. It is exterior in αi = d1 xi , βi = d2 xi and polynomial in
+γi = d2 d1 xi . Give these three sets of letters degrees (1, 0), (0, 1), (1, 1). Denote the bidegree (r, s)
+bundle by Fr,s (Y ). For x ′ = f ( x ) and J = ∂ f /∂x, the gluing is
+
+                           α′ = Jα,       β′ = Jβ,            (γ′ ) a = Jia γi + (∂ j Jia ) β j αi .
+
+The last term will be essential. Put
+                         k
+                           (r, s) = H r+s−k (Ym , Fr,s (Ym )),                k                k
+                                                                                      ⨁
+                        Em                                                   Em =             Em (r, s).
+                                                                                      r,s≥0
+
+        0 )∨ ≃ z as G-modules and Ek = 0 for k < 0.
+Then ( Em       0                  m
+Verification by Serre duality. Write π : T ∗ Y → Y, pi for cotangent coordinates and a = N − r.
+The bundle (π∗ Ω Ta+∗ Ys )2s pairs with Fr,s into ωY . Act by dxi 7→ αi , pi 7→ ∂γi , dpi 7→ ∂ βi , set β = γ = 0
+and take the top α-component. For K = J −1 the left odd derivative transforms as
+                                                      j                j
+                                         ∂ β′ a = K a ∂ β j + ( ∂i K a ) αi ∂ γ j ,
+
+exactly the rule for dp′a . The pairing is perfect by monomial duality in γ and exterior duality. The
+symplectic form contributes weight two per vector. Consequently, for N = Nm ,
+                             k
+                               (r, s)∨ ≃ H N −r−s+k Mm , ∧ N −r+s TMm −2( N −r) .
+                                                   (                 )
+                            Em                                                                    (1.1)
+
+The three indices on the right sum to k. They enumerate the geometric Hochschild summands of
+[2, Theorem 7] since a form of weight 2s uses at most s vertical differentials and at most N base
+differentials. Thus 0 ≤ s and r = N + s − j ≥ 0 for a form of degree j. Negative k vanishes. At k = 0
+the manuscript degrees are ( a, b) = ( N − r, s). No identification with the two matrix gradings is
+required.
+<PARSED TEXT FOR PAGE: 2 / 6>
+The principal center in type A                                                                Flag induction   |   2
+
+2    Projecting a flag to its first line
+Use GLm and label a constituent by the dominant integral tuple λ1 ≥ · · · ≥ λm for which Lλ (Cm )∨
+occurs. The center of GLm acts trivially, so ∑ λi = 0. Reversing a flag and taking annihilators twists
+the action by inverse transpose. It preserves Fr,s by functoriality, so λ and λ∗ = (−λm , . . . , −λ1 )
+occur together in each Em k (r, s ). Interchanging d , d also exchanges r, s.
+                                                    1 2
+   Let p : Ym → P(C ) have tautological line L and quotient Q of rank m − 1. The fiber is Fl( Q).
+                       m
+
+Write F rel for the construction of Section 1 along the fibers.
+
+Lemma 2.1. For each occurrence (k, λ, r, s) at size m there is an occurrence (k′ , ν, r ′ , s′ ) at size m − 1 and
+there are integers A, B, c ≥ 0 with
+
+                           r = r ′ + A + c,        s = s′ + B + c,         d = A + B + c.
+
+Add to ν one horizontal strip of size c and two vertical strips of sizes A, B to obtain µ. For rational weights,
+make a common determinant twist before adding strips. Discard the term if µ j + d = j for any 1 ≤ j < m.
+Otherwise, with i = #{ j : µ j + d > j}, one has
+
+                                 λ = (µ1 − 1, . . . , µi − 1, i − d, µi+1 , . . . , µm−1 ),                    (2.1)
+                                        ′
+                                 k = k + d + c − i.                                                            (2.2)
+
+These are necessary conditions. They give upper bounds on the set of constituents.
+
+Proof. In local coordinates ( x, y) adapted to the fibration, filter by total degree in the base letters,
+counting γx twice. A change x ′ = f ( x ), y′ = g( x, y) preserves the decreasing filtration. The terms
+of degree zero in the changes of vertical letters are precisely the relative changes, including the
+vertical Hessian. Filter the base factor further by the number of γx ’s. Since Ω1P = L ⊗ Q∨ , the
+graded factors have the form
+                              (                                    )
+                           p∗ Ld ⊗ ∧ A Q∨ ⊗ ∧ B Q∨ ⊗ Symc Q∨ ⊗ Frrel      ′ ,s′ .                   (2.3)
+
+The direct images of the relative factor are the bundles associated to fiber cohomology by the frame
+bundle of Q. The action of the stabilizer of L on the quotient flag factors through GL( Q).
+   Apply Leray and Pieri’s rule. A summand on the base has the form Ld ⊗ Lµ ( Q)∨ . Borel–Weil–
+Bott sorts (−d, µ) + (m − 1, m − 2, . . . , 0). The first entry crosses i entries, giving (2.1) in degree
+i. Equating r + s − k = i + r ′ + s′ − k′ gives (2.2). Passing to cohomology of a filtration can only
+remove constituents from the resulting list.
+
+The useful inequality. Set t = λi+1 = i − d, so k′ = k + t − c. If t > 0, then µi ≥ t + 1 by
+dominance. Only i − t boxes were added in all. At least t of the first i rows therefore received no
+box, and
+                                         νt ≥ t + 1.                                           (2.4)
+<PARSED TEXT FOR PAGE: 3 / 6>
+The principal center in type A                                                       Flag induction   |   3
+
+3    A sufficient condition in positive Hochschild degrees
+The key move is to project twice, reversing the flag in between. The first projection forces large
+positive entries in a lower rank. Reversal preserves this information at the other end of the weight
+while the second projection forces new positive entries.
+
+Theorem 3.1. Fix M ≥ 3. Suppose that for every 2 ≤ n ≤ M − 2 and all a, b ≥ 1 with a + b ≤ n, no
+constituent of Ena+b has both
+
+                                 λa ≥ a + 1     and      λn+1−b ≤ −b − 1.                              (3.1)
+
+Then z0 = z0G for every m ≤ M under the hypotheses of [1].
+
+Proof. Let Cm assert that Em 0 is trivial as a representation. Let P assert that every label of Ek
+                                                                    m                            m
+satisfies λk ≤ k for 1 ≤ k ≤ m. Both hold for m = 1. The proof has two steps.
+First, Cm−1 and Pm−1 imply Cm . Take k = 0 in Lemma 2.1. If k′ > 0, then t = k′ + c ≥ k′ . By (2.4),
+νk′ ≥ t + 1 > k′ , contradicting Pm−1 . If k′ = 0, then ν = 0, so µ is a partition of d and t = c. For
+i > 0 we have d ≥ i (c + 1) and d = i − c. Hence c = 0 and µ = (1i , 0m−1−i ). If i = 0, then d = c = 0.
+Both cases give λ = 0.
+Second, add the exclusion (3.1) at size m − 1 to obtain Pm . Assume λk ≥ k + 1. Replace the label by its
+dual, which also occurs. Its last k entries are now at most −k − 1. Apply the lemma to this new
+label. The inserted entry t is at least −k since k′ = k + t − c ≥ 0. It therefore precedes the final k
+entries. Those entries pass unchanged to µ, and removing boxes can only decrease them. Thus the
+last k entries of ν are at most −k − 1.
+   If k′ = 0, this contradicts Cm−1 . If 1 ≤ k′ ≤ k, apply Pm−1 to ν∗ . If k′ > k, put a = k′ − k and b = k.
+Then t ≥ a > 0, and (2.4) gives νa ≥ t + 1 ≥ a + 1. The last b entries give the other inequality of
+(3.1). The two sets of entries are disjoint, so a + b ≤ m − 1. This contradicts the assumed exclusion
+     a+b
+in Em  −1 .
+   The second step gives Pm through M − 1, and the first gives Cm through M. Equation (1.1)
+finishes the proof.
+
+The first test is a single weight space. Write θ = (1, 0n−2 , −1). For a = b = 1 the excluded
+highest weights are precisely the dominant root-lattice weights dominating 2θ. Indeed, their
+first and penultimate partial sums are at least two, and concavity gives the same bound at every
+intermediate index. By the type A weight criterion (equivalently, positivity of Kostka numbers after
+a determinant twist), this is exactly the condition for 2θ to occur as a weight. The set of labels is
+closed under duality. Hence the first test is
+
+                                               ( En2 )2θ = 0.
+
+The subscript here denotes the entire torus weight space. Several irreducibles can contribute to it,
+as the candidates for n = 6 illustrate.
+<PARSED TEXT FOR PAGE: 4 / 6>
+The principal center in type A                                                          Flag induction   |   4
+
+4    Finite verification and the next case
+Proposition 4.1 (Computer-assisted). For 2 ≤ m ≤ 7, Em         0 has only the trivial constituent. Subject to
+                                              G
+the identifications of [1], this proves z0 = z0 in this range and gives normality of the reduced isospectral
+commuting variety by [1, Corollary 5.2].
+
+Proof. Start at m = 1 with k = r = s = 0 and label (0). For a final size M, retain k ≤ Km = ( M      m
+                                                                                              2 ) − ( 2 ).
+                                                  ′
+This is exhaustive for degree zero at M, since k ≤ k + m − 1. At each step A + B + 2c ≤ Km − k +     ′
+
+m − 1. Enumerate Lemma 2.1 within this bound and intersect the resulting sets of bidegrees for
+each label and its dual. The code retains even negative k if they arise.
+   For M = 7 the numbers of candidate pairs (k, λ) at sizes 2, 3, 4, 5, 6, 7, before the BGG check at
+each size, are respectively 31, 329, 710, 698, 260, 1. Through size five, the only candidates meeting
+both inequalities of (3.1) have k = 2 and λ = 2θ at sizes four and five. At each of those two sizes,
+remove the label only after verifying all the bidegrees below, up to r ↔ s.
+
+                   n    (r, s)   d   dim C d−1   dim C d   dim C d+1   rank D d−1   rank D d
+                   4    (3, 3)   4          6         3            0           3          0
+                        (3, 4)   5         26         4            0           4          0
+                   5    (3, 4)   5         12         8           0            8          0
+                        (3, 5)   6         76        26           4           22          4
+                        (3, 6)   7        180        58           5           53          5
+                        (3, 7)   8        272        59           4           55          4
+                        (3, 8)   9        239        44           4           40          4
+                        (4, 4)   6        141        60          10           50         10
+                        (4, 5)   7        574       212          24          188         24
+                        (4, 6)   8       1326       344          36          309         35
+                        (4, 7)   9       1705       366          40          326         40
+                        (5, 5)   8       2189       580          66          518         62
+                        (5, 6)   9       4251       950         112          838        112
+
+Here d = r + s − 2, and C • is the BGG multiplicity complex of Section 5. In every row the two ranks
+sum to dim C d , proving vanishing. Since Kn ≥ n for n ≤ 5, all conditions needed in Theorem 3.1
+have been tested. The direct iteration also leaves only label zero at m = 6, 7.
+
+What would settle m = 8. At n = 6 the only candidates meeting (3.1) are in degree two, with
+labels
+               (2, 0, 0, 0, 0, −2), (2, 1, 0, 0, −1, −2), (2, 1, 1, −1, −1, −2).
+Thus ( E62 )2θ = 0 would suffice. Continuing the upper bound directly to m = 8 leaves ω j + ω8− j for
+j = 2, 3, 4 in addition to zero. No occurrence is asserted.
+<PARSED TEXT FOR PAGE: 5 / 6>
+The principal center in type A                                                               Flag induction   |   5
+
+5    How to verify the finite calculation
+The multiplicity complex. Use the upper triangular Borel and, on this page, indices 0, . . . , n − 1.
+Put F = Fr,s |std . For a permutation p in one-line notation set zi = λ pi − pi . The multiplicity of L∨
+                                                                                                       λ
+in H d (Yn , Fr,s ) is the degree-d cohomology of the complex
+
+                                 Cd =
+                                           ⨁
+                                                   F [w( p)],      w ( p )i = −i − zi .
+                                         ℓ( p)=d
+
+Here F [w] is a torus weight space. Indeed, derived induction identifies the multiplicity with
+relative ExtdB ( L∨
+                  λ , F ). Twist the usual BGG resolution by negative transpose, which exchanges
+the Borels. The generating weights become − p(λ + ρ) + ρ, with ρi = −i and p acting by the
+indicated reordering. The twisted Verma modules are free over the upper nilradical. This is the
+sheaf cohomology method of [3, §3] in our convention.
+Action on letters. Use the lower unitriangular chart g = I + Z, with xuv = Zvu for u < v. Each
+corresponding letter has weight ε u − ε v . For ek = Ek,k+1 , differentiation of exp(−tek ) g followed by
+triangular factorization gives δg = −ek g + g( g−1 ek g)upper . Thus
+
+              δxuv = −[v = k ] xu,k+1 + [u = k + 1] xkv + ([u = k ] − [u = k + 1]) xuv xk,k+1 .
+
+Brackets are indicator functions and terms with false conditions are omitted. Apply d1 , d2 , d2 d1 and
+set Z = 0. The quadratic term contributes to γuv the expression
+
+                              −([u = k] − [u = k + 1])(αuv β k,k+1 + αk,k+1 β uv ).
+
+Use the even Leibniz rule for ek and the exterior signs for the odd letters.
+Checking the maps. For a cover swapping pi < p j , the code constructs a word combination in
+the simple f l of weight −(zi − z j )(ε i − ε j ). It checks that the coefficients sum to one, and that every
+raising operator kills the vector in the source Verma module. For a letter f l removed from a word,
+the coefficient of its deletion is zl − zl +1 − 1 minus the pairing of the suffix roots with α∨  l . The check
+straightens the resulting words by the matrix unit commutator. Uniqueness of Verma embeddings
+identifies each map up to scalar. The coefficient sum normalizes its image in the abelianization of
+the enveloping algebra. Both composites around a diamond therefore agree before signs. Choose
+signs with opposite products on every diamond, then replace f l by el . The signs from negative
+transpose are constant on each arrow and give equal products on both paths.
+A diagnostic calculation. At n = 4, (r, s) = (3, 3), the arrow 1302 → 2301 uses, up to sign,
+
+                                 −12e2 e1 e0 + 16e1 e2 e0 + 9e0 e2 e1 − 12e0 e1 e2 .
+
+For instance, its action is
+
+                                 α12 α13 β 02 β 12 γ12 7−→ 16 α02 α12 α13 β 02 β 12 β 13 .
+
+Both source monomials contain one γ. Discarding the Hessian makes this arrow zero and produces
+a spurious survivor. The program also checks every fiber dimension independently by taking
+coefficients in ∏α>0 (1 + Xeα )(1 + Yeα )/(1 − XYeα ).
+<PARSED TEXT FOR PAGE: 6 / 6>
+The principal center in type A                                                                  Flag induction     |   6
+
+6    A second approach through the isospectral variety
+Let S = C[X norm ] and R = C[g2 ] with the map R → S of [1, §3]. Split Cm = L ⊕ W with L = Ce1 ,
+and let η (t) act by t on L and by 1 on W. This gives a cocharacter in PGLm . For the action on
+functions by inverse pullback, the positive-weight matrix coordinates are precisely Xi1 , Yi1 for i > 1.
+Set
+                                I = ( Xi1 , Yi1 : i > 1)S, D = S/I.
+We are imposing preservation of a fixed line by both matrices. The following test concerns the
+scheme structure of this particular inverse image.
+
+Proposition 6.1. With the identifications of [1], the equality z0 = z0G is equivalent to D>0 = 0 for the
+η-weights. Every homogeneous element of strictly positive η-weight in D is nilpotent.
+
+Proof. If z0 = z0G , Corollary 5.2 of [1] gives S = C[X ]. The latter is generated by matrix entries and
+the ordered Cartan coordinates. Modulo I all these generators have nonpositive weight.
+    Conversely, D surjects onto DFm = S/R+ S. This last module is PGLm -stable. Every nontrivial
+irreducible rational PGLm -module has a positive η-weight, since its nonzero dominant integral
+highest weight has sum zero and positive first entry. Thus D>0 = 0 implies triviality on DFm , and
+[1, Theorem 4.1] applies.
+    For the last assertion, let f be a positive-weight element of S of weight w. It is integral over C[X ].
+In a monic relation of degree h, project to weight hw. The coefficient of f h− j then has weight jw > 0
+for j > 0 and lies in the ideal of positive matrix entries of C[X ]. Hence f h ∈ I. Weight vectors of D
+lift to vectors of the same weight in S.
+
+A concrete geometric target. Let ∆ X be the discriminant of the first matrix. The open set ∆ X ̸= 0
+admits the ordered eigenline description, so S agrees there with C[X ]. Thus D>0 is ∆ X -power
+torsion. It would suffice to prove that multiplication by ∆ X is injective on D, or just on D>0 .
+Reducedness of D would also suffice. These are proposed targets. The normality theorem for the
+ordinary commuting scheme [5] leaves the scheme structure of this inverse image in the ordered
+cover to be studied.
+Reproducing the calculation. Run python3 check_flag_induction.py with Python 3.10 or later.
+The optional argument –eight lists the extra candidates. The program checks D d D d−1 = 0 over Z.
+It computes the ranks modulo 1009, giving lower bounds over Q. Since the sum is the entire middle
+dimension, both lower bounds are exact. No rank assertion rests on floating-point arithmetic.
+References
+[1] N. Hemelsoet, A. Lachowska and Y. Qi, On the invariant principal block center of uq (slm ) and diagonal coinvariants,
+manuscript, 12 December 2026.
+[2] R. Bezrukavnikov and A. Lachowska, The small quantum group and the Springer resolution, Thm. 7, arXiv:math/0609819.
+[3] N. Hemelsoet and R. Voorhaar, A computer algorithm for the BGG resolution, §3, arXiv:1911.00871.
+[4] N. Hemelsoet and R. Voorhaar, On certain Hochschild cohomology groups for the small quantum group, Theorem 4.5
+(m = 5), arXiv:2104.05113.
+[5] J. Sempliner and X. Yang, On the normality of the commuting scheme, Theorem 1.2, arXiv:2609.27360.

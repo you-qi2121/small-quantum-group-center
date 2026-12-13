@@ -12,7 +12,8 @@ The G-action and the Lefschetz sl_2-action are different actions.
 
 The partial D4 source prints a subtotal as 'all'; we deliberately leave its
 total dimension null. Importing a published table is not rerunning its proof.
-SL6/SL7 full-center dimensions are project-reported, conditional on the
-manuscript's invariant dimension theorem; their complete archive is missing.
+SL6/SL7 flag-induction certificates are recovered and rerun. Their full-center
+dimensions remain conditional on the manuscript's invariant dimension theorem.
+A full bigraded table is not bundled; matrix-input certificates are not such a table.
 
 See [Data, code and verification files](ARTIFACTS.md) for the repository inventory and verification limits.

@@ -1,0 +1,71 @@
+{
+  "n": 4,
+  "highest_weight": [
+    2,
+    0,
+    0,
+    -2
+  ],
+  "minimum_target_length": 1,
+  "maps": 58,
+  "all_cached_edges_singular": true,
+  "complete_rational_squares_checked": 63,
+  "diamond_verification_method": "exact full PBW product expansion over Q",
+  "missing_requested_edges": 0,
+  "counts_by_target_length": {
+    "1": {
+      "available": 3,
+      "total": 3
+    },
+    "2": {
+      "available": 10,
+      "total": 10
+    },
+    "3": {
+      "available": 16,
+      "total": 16
+    },
+    "4": {
+      "available": 16,
+      "total": 16
+    },
+    "5": {
+      "available": 10,
+      "total": 10
+    },
+    "6": {
+      "available": 3,
+      "total": 3
+    }
+  },
+  "sign_system": {
+    "equations": 63,
+    "rank": 35,
+    "variables": 58,
+    "free": 23
+  },
+  "coefficient_denominator_primes": [],
+  "max_denominator": 1,
+  "division_method": "exact PBW leading-term division with rational product verification",
+  "square_selection": "least available total root height; incrementally updated",
+  "maximum_division_steps": 0,
+  "pbw_cache": {
+    "retained_term_bound": 50000,
+    "retained_entry_bound": 2048,
+    "maximum_retained_terms": 1641,
+    "maximum_single_polynomial_terms": 30,
+    "hits": 351,
+    "misses": 613,
+    "backend": "exact type-A generator insertion through equal-root blocks",
+    "insertion_retained_term_bound": 50000,
+    "insertion_retained_entry_bound": 2048,
+    "insertion_maximum_retained_terms": 2114,
+    "insertion_hits": 2008,
+    "insertion_misses": 1191
+  },
+  "operator_cache_sha256": "6552bd1127d01a095d1981a1108f349daa60fce844a5bb49de567cb793f47716",
+  "sha256": "6552bd1127d01a095d1981a1108f349daa60fce844a5bb49de567cb793f47716",
+  "seconds": 0.023,
+  "passed": true,
+  "peak_rss_kib": 48588
+}

@@ -16,9 +16,14 @@ or external data repositories. Bibliographic attribution remains in
 | Original archive inventory | [SHA-256 inventory](code_inventory.json), [earlier b2 versions](../archive/b2/) | Every inventoried file is checked against its archived hash before publication. |
 | Rank packages | [sl2](../downloads/sl2.zip), [sl3](../downloads/sl3.zip), [sl4](../downloads/sl4.zip), [sl5](../downloads/sl5.zip), [sl6](../downloads/sl6.zip), [sl7](../downloads/sl7.zip) | Include recovered backend, catalog, tables and documentation; ZIP contents must match repository files. |
 
-## Missing full-center verification archive
+## Recovered flag-induction archive
 
-The full sl6/sl7 flag-induction archive
-`typeA_flag_induction_verified_2026-12-13.zip` has not been recovered. Its results
-remain labeled project-reported. The b=2/b=3 and support artifacts above do not
-replace that archive or establish a fresh full-center verification.
+[Original code, matrices and support data](../packages/flag_induction/) are
+available with a [SHA-256 inventory](flag_inventory.json). All 149 imported
+files retain their original bytes; the accompanying manuscript PDF is omitted.
+
+- sl6: [rerun certificate](verification/sl6/FLAG_INDUCTION_SL6_CERTIFICATE.json), [matrix inputs](verification/sl6/FLAG_SL6_BGG_INPUTS.json).
+- sl7: [rerun certificate](verification/sl7/FLAG_INDUCTION_SL7_CERTIFICATE.json), [matrix inputs](verification/sl7/FLAG_POSITIVE_HH_CERTIFICATE.json).
+
+Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.
+Both verifiers run on every publication build. See the [reproduction guide](../README.md#recovered-flag-induction-certificates) for premises and commands.

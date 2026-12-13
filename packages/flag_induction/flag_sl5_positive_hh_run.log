@@ -1,0 +1,44 @@
+positive-HH case 5 3 4 a,b,q 7 4 5 dimensions [0, 8, 12]
+rank D 4 0 seconds 0.065
+rank D 5 8 seconds 0.072
+RESULT 5 3 4 F ranks [8, 0] defect 0
+positive-HH case 5 3 5 a,b,q 7 5 4 dimensions [4, 26, 76]
+rank D 3 4 seconds 0.149
+rank D 4 22 seconds 0.262
+RESULT 5 3 5 F ranks [22, 4] defect 0
+positive-HH case 5 3 6 a,b,q 7 6 3 dimensions [5, 58, 180]
+rank D 2 5 seconds 0.329
+rank D 3 53 seconds 0.565
+RESULT 5 3 6 F ranks [53, 5] defect 0
+positive-HH case 5 3 7 a,b,q 7 7 2 dimensions [4, 59, 272]
+rank D 1 4 seconds 0.663
+rank D 2 55 seconds 1.16
+RESULT 5 3 7 F ranks [55, 4] defect 0
+positive-HH case 5 3 8 a,b,q 7 8 1 dimensions [4, 44, 239]
+rank D 0 4 seconds 0.492
+rank D 1 40 seconds 0.636
+RESULT 5 3 8 F ranks [40, 4] defect 0
+positive-HH case 5 4 4 a,b,q 6 4 4 dimensions [10, 60, 141]
+rank D 3 10 seconds 0.145
+rank D 4 50 seconds 0.429
+RESULT 5 4 4 F ranks [50, 10] defect 0
+positive-HH case 5 4 5 a,b,q 6 5 3 dimensions [24, 212, 574]
+rank D 2 24 seconds 0.555
+rank D 3 188 seconds 1.834
+RESULT 5 4 5 F ranks [188, 24] defect 0
+positive-HH case 5 4 6 a,b,q 6 6 2 dimensions [36, 344, 1326]
+rank D 1 35 seconds 0.643
+rank D 2 309 seconds 2.354
+RESULT 5 4 6 F ranks [309, 35] defect 0
+positive-HH case 5 4 7 a,b,q 6 7 1 dimensions [40, 366, 1705]
+rank D 0 40 seconds 0.869
+rank D 1 326 seconds 1.626
+RESULT 5 4 7 F ranks [326, 40] defect 0
+positive-HH case 5 5 5 a,b,q 5 5 2 dimensions [66, 580, 2189]
+rank D 1 62 seconds 0.422
+rank D 2 518 seconds 3.475
+RESULT 5 5 5 F ranks [518, 62] defect 0
+positive-HH case 5 5 6 a,b,q 5 6 1 dimensions [112, 950, 4251]
+rank D 0 112 seconds 1.081
+rank D 1 838 seconds 3.923
+RESULT 5 5 6 F ranks [838, 112] defect 0

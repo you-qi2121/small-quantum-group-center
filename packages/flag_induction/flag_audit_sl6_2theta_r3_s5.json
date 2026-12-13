@@ -1,0 +1,130 @@
+{
+  "status": "CERTIFIED_VANISHING",
+  "n": 6,
+  "highest_weight_parameter": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    -2
+  ],
+  "label_convention": "Multiplicity of L_lambda dual in H(F)",
+  "r": 3,
+  "s": 5,
+  "positive_HH_degree": 2,
+  "cohomological_degree": 6,
+  "chain_dimensions": [
+    20,
+    15,
+    0
+  ],
+  "cost_estimate": {
+    "alpha_gamma_pairs": 4510,
+    "beta_monomials": 4928,
+    "full_fiber_dimension": 4406640
+  },
+  "operator_cache": "sl6_2theta_bgg_maps_full.jsonl",
+  "operator_cache_sha256": "0d7384c06ffed0f2b228ba9507633aa245e1bd05374bb6e08f8feba294bca16a",
+  "operator_audit_path": "sl6_2theta_bgg_maps_full.audit.json",
+  "operator_audit_sha256": "a0819023f398143911a4b7d1bab84fcd75b4389f2e5a0344252920e90290c689",
+  "operator_audit_method": "Verma Hom uniqueness after exact singular-vector checks; exact PBW leading-term comparison",
+  "source_sha256": {
+    "flag_audit_positive_F_certificate.py": "56250a3dfc9d3a427b863270e7524b927795a10bda682fb069642d81e8d2740d",
+    "flag_audit_positive_F.py": "fa475ecf0082a45e889150e2a32ef53ae0964f99d550ca0a0b876b5eb63bdcbb",
+    "typeA_bgg_maps.py": "1dd620eaf3695be4f3b6b838139388694b9ab04a641f9e40c1b1bc895d9b5338",
+    "typeA_bgg_certificate.py": "85f211246aa6049923e38e75627d789e4861e45e5a26540f54d3f8135489dc98",
+    "typeA_shapovalov.py": "0161a25eb0102803f3af589868af066514beb27956424b2c844e6cef726d31ce"
+  },
+  "exact_integer_composition_zero": true,
+  "exact_composition_scalar_products": 0,
+  "differentials": {
+    "incoming": {
+      "modular_rank": 15,
+      "artifact": {
+        "path": "flag_audit_sl6_2theta_r3_s5.incoming.integer.npz",
+        "format": "csr-exact-integer-int64-v1",
+        "shape": [
+          15,
+          20
+        ],
+        "nonzero_entries": 30,
+        "maximum_absolute_entry": 25,
+        "sha256": "4cefa9888e6aeb77f2f2d8e5dcd3440cb8338dcfea3a7bbb7d70b7e165bd238f",
+        "canonical_sparse_matrix_sha256": "3f74911533624511eab68ec2ed2b3d708f1fd83c4b6a13ab3859d1a4e135b8f0"
+      },
+      "original_minor": {
+        "original_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "original_columns": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18
+        ],
+        "minor_size": 15,
+        "prime": 1009,
+        "determinant_mod_p": 735,
+        "verification": "Reloaded exact integer CSR; independent row elimination",
+        "passed": true
+      }
+    },
+    "outgoing": {
+      "modular_rank": 0,
+      "artifact": {
+        "path": "flag_audit_sl6_2theta_r3_s5.outgoing.integer.npz",
+        "format": "csr-exact-integer-int64-v1",
+        "shape": [
+          0,
+          15
+        ],
+        "nonzero_entries": 0,
+        "maximum_absolute_entry": 0,
+        "sha256": "557c725968bc75920c6fd50e4156735ba888f99bd4e9f872380faec1a0760fde",
+        "canonical_sparse_matrix_sha256": "93b2781441ba5537561538c4182854091ea9f1dec72d47964b16184affd63a5b"
+      },
+      "original_minor": {
+        "original_rows": [],
+        "original_columns": [],
+        "minor_size": 0,
+        "prime": 1009,
+        "determinant_mod_p": 1,
+        "verification": "Reloaded exact integer CSR; independent row elimination",
+        "passed": true
+      }
+    }
+  },
+  "cohomology_dimension_upper_bound": 0,
+  "rational_cohomology_vanishes": true,
+  "basis_artifact": {
+    "path": "flag_audit_sl6_2theta_r3_s5.bases.json.gz",
+    "sha256": "fbcaec2c0a8d172093b69eb4357cdd609adb1677035aaef7dc8af3e2a4800f00"
+  },
+  "seconds": 0.334
+}

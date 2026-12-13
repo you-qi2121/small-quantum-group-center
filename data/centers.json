@@ -3199,14 +3199,14 @@
       "parabolic_subset": [],
       "dimension": 16807,
       "invariant_dimension": 16807,
-      "g_action": "Trivial (project report)",
-      "status": "Project-reported verification",
-      "source": "Type A flag-induction report, 2026-12-13",
-      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/ARTIFACTS.md#missing-full-center-verification-archive",
+      "g_action": "Trivial",
+      "status": "Reproduced certificate",
+      "source": "Recovered flag-induction certificate, 2026-12-13",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/sl6/FLAG_INDUCTION_SL6_CERTIFICATE.json",
       "table": null,
       "representations": [],
-      "local_verification": "Full flag-induction archive not recovered. Available earlier code verifies partial columns/support only; not a local verification of this full-center claim.",
-      "assumptions": "Odd ell > 6, gcd(ell,6)=1; dimension also uses the invariant-center theorem of the project manuscript."
+      "local_verification": "Flag-induction verifier rerun: PASS (2 matrix inputs). Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.",
+      "assumptions": "Odd ell > 6, gcd(ell,6)=1. G-invariance uses the stated flag-projection, duality and Hochschild-comparison premises. Total dimension additionally uses the manuscript invariant-center formula; a full bigraded table is not bundled."
     },
     {
       "id": "a6-principal",
@@ -3216,14 +3216,14 @@
       "parabolic_subset": [],
       "dimension": 262144,
       "invariant_dimension": 262144,
-      "g_action": "Trivial (project report)",
-      "status": "Project-reported verification",
-      "source": "Type A flag-induction report, 2026-12-13",
-      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/ARTIFACTS.md#missing-full-center-verification-archive",
+      "g_action": "Trivial",
+      "status": "Reproduced certificate",
+      "source": "Recovered flag-induction certificate, 2026-12-13",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/sl7/FLAG_INDUCTION_SL7_CERTIFICATE.json",
       "table": null,
       "representations": [],
-      "local_verification": "Full flag-induction archive not recovered. Available earlier code verifies partial columns/support only; not a local verification of this full-center claim.",
-      "assumptions": "Odd ell > 7, gcd(ell,7)=1; dimension also uses the invariant-center theorem of the project manuscript."
+      "local_verification": "Flag-induction verifier rerun: PASS (13 matrix inputs). Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.",
+      "assumptions": "Odd ell > 7, gcd(ell,7)=1. G-invariance uses the stated flag-projection, duality and Hochschild-comparison premises. Total dimension additionally uses the manuscript invariant-center formula; a full bigraded table is not bundled."
     }
   ]
 }

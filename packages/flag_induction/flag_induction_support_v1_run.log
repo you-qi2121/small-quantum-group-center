@@ -1,0 +1,27 @@
+M=7 mode=unfiltered n=2 pairs=31 -> 31 quadruples=43 negative_pairs=0 0.002s
+M=7 mode=unfiltered n=3 pairs=329 -> 329 quadruples=1101 negative_pairs=0 0.013s
+M=7 mode=unfiltered n=4 pairs=710 -> 710 quadruples=9017 negative_pairs=0 0.100s
+M=7 mode=unfiltered n=5 pairs=710 -> 710 quadruples=23643 negative_pairs=0 0.361s
+M=7 mode=unfiltered n=6 pairs=276 -> 276 quadruples=18181 negative_pairs=0 0.233s
+M=7 mode=unfiltered n=7 pairs=5 -> 5 quadruples=316 negative_pairs=0 0.019s
+M=7 mode=conditional n=2 pairs=31 -> 31 quadruples=43 negative_pairs=0 0.001s
+M=7 mode=conditional n=3 pairs=329 -> 329 quadruples=1101 negative_pairs=0 0.005s
+M=7 mode=conditional n=4 pairs=710 -> 709 quadruples=9014 negative_pairs=0 0.085s
+M=7 mode=conditional n=5 pairs=698 -> 697 quadruples=23579 negative_pairs=0 0.330s
+M=7 mode=conditional n=6 pairs=260 -> 260 quadruples=18030 negative_pairs=0 0.192s
+M=7 mode=conditional n=7 pairs=1 -> 1 quadruples=253 negative_pairs=0 0.006s
+M=8 mode=unfiltered n=2 pairs=42 -> 42 quadruples=57 negative_pairs=0 0.000s
+M=8 mode=unfiltered n=3 pairs=687 -> 687 quadruples=2184 negative_pairs=0 0.014s
+M=8 mode=unfiltered n=4 pairs=2140 -> 2140 quadruples=25401 negative_pairs=0 0.440s
+M=8 mode=unfiltered n=5 pairs=3362 -> 3362 quadruples=107038 negative_pairs=0 3.356s
+M=8 mode=unfiltered n=6 pairs=2867 -> 2867 quadruples=186723 negative_pairs=0 7.406s
+M=8 mode=unfiltered n=7 pairs=890 -> 890 quadruples=96040 negative_pairs=0 2.345s
+M=8 mode=unfiltered n=8 pairs=11 -> 11 quadruples=869 negative_pairs=1 0.122s
+M=8 mode=conditional n=2 pairs=42 -> 42 quadruples=57 negative_pairs=0 0.000s
+M=8 mode=conditional n=3 pairs=687 -> 687 quadruples=2184 negative_pairs=0 0.011s
+M=8 mode=conditional n=4 pairs=2140 -> 2139 quadruples=25398 negative_pairs=0 0.272s
+M=8 mode=conditional n=5 pairs=3328 -> 3327 quadruples=106896 negative_pairs=0 2.520s
+M=8 mode=conditional n=6 pairs=2777 -> 2777 quadruples=186064 negative_pairs=0 5.652s
+M=8 mode=conditional n=7 pairs=797 -> 797 quadruples=94895 negative_pairs=0 1.989s
+M=8 mode=conditional n=8 pairs=4 -> 4 quadruples=616 negative_pairs=0 0.030s
+Output /workspace/scratch/2943b1e550c4/typeA_z0_project/flag_induction_support_v1.json SHA256 11686ec8221d87127d5f6919409f5b0a8b817204c0c31ae13d3fd9d1a8ff3bec
