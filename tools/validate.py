@@ -23,13 +23,25 @@ with (ROOT/'data/centers.csv').open(newline='',encoding='utf-8') as f:
     expected=[{key:'' if r[key] is None else str(r[key]) for key in reader.fieldnames} for r in records]
     assert actual==expected,'CSV differs from canonical JSON'
 class Links(HTMLParser):
+    in_record=False
     def handle_starttag(self,tag,attrs):
+        if tag=='article':self.in_record=True
         for k,v in attrs:
             if k not in ('href','src') or not v:continue
             url=urlsplit(v)
+            repo='https://github.com/you-qi2121/small-quantum-group-center/'
+            if self.in_record and k=='href':
+                assert v.startswith(repo),f'Record link must point into the atlas repository: {v}'
+            for kind in ['blob','tree']:
+                prefix=repo+kind+'/main/'
+                if v.startswith(prefix):
+                    path=ROOT/unquote(urlsplit(v[len(prefix):]).path)
+                    assert path.exists(),f'Missing repository artifact: {path}'
             if url.scheme or not url.path:continue
             p=ROOT/unquote(url.path)
             assert p.is_file(),str(p)
+    def handle_endtag(self,tag):
+        if tag=='article':self.in_record=False
 for name in ['index','type-a','singular','other-types']:Links().feed((ROOT/f'{name}.html').read_text(encoding='utf-8'))
 for m in range(2,8):
     with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:

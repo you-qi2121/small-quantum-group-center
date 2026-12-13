@@ -2,12 +2,19 @@
 from pathlib import Path
 import html,json
 from datetime import date
+from urllib.parse import quote
 ROOT=Path(__file__).resolve().parents[1]
 catalog=json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))
 records=catalog['records']
 snapshot_date=date.fromisoformat(catalog['snapshot_date']).strftime('%d %B %Y').lstrip('0')
 esc=html.escape
 NAV=[('index.html','00','Introduction'),('type-a.html','01','Type A principal blocks'),('singular.html','02','Type A singular blocks'),('other-types.html','03','Other Lie types')]
+
+def repo_link(path,label,folder=False):
+    assert (ROOT/path).exists(),path
+    kind='tree' if folder else 'blob'
+    url=f'https://github.com/you-qi2121/small-quantum-group-center/{kind}/main/{quote(path,safe="/")}'
+    return f'<a href="{url}">{esc(label)}</a>'
 def fmt(v):return f'{v:,}' if isinstance(v,int) else '—'
 def table(r):
     if not r['table']:return '<p class="notice">Bigraded table not bundled. The reported total uses the project’s invariant-center dimension theorem.</p>'
@@ -24,14 +31,23 @@ def card(r):
     status=r['status'];flag='pending' if status.startswith('Project') or status.startswith('Partial') else ''
     title=f'sl<sub>{r["m"]}</sub>' if r['m'] else esc(r['lie_type'])
     block='Principal block' if r['block']=='Principal' else 'J = {'+', '.join(map(str,r['parabolic_subset']))+'}'
-    src=f'<a href="{esc(r["source_url"],quote=True)}" target="_blank" rel="noopener">Source ↗</a>'
-    if r.get('table_file'):src+=f' · <a href="{esc(r["table_file"],quote=True)}" download>Original TeX</a>'
-    if r['m'] and 2<=r['m']<=7:src+=f' · <a href="downloads/sl{r["m"]}.zip" download>Python package ↓</a>'
+    links=[repo_link('data/centers.json','Data in repository')]
+    if r.get('table_file'):links.append(repo_link(r['table_file'],'Table (TeX)'))
+    if r['m'] and 2<=r['m']<=7:
+        links.append(repo_link(f'downloads/sl{r["m"]}.zip','Python package'))
+    if r['m']==6 and r['block']=='Principal':
+        links.extend([repo_link('packages/legacy/SL6_B2_CERTIFICATE.json','b=2 certificate'),
+                      repo_link('packages/legacy/SL6_B3_CERTIFICATE.json','b=3 certificate'),
+                      repo_link('packages/legacy','Code and matrix files',folder=True)])
+    if r['m']==7 and r['block']=='Principal':
+        links.extend([repo_link('packages/legacy/sl7_support_audit.json','Support audit'),
+                      repo_link('packages/legacy/verify_sl7_support.py','Support verifier')])
+    src=' · '.join(links)
     search=esc(' '.join(str(r.get(k,'')) for k in ['id','lie_type','m','block','status','source','g_action']).lower(),quote=True)
     return f'''<article class="record" id="{r['id']}" data-search="{search}" data-status="{esc(status)}">
 <div class="record-top"><div><span class="eyebrow">{esc(r['lie_type'])} / {esc(block)}</span><h2>{title}</h2></div><span class="badge {flag}">{esc(status)}</span></div>
 <div class="metrics"><div><span>Center dimension</span><strong>{fmt(r['dimension'])}</strong></div><div><span>G-invariant dimension</span><strong>{fmt(r['invariant_dimension'])}</strong></div><div><span>G-action</span><strong class="action">{esc(r['g_action'])}</strong></div></div>
-<details><summary>Explore bigrading &amp; evidence <span>＋</span></summary>{table(r)}{representation(r)}<p class="muted">{esc(r['local_verification'])}</p><p class="muted">{esc(r['assumptions'])}</p><p class="source">{esc(r['source'])}<br>{src}</p></details></article>'''
+<details><summary>Explore bigrading &amp; evidence <span>＋</span></summary>{table(r)}{representation(r)}<p class="muted">{esc(r['local_verification'])}</p><p class="muted">{esc(r['assumptions'])}</p><p class="source">{src}</p></details></article>'''
 def refs():return '''<section class="references" id="references"><h2>Research foundations</h2>
 <a href="https://arxiv.org/abs/2205.05951">Bezrukavnikov, Boixeda Alvarez, Shan and Vasserot <span>A geometric realization of the center of the small quantum group ↗</span></a>
 <a href="https://arxiv.org/abs/2104.09543">Boixeda Alvarez and Losev <span>Affine Springer Fibers, Procesi bundles, and Cherednik algebras ↗</span></a>
@@ -44,10 +60,10 @@ def shell(file,title,desc,body):
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'><span>{n}</span>{name}</a>' for f,n,name in NAV)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc,quote=True)}"><title>{esc(title)} · Small Quantum Group Center Atlas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/app.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark">z<sub>0</sub></span><span>SMALL QUANTUM GROUP<br><b>CENTER ATLAS</b></span></a><span class="header-note">A computational research database</span><a class="repo" href="https://github.com/you-qi2121/small-quantum-group-center">Code &amp; data ↗</a></header>
-<div class="layout"><aside><nav aria-label="Main navigation">{nav}</nav><div class="aside-note"><span class="dot"></span> Research snapshot<br><strong>{snapshot_date}</strong><p>Source-linked records.<br>Explicit verification scope.</p></div></aside><main id="main">{body}</main></div>
+<div class="layout"><aside><nav aria-label="Main navigation">{nav}</nav><div class="aside-note"><span class="dot"></span> Research snapshot<br><strong>{snapshot_date}</strong><p>Repository data and code.<br>Explicit verification scope.</p></div></aside><main id="main">{body}</main></div>
 <footer><span>Small Quantum Group Center Atlas<br>Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi using Codex.</span><span><a href="index.html#acknowledgments">Acknowledgments</a> · <a href="PROVENANCE.md">Attribution</a> · <a href="data/README.md">Data conventions</a> · <a href="README.md">Reproduction guide</a></span></footer></body></html>'''
 intro='''<section class="hero"><p class="eyebrow">00 / THE DATABASE</p><h1>The center,<br><em>with its symmetries.</em></h1><p class="lead">An atlas of the <i>G</i>-structure on <span class="math">𝔷<sub>0</sub>(𝔤)</span>, the center of the principal block of the small quantum group. Explore computed representations, bigradings, and the code behind the evidence.</p><div class="hero-actions"><a class="button" href="type-a.html">Explore type A <span>↗</span></a><a href="data/centers.json" download>Download the catalog ↓</a></div><div class="dynkin" aria-label="Dynkin diagram of type A6"><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="diagram-label">A<sub>6</sub> &nbsp; / &nbsp; sl<sub>7</sub></span></section>
-<section class="stat-strip"><div><strong>2 — 7</strong><span>Type A sizes in focus</span></div><div><strong>44</strong><span>Source-linked block records</span></div><div><strong>6</strong><span>Rank-specific Python interfaces</span></div></section>
+<section class="stat-strip"><div><strong>2 — 7</strong><span>Type A sizes in focus</span></div><div><strong>44</strong><span>Block records with repository data</span></div><div><strong>6</strong><span>Rank-specific Python interfaces</span></div></section>
 <section class="two-col"><div><p class="eyebrow">THE QUESTION</p><h2>How does <i>G</i> act<br>on the center?</h2></div><div><p>The adjoint action of Lusztig’s big quantum group induces the classical Lie algebra action on the center. We record its irreducible constituents, including the trivial representation, alongside the natural bigrading.</p><div class="equation">𝔷<sub>0</sub>(𝔤) ≅ ⨁<sub>λ</sub> L(λ)<sup>⊕ m<sub>λ</sub></sup></div><p>The invariant center counts the trivial constituents. In type A, the project investigates whether every constituent is trivial. Other Lie types already exhibit nontrivial representations.</p><p>The subscript 0 means the principal block; it does not mean the center of the entire small quantum group. Singular-block records specify a parabolic subset separately.</p></div></section>
 <section class="two-col"><div><p class="eyebrow">READING THE EVIDENCE</p><h2>Results you can trace.</h2></div><div><p><b>Published computation</b> means a table imported from a cited source. Its numerical consistency is checked here; the original BGG calculation has not been rerun.</p><p><b>Project-reported verification</b> marks the full sl<sub>6</sub> and sl<sub>7</sub> results reported in the project. Their complete flag-induction archive is still needed for reproduction here. The recovered earlier column calculations are bundled.</p><p><b>Partial computation</b> retains known entries and displays unknown entries as “?”. No subtotal is presented as the full dimension.</p><p>Geometric identifications retain the hypotheses of their sources. In the current type-A manuscript: odd root order ℓ &gt; m, with gcd(ℓ,m)=1. The G-action is distinct from the Lefschetz sl<sub>2</sub>-action.</p></div></section>
 <section class="downloads"><div><p class="eyebrow">OPEN DATA</p><h2>Take the mathematics with you.</h2><p>Portable records with provenance, dimensions, and representation data.</p></div><div><a href="data/centers.json" download>JSON ↓</a><a href="data/centers.csv" download>CSV ↓</a><a href="data/centers.sqlite" download>SQLite ↓</a></div></section>'''+refs()+'''<section class="two-col" id="acknowledgments"><div><p class="eyebrow">SUPPORT</p><h2>Acknowledgments</h2></div><div><p>We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).</p></div></section>'''
@@ -63,6 +79,6 @@ for file,no,title,desc,sub,rows,note in pages:
     if file=='type-a.html':body+='''<section class="two-col"><div><p class="eyebrow">REPRODUCE</p><h2>One interface per size.</h2></div><div><pre><code>python -m packages.sl6 list-code
 python -m packages.sl6 run \\
   --script certify_sl6_b2.py \\
-  --output run-sl6-b2</code></pre><p>This command checks the recovered b=2 witnesses. Rank packages share the unchanged legacy modules, preserving original imports and certificate paths. Each downloaded package includes that backend and the catalog. See its README for dependencies and verification limits.</p><a href="data/code_inventory.json">Browse source-file hashes ↗</a></div></section>'''
+  --output run-sl6-b2</code></pre><p>This command checks the recovered b=2 witnesses. Rank packages share the unchanged legacy modules, preserving original imports and certificate paths. Each downloaded package includes that backend and the catalog. See its README for dependencies and verification limits.</p><a href="https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/ARTIFACTS.md">Browse data, code and certificates ↗</a></div></section>'''
     (ROOT/file).write_text(shell(file,title,desc,body),encoding='utf-8')
 print('Built four pages.')

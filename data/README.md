@@ -14,3 +14,5 @@ The partial D4 source prints a subtotal as 'all'; we deliberately leave its
 total dimension null. Importing a published table is not rerunning its proof.
 SL6/SL7 full-center dimensions are project-reported, conditional on the
 manuscript's invariant dimension theorem; their complete archive is missing.
+
+See [Data, code and verification files](ARTIFACTS.md) for the repository inventory and verification limits.
