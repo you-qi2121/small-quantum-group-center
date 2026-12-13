@@ -1,0 +1,25 @@
+{
+  "n": 6,
+  "lambda_e_coordinates": [
+    1,
+    1,
+    0,
+    0,
+    -1,
+    -1
+  ],
+  "prime": 1000003,
+  "maps_checked": 2910,
+  "available_maps": 2910,
+  "total_edges": 3708,
+  "completed_diamonds_checked": 5301,
+  "incomplete_diamonds": 3933,
+  "coefficient_denominator_primes": [],
+  "failures": [],
+  "passed": true,
+  "elapsed_seconds": 83.822,
+  "missing_edges_entire_graph": 798,
+  "requested_minimum_target_length": 8,
+  "missing_requested_edges": 0,
+  "operator_cache_sha256": "2327b057af155a252e5a4b12c6b2f959cee7bada8114605f9eb0310268082d3c"
+}

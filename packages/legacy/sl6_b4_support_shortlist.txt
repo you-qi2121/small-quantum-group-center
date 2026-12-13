@@ -1,0 +1,98 @@
+passed: all A1/A2 characters with b<=2, and every Weyl inverse
+a=4, degree=0, candidates=14
+  labels=[3, 0, 1, 0, 0], local=[0,4,65], chi=-33
+  labels=[0, 3, 0, 0, 0], local=[0,2,49], chi=0
+  labels=[1, 1, 0, 1, 1], local=[0,1,22], chi=-126
+  labels=[1, 1, 1, 0, 0], local=[0,36,434], chi=-137
+  labels=[2, 0, 0, 0, 2], local=[0,160,1664], chi=-161
+  labels=[2, 0, 0, 1, 0], local=[0,542,4696], chi=-216
+  labels=[0, 0, 0, 3, 0], local=[0,2,49], chi=0
+  labels=[0, 0, 1, 0, 3], local=[0,4,65], chi=-33
+  labels=[0, 0, 1, 1, 1], local=[0,36,434], chi=-137
+  labels=[0, 0, 2, 0, 0], local=[0,430,3669], chi=-102
+  labels=[0, 1, 0, 0, 2], local=[0,542,4696], chi=-216
+  labels=[0, 1, 0, 1, 0], local=[0,1594,12120], chi=-210
+  labels=[1, 0, 0, 0, 1], local=[0,17395,105116], chi=-145
+  labels=[0, 0, 0, 0, 0], local=[0,167726,812823], chi=60
+a=5, degree=1, candidates=13
+  labels=[3, 0, 1, 0, 0], local=[0,2,77], chi=-2
+  labels=[0, 3, 0, 0, 0], local=[0,2,81], chi=0
+  labels=[1, 1, 1, 0, 0], local=[2,36,587], chi=-10
+  labels=[2, 0, 0, 0, 2], local=[10,205,2040], chi=67
+  labels=[2, 0, 0, 1, 0], local=[69,817,6348], chi=-54
+  labels=[0, 0, 0, 3, 0], local=[0,2,81], chi=0
+  labels=[0, 0, 1, 0, 3], local=[0,2,77], chi=-2
+  labels=[0, 0, 1, 1, 1], local=[2,36,587], chi=-10
+  labels=[0, 0, 2, 0, 0], local=[61,665,5206], chi=-78
+  labels=[0, 1, 0, 0, 2], local=[69,817,6348], chi=-54
+  labels=[0, 1, 0, 1, 0], local=[294,2722,17605], chi=-387
+  labels=[1, 0, 0, 0, 1], local=[5752,40345,165867], chi=-447
+  labels=[0, 0, 0, 0, 0], local=[103761,552486,1595652], chi=-220
+a=6, degree=2, candidates=13
+  labels=[3, 0, 1, 0, 0], local=[0,2,70], chi=68
+  labels=[0, 3, 0, 0, 0], local=[0,4,92], chi=0
+  labels=[1, 1, 1, 0, 0], local=[0,36,652], chi=146
+  labels=[2, 0, 0, 0, 2], local=[5,178,1957], chi=140
+  labels=[2, 0, 0, 1, 0], local=[55,820,6570], chi=227
+  labels=[0, 0, 0, 3, 0], local=[0,4,92], chi=0
+  labels=[0, 0, 1, 0, 3], local=[0,2,70], chi=68
+  labels=[0, 0, 1, 1, 1], local=[0,36,652], chi=146
+  labels=[0, 0, 2, 0, 0], local=[51,766,6033], chi=133
+  labels=[0, 1, 0, 0, 2], local=[55,820,6570], chi=227
+  labels=[0, 1, 0, 1, 0], local=[298,3062,18826], chi=320
+  labels=[1, 0, 0, 0, 1], local=[9261,49197,180250], chi=365
+  labels=[0, 0, 0, 0, 0], local=[253591,854801,1990503], chi=106
+a=7, degree=3, candidates=13
+  labels=[3, 0, 1, 0, 0], local=[0,1,47], chi=-60
+  labels=[0, 3, 0, 0, 0], local=[0,4,78], chi=0
+  labels=[1, 1, 1, 0, 0], local=[0,33,570], chi=-4
+  labels=[2, 0, 0, 0, 2], local=[2,139,1531], chi=-141
+  labels=[2, 0, 0, 1, 0], local=[35,676,5258], chi=9
+  labels=[0, 0, 0, 3, 0], local=[0,4,78], chi=0
+  labels=[0, 0, 1, 0, 3], local=[0,1,47], chi=-60
+  labels=[0, 0, 1, 1, 1], local=[0,33,570], chi=-4
+  labels=[0, 0, 2, 0, 0], local=[43,814,5641], chi=44
+  labels=[0, 1, 0, 0, 2], local=[35,676,5258], chi=9
+  labels=[0, 1, 0, 1, 0], local=[226,2628,16038], chi=234
+  labels=[1, 0, 0, 0, 1], local=[8110,42738,150617], chi=244
+  labels=[0, 0, 0, 0, 0], local=[300225,863478,1789613], chi=151
+a=8, degree=4, candidates=11
+  labels=[0, 3, 0, 0, 0], local=[0,3,47], chi=0
+  labels=[1, 1, 1, 0, 0], local=[0,21,386], chi=-96
+  labels=[2, 0, 0, 0, 2], local=[2,88,738], chi=12
+  labels=[2, 0, 0, 1, 0], local=[22,422,3070], chi=-156
+  labels=[0, 0, 0, 3, 0], local=[0,3,47], chi=0
+  labels=[0, 0, 1, 1, 1], local=[0,21,386], chi=-96
+  labels=[0, 0, 2, 0, 0], local=[41,668,4042], chi=-81
+  labels=[0, 1, 0, 0, 2], local=[22,422,3070], chi=-156
+  labels=[0, 1, 0, 1, 0], local=[132,1957,10825], chi=-214
+  labels=[1, 0, 0, 0, 1], local=[5231,29796,94971], chi=-335
+  labels=[0, 0, 0, 0, 0], local=[236797,648547,1237920], chi=-219
+a=9, degree=5, candidates=11
+  labels=[0, 3, 0, 0, 0], local=[0,1,15], chi=0
+  labels=[1, 1, 1, 0, 0], local=[0,10,176], chi=31
+  labels=[2, 0, 0, 0, 2], local=[0,17,249], chi=68
+  labels=[2, 0, 0, 1, 0], local=[7,169,1387], chi=54
+  labels=[0, 0, 0, 3, 0], local=[0,1,15], chi=0
+  labels=[0, 0, 1, 1, 1], local=[0,10,176], chi=31
+  labels=[0, 0, 2, 0, 0], local=[24,414,2132], chi=-35
+  labels=[0, 1, 0, 0, 2], local=[7,169,1387], chi=54
+  labels=[0, 1, 0, 1, 0], local=[85,1083,5592], chi=-86
+  labels=[1, 0, 0, 0, 1], local=[2906,15071,45420], chi=-47
+  labels=[0, 0, 0, 0, 0], local=[142951,380512,674119], chi=59
+a=10, degree=6, candidates=8
+  labels=[1, 1, 1, 0, 0], local=[0,2,47], chi=26
+  labels=[2, 0, 0, 1, 0], local=[0,56,473], chi=54
+  labels=[0, 0, 1, 1, 1], local=[0,2,47], chi=26
+  labels=[0, 0, 2, 0, 0], local=[11,174,779], chi=50
+  labels=[0, 1, 0, 0, 2], local=[0,56,473], chi=54
+  labels=[0, 1, 0, 1, 0], local=[26,452,2150], chi=94
+  labels=[1, 0, 0, 0, 1], local=[1002,5716,16246], chi=201
+  labels=[0, 0, 0, 0, 0], local=[67493,177384,291405], chi=78
+a=11, degree=7, candidates=6
+  labels=[2, 0, 0, 1, 0], local=[0,13,100], chi=-37
+  labels=[0, 0, 2, 0, 0], local=[2,41,186], chi=5
+  labels=[0, 1, 0, 0, 2], local=[0,13,100], chi=-37
+  labels=[0, 1, 0, 1, 0], local=[6,124,564], chi=23
+  labels=[1, 0, 0, 0, 1], local=[238,1558,3938], chi=-13
+  labels=[0, 0, 0, 0, 0], local=[25016,65304,96625], chi=-5

@@ -1,0 +1,30 @@
+[
+  {
+    "cache": "sl6_omega2_omega4_bgg_maps_full.jsonl",
+    "cache_sha256_unchanged": "ae92ec1d29bc356739d65f9e4026b6eec7bfe345f16cd53e41a27cf3e6543a1e",
+    "canonical_PBW_words_checked": 28818,
+    "edges_checked": 3708,
+    "diamonds_checked": 9234
+  },
+  {
+    "cache": "sl6_2omega3_bgg_maps_full.jsonl",
+    "cache_sha256_unchanged": "fbaa78083464249ae244d5534ca784b831786f61fdcb4d03e2478fa8455e8211",
+    "canonical_PBW_words_checked": 45026,
+    "edges_checked": 3708,
+    "diamonds_checked": 9234
+  },
+  {
+    "cache": "sl6_2omega1_omega4_bgg_maps_full_recovered.jsonl",
+    "cache_sha256_unchanged": "1de2377dc574d1021f854fa36bbc8edec28a53fef8bfd2352d7c037ed83cb5d4",
+    "canonical_PBW_words_checked": 47662,
+    "edges_checked": 3708,
+    "diamonds_checked": 9234
+  },
+  {
+    "cache": "sl6_2theta_bgg_maps_full.jsonl",
+    "cache_sha256_unchanged": "0d7384c06ffed0f2b228ba9507633aa245e1bd05374bb6e08f8feba294bca16a",
+    "canonical_PBW_words_checked": 66590,
+    "edges_checked": 3708,
+    "diamonds_checked": 9234
+  }
+]

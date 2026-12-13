@@ -1,0 +1,134 @@
+{
+  "small_rank_audits": [
+    {
+      "n": 3,
+      "lambda_e_coordinates": [
+        0,
+        0,
+        0
+      ],
+      "prime": 1000003,
+      "maps_checked": 8,
+      "available_maps": 8,
+      "total_edges": 8,
+      "completed_diamonds_checked": 4,
+      "incomplete_diamonds": 0,
+      "missing_requested_edges": 0,
+      "coefficient_denominator_primes": [],
+      "failures": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "n": 3,
+      "lambda_e_coordinates": [
+        1,
+        0,
+        -1
+      ],
+      "prime": 1000003,
+      "maps_checked": 8,
+      "available_maps": 8,
+      "total_edges": 8,
+      "completed_diamonds_checked": 4,
+      "incomplete_diamonds": 0,
+      "missing_requested_edges": 0,
+      "coefficient_denominator_primes": [],
+      "failures": [],
+      "elapsed_seconds": 0.001
+    },
+    {
+      "n": 3,
+      "lambda_e_coordinates": [
+        2,
+        0,
+        -2
+      ],
+      "prime": 1000003,
+      "maps_checked": 8,
+      "available_maps": 8,
+      "total_edges": 8,
+      "completed_diamonds_checked": 4,
+      "incomplete_diamonds": 0,
+      "missing_requested_edges": 0,
+      "coefficient_denominator_primes": [],
+      "failures": [],
+      "elapsed_seconds": 0.001
+    },
+    {
+      "n": 4,
+      "lambda_e_coordinates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "prime": 1000003,
+      "maps_checked": 58,
+      "available_maps": 58,
+      "total_edges": 58,
+      "completed_diamonds_checked": 63,
+      "incomplete_diamonds": 0,
+      "missing_requested_edges": 0,
+      "coefficient_denominator_primes": [],
+      "failures": [],
+      "elapsed_seconds": 0.004
+    },
+    {
+      "n": 4,
+      "lambda_e_coordinates": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "prime": 1000003,
+      "maps_checked": 58,
+      "available_maps": 58,
+      "total_edges": 58,
+      "completed_diamonds_checked": 63,
+      "incomplete_diamonds": 0,
+      "missing_requested_edges": 0,
+      "coefficient_denominator_primes": [],
+      "failures": [],
+      "elapsed_seconds": 0.011
+    }
+  ],
+  "independent_A2_formula_checks": [
+    {
+      "lambda": [
+        0,
+        0,
+        0
+      ],
+      "published_formula_matches": true,
+      "number_of_terms": 2
+    },
+    {
+      "lambda": [
+        1,
+        0,
+        -1
+      ],
+      "published_formula_matches": true,
+      "number_of_terms": 3
+    },
+    {
+      "lambda": [
+        2,
+        0,
+        -2
+      ],
+      "published_formula_matches": true,
+      "number_of_terms": 4
+    },
+    {
+      "lambda": [
+        3,
+        0,
+        -3
+      ],
+      "published_formula_matches": true,
+      "number_of_terms": 5
+    }
+  ]
+}

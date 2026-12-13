@@ -1,0 +1,3611 @@
+{
+  "n": 6,
+  "a": 7,
+  "b": 3,
+  "i": 4,
+  "j": 10,
+  "k": -14,
+  "highest_weight_e": [
+    1,
+    1,
+    0,
+    0,
+    -1,
+    -1
+  ],
+  "prime": 1000003,
+  "all_chain_dimensions": {
+    "3": 12,
+    "4": 272,
+    "5": 1889,
+    "6": 4750,
+    "7": 4647,
+    "8": 1735,
+    "9": 246,
+    "10": 22
+  },
+  "rational_incoming_rank_from_negative_HH_vanishing": 12,
+  "outgoing_rank_required_for_vanishing": 260,
+  "differentials": {
+    "4": {
+      "shape": [
+        1889,
+        272
+      ],
+      "rank_mod_p": 260,
+      "nonzero_entries": 3428,
+      "sha256_int64_little_endian": "b2406a8ebeb00382b2e9d9a00b744c9bdbb35714002346995f9f2d8be2234711",
+      "rank_witness_pivots": [
+        {
+          "row": 37,
+          "column": 0,
+          "elimination_pivot": 1000000
+        },
+        {
+          "row": 16,
+          "column": 1,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 38,
+          "column": 2,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 39,
+          "column": 3,
+          "elimination_pivot": 3
+        },
+        {
+          "row": 40,
+          "column": 4,
+          "elimination_pivot": 1000000
+        },
+        {
+          "row": 17,
+          "column": 5,
+          "elimination_pivot": 12
+        },
+        {
+          "row": 270,
+          "column": 6,
+          "elimination_pivot": 120
+        },
+        {
+          "row": 1,
+          "column": 7,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 5,
+          "column": 8,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 4,
+          "column": 9,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 7,
+          "column": 10,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 10,
+          "column": 11,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 70,
+          "column": 12,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 14,
+          "column": 13,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 15,
+          "column": 14,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 77,
+          "column": 15,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 28,
+          "column": 16,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 78,
+          "column": 17,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 19,
+          "column": 18,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 22,
+          "column": 19,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 25,
+          "column": 20,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 29,
+          "column": 21,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 42,
+          "column": 22,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 72,
+          "column": 23,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 32,
+          "column": 24,
+          "elimination_pivot": 3
+        },
+        {
+          "row": 43,
+          "column": 25,
+          "elimination_pivot": 1000000
+        },
+        {
+          "row": 48,
+          "column": 26,
+          "elimination_pivot": 1000000
+        },
+        {
+          "row": 206,
+          "column": 27,
+          "elimination_pivot": 3
+        },
+        {
+          "row": 263,
+          "column": 28,
+          "elimination_pivot": 999943
+        },
+        {
+          "row": 204,
+          "column": 29,
+          "elimination_pivot": 36
+        },
+        {
+          "row": 92,
+          "column": 30,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 93,
+          "column": 31,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 94,
+          "column": 32,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 90,
+          "column": 33,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 125,
+          "column": 34,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 106,
+          "column": 35,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 126,
+          "column": 36,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 127,
+          "column": 37,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 107,
+          "column": 38,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 108,
+          "column": 39,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 113,
+          "column": 40,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 89,
+          "column": 41,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 95,
+          "column": 42,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 96,
+          "column": 43,
+          "elimination_pivot": 24
+        },
+        {
+          "row": 98,
+          "column": 44,
+          "elimination_pivot": 24
+        },
+        {
+          "row": 117,
+          "column": 45,
+          "elimination_pivot": 999991
+        },
+        {
+          "row": 99,
+          "column": 46,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 240,
+          "column": 47,
+          "elimination_pivot": 4
+        },
+        {
+          "row": 100,
+          "column": 48,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 119,
+          "column": 49,
+          "elimination_pivot": 999991
+        },
+        {
+          "row": 241,
+          "column": 50,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 226,
+          "column": 51,
+          "elimination_pivot": 4
+        },
+        {
+          "row": 103,
+          "column": 52,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 110,
+          "column": 53,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 91,
+          "column": 54,
+          "elimination_pivot": 24
+        },
+        {
+          "row": 112,
+          "column": 55,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 97,
+          "column": 56,
+          "elimination_pivot": 24
+        },
+        {
+          "row": 149,
+          "column": 57,
+          "elimination_pivot": 720
+        },
+        {
+          "row": 120,
+          "column": 58,
+          "elimination_pivot": 72
+        },
+        {
+          "row": 286,
+          "column": 59,
+          "elimination_pivot": 144
+        },
+        {
+          "row": 122,
+          "column": 60,
+          "elimination_pivot": 72
+        },
+        {
+          "row": 288,
+          "column": 61,
+          "elimination_pivot": 144
+        },
+        {
+          "row": 129,
+          "column": 62,
+          "elimination_pivot": 999949
+        },
+        {
+          "row": 299,
+          "column": 63,
+          "elimination_pivot": 999907
+        },
+        {
+          "row": 202,
+          "column": 64,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 208,
+          "column": 65,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 209,
+          "column": 66,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 210,
+          "column": 67,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 680,
+          "column": 68,
+          "elimination_pivot": 999403
+        },
+        {
+          "row": 215,
+          "column": 69,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 264,
+          "column": 70,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 370,
+          "column": 71,
+          "elimination_pivot": 12
+        },
+        {
+          "row": 274,
+          "column": 72,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 275,
+          "column": 73,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 783,
+          "column": 74,
+          "elimination_pivot": 233334
+        },
+        {
+          "row": 262,
+          "column": 75,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 265,
+          "column": 76,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 453,
+          "column": 77,
+          "elimination_pivot": 999967
+        },
+        {
+          "row": 269,
+          "column": 78,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 266,
+          "column": 79,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 272,
+          "column": 80,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 279,
+          "column": 81,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 785,
+          "column": 82,
+          "elimination_pivot": 700002
+        },
+        {
+          "row": 280,
+          "column": 83,
+          "elimination_pivot": 144
+        },
+        {
+          "row": 282,
+          "column": 84,
+          "elimination_pivot": 72
+        },
+        {
+          "row": 283,
+          "column": 85,
+          "elimination_pivot": 72
+        },
+        {
+          "row": 281,
+          "column": 86,
+          "elimination_pivot": 999967
+        },
+        {
+          "row": 292,
+          "column": 87,
+          "elimination_pivot": 72
+        },
+        {
+          "row": 1336,
+          "column": 88,
+          "elimination_pivot": 999751
+        },
+        {
+          "row": 404,
+          "column": 89,
+          "elimination_pivot": 3
+        },
+        {
+          "row": 284,
+          "column": 90,
+          "elimination_pivot": 24
+        },
+        {
+          "row": 294,
+          "column": 91,
+          "elimination_pivot": 72
+        },
+        {
+          "row": 1338,
+          "column": 92,
+          "elimination_pivot": 999751
+        },
+        {
+          "row": 285,
+          "column": 93,
+          "elimination_pivot": 999931
+        },
+        {
+          "row": 303,
+          "column": 94,
+          "elimination_pivot": 999955
+        },
+        {
+          "row": 1340,
+          "column": 95,
+          "elimination_pivot": 168
+        },
+        {
+          "row": 287,
+          "column": 96,
+          "elimination_pivot": 72
+        },
+        {
+          "row": 364,
+          "column": 97,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 365,
+          "column": 98,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 374,
+          "column": 99,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 368,
+          "column": 100,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 372,
+          "column": 101,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 367,
+          "column": 102,
+          "elimination_pivot": 24
+        },
+        {
+          "row": 373,
+          "column": 103,
+          "elimination_pivot": 999979
+        },
+        {
+          "row": 478,
+          "column": 104,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 513,
+          "column": 105,
+          "elimination_pivot": 120
+        },
+        {
+          "row": 550,
+          "column": 106,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 495,
+          "column": 107,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 537,
+          "column": 108,
+          "elimination_pivot": 120
+        },
+        {
+          "row": 516,
+          "column": 109,
+          "elimination_pivot": 999763
+        },
+        {
+          "row": 476,
+          "column": 110,
+          "elimination_pivot": 999967
+        },
+        {
+          "row": 479,
+          "column": 111,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 480,
+          "column": 112,
+          "elimination_pivot": 999985
+        },
+        {
+          "row": 546,
+          "column": 113,
+          "elimination_pivot": 1000000
+        },
+        {
+          "row": 483,
+          "column": 114,
+          "elimination_pivot": 999985
+        },
+        {
+          "row": 477,
+          "column": 115,
+          "elimination_pivot": 999994
+        },
+        {
+          "row": 650,
+          "column": 116,
+          "elimination_pivot": 3
+        },
+        {
+          "row": 494,
+          "column": 117,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 498,
+          "column": 118,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 482,
+          "column": 119,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 489,
+          "column": 120,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 552,
+          "column": 121,
+          "elimination_pivot": 1000000
+        },
+        {
+          "row": 548,
+          "column": 122,
+          "elimination_pivot": 3
+        },
+        {
+          "row": 484,
+          "column": 123,
+          "elimination_pivot": 999985
+        },
+        {
+          "row": 547,
+          "column": 124,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 1162,
+          "column": 125,
+          "elimination_pivot": 999967
+        },
+        {
+          "row": 554,
+          "column": 126,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 1805,
+          "column": 127,
+          "elimination_pivot": 999835
+        },
+        {
+          "row": 549,
+          "column": 128,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1166,
+          "column": 129,
+          "elimination_pivot": 36
+        },
+        {
+          "row": 672,
+          "column": 130,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 673,
+          "column": 131,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 674,
+          "column": 132,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 679,
+          "column": 133,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 682,
+          "column": 134,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 683,
+          "column": 135,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 684,
+          "column": 136,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 685,
+          "column": 137,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 677,
+          "column": 138,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 713,
+          "column": 139,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 681,
+          "column": 140,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 698,
+          "column": 141,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 686,
+          "column": 142,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 773,
+          "column": 143,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 694,
+          "column": 144,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 697,
+          "column": 145,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 743,
+          "column": 146,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 700,
+          "column": 147,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 819,
+          "column": 148,
+          "elimination_pivot": 148056
+        },
+        {
+          "row": 788,
+          "column": 149,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 787,
+          "column": 151,
+          "elimination_pivot": 999999
+        },
+        {
+          "row": 821,
+          "column": 153,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 836,
+          "column": 155,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 841,
+          "column": 156,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 834,
+          "column": 157,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 835,
+          "column": 158,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 840,
+          "column": 159,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 843,
+          "column": 160,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 853,
+          "column": 161,
+          "elimination_pivot": 21600
+        },
+        {
+          "row": 861,
+          "column": 162,
+          "elimination_pivot": 978403
+        },
+        {
+          "row": 845,
+          "column": 163,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 848,
+          "column": 164,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 849,
+          "column": 165,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 862,
+          "column": 166,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 917,
+          "column": 167,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 918,
+          "column": 168,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 920,
+          "column": 169,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 925,
+          "column": 170,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 919,
+          "column": 171,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 901,
+          "column": 172,
+          "elimination_pivot": 446668
+        },
+        {
+          "row": 863,
+          "column": 173,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 872,
+          "column": 174,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 878,
+          "column": 175,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 938,
+          "column": 176,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 1100,
+          "column": 177,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 939,
+          "column": 178,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 936,
+          "column": 179,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 941,
+          "column": 180,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 888,
+          "column": 181,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 892,
+          "column": 182,
+          "elimination_pivot": 4
+        },
+        {
+          "row": 897,
+          "column": 183,
+          "elimination_pivot": 4
+        },
+        {
+          "row": 900,
+          "column": 184,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 903,
+          "column": 185,
+          "elimination_pivot": 999999
+        },
+        {
+          "row": 904,
+          "column": 186,
+          "elimination_pivot": 4
+        },
+        {
+          "row": 1059,
+          "column": 187,
+          "elimination_pivot": 666669
+        },
+        {
+          "row": 999,
+          "column": 188,
+          "elimination_pivot": 720
+        },
+        {
+          "row": 1030,
+          "column": 189,
+          "elimination_pivot": 120
+        },
+        {
+          "row": 992,
+          "column": 190,
+          "elimination_pivot": 999985
+        },
+        {
+          "row": 995,
+          "column": 191,
+          "elimination_pivot": 999985
+        },
+        {
+          "row": 1000,
+          "column": 192,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 1001,
+          "column": 193,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 1056,
+          "column": 194,
+          "elimination_pivot": 300001
+        },
+        {
+          "row": 993,
+          "column": 195,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 997,
+          "column": 196,
+          "elimination_pivot": 18
+        },
+        {
+          "row": 1008,
+          "column": 197,
+          "elimination_pivot": 12
+        },
+        {
+          "row": 1054,
+          "column": 198,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1061,
+          "column": 199,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 1721,
+          "column": 200,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1062,
+          "column": 201,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1423,
+          "column": 202,
+          "elimination_pivot": 500002
+        },
+        {
+          "row": 1163,
+          "column": 203,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 1164,
+          "column": 204,
+          "elimination_pivot": 12
+        },
+        {
+          "row": 1165,
+          "column": 205,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1170,
+          "column": 206,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1167,
+          "column": 207,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1799,
+          "column": 208,
+          "elimination_pivot": 999919
+        },
+        {
+          "row": 1175,
+          "column": 209,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1169,
+          "column": 210,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1168,
+          "column": 211,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1173,
+          "column": 212,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1213,
+          "column": 213,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 1176,
+          "column": 214,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1177,
+          "column": 215,
+          "elimination_pivot": 12
+        },
+        {
+          "row": 1182,
+          "column": 216,
+          "elimination_pivot": 6
+        },
+        {
+          "row": 1171,
+          "column": 217,
+          "elimination_pivot": 999997
+        },
+        {
+          "row": 1800,
+          "column": 218,
+          "elimination_pivot": 999919
+        },
+        {
+          "row": 1332,
+          "column": 219,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 1331,
+          "column": 220,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1334,
+          "column": 221,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1339,
+          "column": 222,
+          "elimination_pivot": 84
+        },
+        {
+          "row": 1344,
+          "column": 225,
+          "elimination_pivot": 999919
+        },
+        {
+          "row": 1337,
+          "column": 227,
+          "elimination_pivot": 999919
+        },
+        {
+          "row": 1371,
+          "column": 228,
+          "elimination_pivot": 4
+        },
+        {
+          "row": 1407,
+          "column": 229,
+          "elimination_pivot": 3
+        },
+        {
+          "row": 1425,
+          "column": 230,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 1472,
+          "column": 232,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1473,
+          "column": 233,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1474,
+          "column": 234,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 1475,
+          "column": 235,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 1477,
+          "column": 236,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1481,
+          "column": 237,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 1483,
+          "column": 238,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1484,
+          "column": 239,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 1485,
+          "column": 240,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 1502,
+          "column": 241,
+          "elimination_pivot": 1200
+        },
+        {
+          "row": 1482,
+          "column": 242,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1486,
+          "column": 243,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1490,
+          "column": 244,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1492,
+          "column": 245,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1493,
+          "column": 246,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1638,
+          "column": 247,
+          "elimination_pivot": 1260
+        },
+        {
+          "row": 1647,
+          "column": 248,
+          "elimination_pivot": 999823
+        },
+        {
+          "row": 1636,
+          "column": 249,
+          "elimination_pivot": 999982
+        },
+        {
+          "row": 1639,
+          "column": 250,
+          "elimination_pivot": 999996
+        },
+        {
+          "row": 1640,
+          "column": 251,
+          "elimination_pivot": 21
+        },
+        {
+          "row": 1668,
+          "column": 252,
+          "elimination_pivot": 883336
+        },
+        {
+          "row": 1643,
+          "column": 253,
+          "elimination_pivot": 999982
+        },
+        {
+          "row": 1669,
+          "column": 254,
+          "elimination_pivot": 1
+        },
+        {
+          "row": 1722,
+          "column": 255,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 1723,
+          "column": 256,
+          "elimination_pivot": 1000001
+        },
+        {
+          "row": 1727,
+          "column": 257,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1724,
+          "column": 259,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 1806,
+          "column": 261,
+          "elimination_pivot": 999996
+        },
+        {
+          "row": 1802,
+          "column": 262,
+          "elimination_pivot": 999996
+        },
+        {
+          "row": 1801,
+          "column": 264,
+          "elimination_pivot": 14
+        },
+        {
+          "row": 1803,
+          "column": 265,
+          "elimination_pivot": 7
+        },
+        {
+          "row": 1813,
+          "column": 266,
+          "elimination_pivot": 2
+        },
+        {
+          "row": 1804,
+          "column": 267,
+          "elimination_pivot": 7
+        },
+        {
+          "row": 1807,
+          "column": 268,
+          "elimination_pivot": 999996
+        },
+        {
+          "row": 1808,
+          "column": 271,
+          "elimination_pivot": 14
+        }
+      ]
+    }
+  },
+  "compositions": {},
+  "target_cohomology_dimension_mod_p": null,
+  "characteristic_zero_vanishing_certified": true,
+  "operator_cache_file": "sl6_omega2_omega4_bgg_maps_full.jsonl",
+  "operator_cache_sha256": "ae92ec1d29bc356739d65f9e4026b6eec7bfe345f16cd53e41a27cf3e6543a1e",
+  "rational_operator_audit_file": "sl6_omega2_omega4_bgg_maps_full.audit.json",
+  "rational_operator_audit_sha256": "ed792c45b2f28e143bf47fb0401aeb2a26a496077f5b3bd7039ee80d0c04b847",
+  "coefficient_denominators_used": [
+    1
+  ],
+  "sign_system": {
+    "equations": 9234,
+    "rank": 2989,
+    "variables": 3708,
+    "free": 719
+  },
+  "vertices": {
+    "4": [
+      {
+        "permutation": [
+          0,
+          1,
+          3,
+          5,
+          4,
+          2
+        ],
+        "weight": [
+          1,
+          1,
+          -4,
+          1,
+          -1,
+          2
+        ],
+        "dimension": 5,
+        "offset": 0
+      },
+      {
+        "permutation": [
+          0,
+          1,
+          4,
+          3,
+          5,
+          2
+        ],
+        "weight": [
+          1,
+          1,
+          -4,
+          0,
+          2,
+          0
+        ],
+        "dimension": 2,
+        "offset": 5
+      },
+      {
+        "permutation": [
+          0,
+          1,
+          4,
+          5,
+          2,
+          3
+        ],
+        "weight": [
+          1,
+          1,
+          -3,
+          -3,
+          2,
+          2
+        ],
+        "dimension": 15,
+        "offset": 7
+      },
+      {
+        "permutation": [
+          0,
+          1,
+          5,
+          2,
+          4,
+          3
+        ],
+        "weight": [
+          1,
+          1,
+          -1,
+          -3,
+          -1,
+          3
+        ],
+        "dimension": 2,
+        "offset": 22
+      },
+      {
+        "permutation": [
+          0,
+          1,
+          5,
+          3,
+          2,
+          4
+        ],
+        "weight": [
+          1,
+          1,
+          -3,
+          0,
+          -2,
+          3
+        ],
+        "dimension": 5,
+        "offset": 24
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          1,
+          5,
+          4,
+          3
+        ],
+        "weight": [
+          1,
+          -1,
+          2,
+          -3,
+          -1,
+          2
+        ],
+        "dimension": 1,
+        "offset": 29
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          1
+        ],
+        "weight": [
+          1,
+          -5,
+          2,
+          1,
+          1,
+          0
+        ],
+        "dimension": 11,
+        "offset": 30
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          3,
+          5,
+          1,
+          4
+        ],
+        "weight": [
+          1,
+          -4,
+          2,
+          1,
+          -2,
+          2
+        ],
+        "dimension": 16,
+        "offset": 41
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        "weight": [
+          1,
+          -2,
+          2,
+          -3,
+          2,
+          0
+        ],
+        "dimension": 1,
+        "offset": 57
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          4,
+          3,
+          1,
+          5
+        ],
+        "weight": [
+          1,
+          -4,
+          2,
+          0,
+          2,
+          -1
+        ],
+        "dimension": 6,
+        "offset": 58
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          5,
+          1,
+          3,
+          4
+        ],
+        "weight": [
+          1,
+          -2,
+          2,
+          -2,
+          -2,
+          3
+        ],
+        "dimension": 6,
+        "offset": 64
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          1,
+          4,
+          5,
+          2
+        ],
+        "weight": [
+          1,
+          -1,
+          -4,
+          3,
+          1,
+          0
+        ],
+        "dimension": 5,
+        "offset": 70
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          2,
+          4
+        ],
+        "weight": [
+          1,
+          -1,
+          -3,
+          3,
+          -2,
+          2
+        ],
+        "dimension": 8,
+        "offset": 75
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          2,
+          4,
+          1,
+          5
+        ],
+        "weight": [
+          1,
+          -4,
+          0,
+          3,
+          1,
+          -1
+        ],
+        "dimension": 14,
+        "offset": 83
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          4,
+          1,
+          2,
+          5
+        ],
+        "weight": [
+          1,
+          -2,
+          -3,
+          3,
+          2,
+          -1
+        ],
+        "dimension": 7,
+        "offset": 97
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          1,
+          2,
+          5,
+          3
+        ],
+        "weight": [
+          1,
+          -1,
+          -1,
+          -3,
+          4,
+          0
+        ],
+        "dimension": 6,
+        "offset": 104
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          1,
+          3,
+          2,
+          5
+        ],
+        "weight": [
+          1,
+          -1,
+          -3,
+          0,
+          4,
+          -1
+        ],
+        "dimension": 14,
+        "offset": 110
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          2,
+          1,
+          3,
+          5
+        ],
+        "weight": [
+          1,
+          -2,
+          0,
+          -2,
+          4,
+          -1
+        ],
+        "dimension": 6,
+        "offset": 124
+      },
+      {
+        "permutation": [
+          0,
+          5,
+          1,
+          2,
+          3,
+          4
+        ],
+        "weight": [
+          1,
+          -1,
+          -1,
+          -2,
+          -2,
+          5
+        ],
+        "dimension": 19,
+        "offset": 130
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          3,
+          4,
+          5,
+          2
+        ],
+        "weight": [
+          0,
+          2,
+          -4,
+          1,
+          1,
+          0
+        ],
+        "dimension": 2,
+        "offset": 149
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          3,
+          5,
+          2,
+          4
+        ],
+        "weight": [
+          0,
+          2,
+          -3,
+          1,
+          -2,
+          2
+        ],
+        "dimension": 2,
+        "offset": 151
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          5,
+          2,
+          3,
+          4
+        ],
+        "weight": [
+          0,
+          2,
+          -1,
+          -2,
+          -2,
+          3
+        ],
+        "dimension": 2,
+        "offset": 153
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          0,
+          4,
+          5,
+          3
+        ],
+        "weight": [
+          -2,
+          2,
+          2,
+          -3,
+          1,
+          0
+        ],
+        "dimension": 2,
+        "offset": 155
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          3,
+          4
+        ],
+        "weight": [
+          -2,
+          2,
+          2,
+          -2,
+          -2,
+          2
+        ],
+        "dimension": 4,
+        "offset": 157
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          3,
+          0,
+          5,
+          4
+        ],
+        "weight": [
+          -3,
+          2,
+          2,
+          1,
+          -2,
+          0
+        ],
+        "dimension": 2,
+        "offset": 161
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          3,
+          4,
+          0,
+          5
+        ],
+        "weight": [
+          -5,
+          2,
+          2,
+          1,
+          1,
+          -1
+        ],
+        "dimension": 19,
+        "offset": 163
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          4,
+          0,
+          3,
+          5
+        ],
+        "weight": [
+          -3,
+          2,
+          2,
+          -2,
+          2,
+          -1
+        ],
+        "dimension": 6,
+        "offset": 182
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          0,
+          2,
+          5,
+          4
+        ],
+        "weight": [
+          -2,
+          2,
+          -1,
+          3,
+          -2,
+          0
+        ],
+        "dimension": 2,
+        "offset": 188
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          0,
+          4,
+          2,
+          5
+        ],
+        "weight": [
+          -2,
+          2,
+          -3,
+          3,
+          1,
+          -1
+        ],
+        "dimension": 8,
+        "offset": 190
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "weight": [
+          -3,
+          2,
+          0,
+          3,
+          -1,
+          -1
+        ],
+        "dimension": 5,
+        "offset": 198
+      },
+      {
+        "permutation": [
+          1,
+          4,
+          0,
+          2,
+          3,
+          5
+        ],
+        "weight": [
+          -2,
+          2,
+          -1,
+          -2,
+          4,
+          -1
+        ],
+        "dimension": 16,
+        "offset": 203
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          1,
+          4,
+          5,
+          3
+        ],
+        "weight": [
+          0,
+          -1,
+          3,
+          -3,
+          1,
+          0
+        ],
+        "dimension": 1,
+        "offset": 219
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          1,
+          5,
+          3,
+          4
+        ],
+        "weight": [
+          0,
+          -1,
+          3,
+          -2,
+          -2,
+          2
+        ],
+        "dimension": 2,
+        "offset": 220
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          3,
+          4,
+          1,
+          5
+        ],
+        "weight": [
+          0,
+          -4,
+          3,
+          1,
+          1,
+          -1
+        ],
+        "dimension": 6,
+        "offset": 222
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          4,
+          1,
+          3,
+          5
+        ],
+        "weight": [
+          0,
+          -2,
+          3,
+          -2,
+          2,
+          -1
+        ],
+        "dimension": 1,
+        "offset": 228
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          0,
+          4,
+          3,
+          5
+        ],
+        "weight": [
+          -2,
+          1,
+          3,
+          -2,
+          1,
+          -1
+        ],
+        "dimension": 1,
+        "offset": 229
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          3,
+          0,
+          4,
+          5
+        ],
+        "weight": [
+          -3,
+          1,
+          3,
+          1,
+          -1,
+          -1
+        ],
+        "dimension": 2,
+        "offset": 230
+      },
+      {
+        "permutation": [
+          2,
+          3,
+          0,
+          1,
+          4,
+          5
+        ],
+        "weight": [
+          -2,
+          -2,
+          3,
+          3,
+          -1,
+          -1
+        ],
+        "dimension": 15,
+        "offset": 232
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          1,
+          2,
+          5,
+          4
+        ],
+        "weight": [
+          0,
+          -1,
+          -1,
+          4,
+          -2,
+          0
+        ],
+        "dimension": 2,
+        "offset": 247
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          1,
+          4,
+          2,
+          5
+        ],
+        "weight": [
+          0,
+          -1,
+          -3,
+          4,
+          1,
+          -1
+        ],
+        "dimension": 5,
+        "offset": 249
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          2,
+          1,
+          4,
+          5
+        ],
+        "weight": [
+          0,
+          -2,
+          0,
+          4,
+          -1,
+          -1
+        ],
+        "dimension": 2,
+        "offset": 254
+      },
+      {
+        "permutation": [
+          3,
+          1,
+          0,
+          2,
+          4,
+          5
+        ],
+        "weight": [
+          -2,
+          1,
+          -1,
+          4,
+          -1,
+          -1
+        ],
+        "dimension": 5,
+        "offset": 256
+      },
+      {
+        "permutation": [
+          4,
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "weight": [
+          0,
+          -1,
+          -1,
+          -2,
+          5,
+          -1
+        ],
+        "dimension": 11,
+        "offset": 261
+      }
+    ],
+    "5": [
+      {
+        "permutation": [
+          0,
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        "weight": [
+          1,
+          1,
+          -4,
+          -2,
+          2,
+          2
+        ],
+        "dimension": 32,
+        "offset": 0
+      },
+      {
+        "permutation": [
+          0,
+          1,
+          5,
+          3,
+          4,
+          2
+        ],
+        "weight": [
+          1,
+          1,
+          -4,
+          0,
+          -1,
+          3
+        ],
+        "dimension": 20,
+        "offset": 32
+      },
+      {
+        "permutation": [
+          0,
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "weight": [
+          1,
+          1,
+          -3,
+          -3,
+          1,
+          3
+        ],
+        "dimension": 37,
+        "offset": 52
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        "weight": [
+          1,
+          -5,
+          2,
+          1,
+          -1,
+          2
+        ],
+        "dimension": 28,
+        "offset": 89
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          4,
+          3,
+          5,
+          1
+        ],
+        "weight": [
+          1,
+          -5,
+          2,
+          0,
+          2,
+          0
+        ],
+        "dimension": 20,
+        "offset": 117
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "weight": [
+          1,
+          -4,
+          2,
+          -3,
+          2,
+          2
+        ],
+        "dimension": 65,
+        "offset": 137
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          5,
+          1,
+          4,
+          3
+        ],
+        "weight": [
+          1,
+          -2,
+          2,
+          -3,
+          -1,
+          3
+        ],
+        "dimension": 15,
+        "offset": 202
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          5,
+          3,
+          1,
+          4
+        ],
+        "weight": [
+          1,
+          -4,
+          2,
+          0,
+          -2,
+          3
+        ],
+        "dimension": 45,
+        "offset": 217
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          1,
+          5,
+          4,
+          2
+        ],
+        "weight": [
+          1,
+          -1,
+          -4,
+          3,
+          -1,
+          2
+        ],
+        "dimension": 18,
+        "offset": 262
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          2,
+          4,
+          5,
+          1
+        ],
+        "weight": [
+          1,
+          -5,
+          0,
+          3,
+          1,
+          0
+        ],
+        "dimension": 32,
+        "offset": 280
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        "weight": [
+          1,
+          -4,
+          0,
+          3,
+          -2,
+          2
+        ],
+        "dimension": 52,
+        "offset": 312
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          4,
+          1,
+          5,
+          2
+        ],
+        "weight": [
+          1,
+          -2,
+          -4,
+          3,
+          2,
+          0
+        ],
+        "dimension": 17,
+        "offset": 364
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          4,
+          2,
+          1,
+          5
+        ],
+        "weight": [
+          1,
+          -4,
+          -1,
+          3,
+          2,
+          -1
+        ],
+        "dimension": 45,
+        "offset": 381
+      },
+      {
+        "permutation": [
+          0,
+          3,
+          5,
+          1,
+          2,
+          4
+        ],
+        "weight": [
+          1,
+          -2,
+          -3,
+          3,
+          -2,
+          3
+        ],
+        "dimension": 50,
+        "offset": 426
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          1,
+          3,
+          5,
+          2
+        ],
+        "weight": [
+          1,
+          -1,
+          -4,
+          0,
+          4,
+          0
+        ],
+        "dimension": 32,
+        "offset": 476
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          1,
+          5,
+          2,
+          3
+        ],
+        "weight": [
+          1,
+          -1,
+          -3,
+          -3,
+          4,
+          2
+        ],
+        "dimension": 38,
+        "offset": 508
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          2,
+          1,
+          5,
+          3
+        ],
+        "weight": [
+          1,
+          -2,
+          0,
+          -3,
+          4,
+          0
+        ],
+        "dimension": 13,
+        "offset": 546
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          2,
+          3,
+          1,
+          5
+        ],
+        "weight": [
+          1,
+          -4,
+          0,
+          0,
+          4,
+          -1
+        ],
+        "dimension": 68,
+        "offset": 559
+      },
+      {
+        "permutation": [
+          0,
+          4,
+          3,
+          1,
+          2,
+          5
+        ],
+        "weight": [
+          1,
+          -2,
+          -3,
+          1,
+          4,
+          -1
+        ],
+        "dimension": 45,
+        "offset": 627
+      },
+      {
+        "permutation": [
+          0,
+          5,
+          1,
+          2,
+          4,
+          3
+        ],
+        "weight": [
+          1,
+          -1,
+          -1,
+          -3,
+          -1,
+          5
+        ],
+        "dimension": 30,
+        "offset": 672
+      },
+      {
+        "permutation": [
+          0,
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "weight": [
+          1,
+          -1,
+          -3,
+          0,
+          -2,
+          5
+        ],
+        "dimension": 47,
+        "offset": 702
+      },
+      {
+        "permutation": [
+          0,
+          5,
+          2,
+          1,
+          3,
+          4
+        ],
+        "weight": [
+          1,
+          -2,
+          0,
+          -2,
+          -2,
+          5
+        ],
+        "dimension": 34,
+        "offset": 749
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          3,
+          5,
+          4,
+          2
+        ],
+        "weight": [
+          0,
+          2,
+          -4,
+          1,
+          -1,
+          2
+        ],
+        "dimension": 8,
+        "offset": 783
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          4,
+          3,
+          5,
+          2
+        ],
+        "weight": [
+          0,
+          2,
+          -4,
+          0,
+          2,
+          0
+        ],
+        "dimension": 4,
+        "offset": 791
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          4,
+          5,
+          2,
+          3
+        ],
+        "weight": [
+          0,
+          2,
+          -3,
+          -3,
+          2,
+          2
+        ],
+        "dimension": 24,
+        "offset": 795
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          5,
+          2,
+          4,
+          3
+        ],
+        "weight": [
+          0,
+          2,
+          -1,
+          -3,
+          -1,
+          3
+        ],
+        "dimension": 4,
+        "offset": 819
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          5,
+          3,
+          2,
+          4
+        ],
+        "weight": [
+          0,
+          2,
+          -3,
+          0,
+          -2,
+          3
+        ],
+        "dimension": 11,
+        "offset": 823
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          0,
+          5,
+          4,
+          3
+        ],
+        "weight": [
+          -2,
+          2,
+          2,
+          -3,
+          -1,
+          2
+        ],
+        "dimension": 11,
+        "offset": 834
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          3,
+          5,
+          0,
+          4
+        ],
+        "weight": [
+          -5,
+          2,
+          2,
+          1,
+          -2,
+          2
+        ],
+        "dimension": 47,
+        "offset": 845
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          4,
+          0,
+          5,
+          3
+        ],
+        "weight": [
+          -3,
+          2,
+          2,
+          -3,
+          2,
+          0
+        ],
+        "dimension": 19,
+        "offset": 892
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          4,
+          3,
+          0,
+          5
+        ],
+        "weight": [
+          -5,
+          2,
+          2,
+          0,
+          2,
+          -1
+        ],
+        "dimension": 34,
+        "offset": 911
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          5,
+          0,
+          3,
+          4
+        ],
+        "weight": [
+          -3,
+          2,
+          2,
+          -2,
+          -2,
+          3
+        ],
+        "dimension": 46,
+        "offset": 945
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          0,
+          4,
+          5,
+          2
+        ],
+        "weight": [
+          -2,
+          2,
+          -4,
+          3,
+          1,
+          0
+        ],
+        "dimension": 23,
+        "offset": 991
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          0,
+          5,
+          2,
+          4
+        ],
+        "weight": [
+          -2,
+          2,
+          -3,
+          3,
+          -2,
+          2
+        ],
+        "dimension": 40,
+        "offset": 1014
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          2,
+          0,
+          5,
+          4
+        ],
+        "weight": [
+          -3,
+          2,
+          0,
+          3,
+          -2,
+          0
+        ],
+        "dimension": 11,
+        "offset": 1054
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          2,
+          4,
+          0,
+          5
+        ],
+        "weight": [
+          -5,
+          2,
+          0,
+          3,
+          1,
+          -1
+        ],
+        "dimension": 47,
+        "offset": 1065
+      },
+      {
+        "permutation": [
+          1,
+          3,
+          4,
+          0,
+          2,
+          5
+        ],
+        "weight": [
+          -3,
+          2,
+          -3,
+          3,
+          2,
+          -1
+        ],
+        "dimension": 50,
+        "offset": 1112
+      },
+      {
+        "permutation": [
+          1,
+          4,
+          0,
+          2,
+          5,
+          3
+        ],
+        "weight": [
+          -2,
+          2,
+          -1,
+          -3,
+          4,
+          0
+        ],
+        "dimension": 25,
+        "offset": 1162
+      },
+      {
+        "permutation": [
+          1,
+          4,
+          0,
+          3,
+          2,
+          5
+        ],
+        "weight": [
+          -2,
+          2,
+          -3,
+          0,
+          4,
+          -1
+        ],
+        "dimension": 52,
+        "offset": 1187
+      },
+      {
+        "permutation": [
+          1,
+          4,
+          2,
+          0,
+          3,
+          5
+        ],
+        "weight": [
+          -3,
+          2,
+          0,
+          -2,
+          4,
+          -1
+        ],
+        "dimension": 45,
+        "offset": 1239
+      },
+      {
+        "permutation": [
+          1,
+          5,
+          0,
+          2,
+          3,
+          4
+        ],
+        "weight": [
+          -2,
+          2,
+          -1,
+          -2,
+          -2,
+          5
+        ],
+        "dimension": 47,
+        "offset": 1284
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          1,
+          5,
+          4,
+          3
+        ],
+        "weight": [
+          0,
+          -1,
+          3,
+          -3,
+          -1,
+          2
+        ],
+        "dimension": 5,
+        "offset": 1331
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          3,
+          4,
+          5,
+          1
+        ],
+        "weight": [
+          0,
+          -5,
+          3,
+          1,
+          1,
+          0
+        ],
+        "dimension": 10,
+        "offset": 1336
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          3,
+          5,
+          1,
+          4
+        ],
+        "weight": [
+          0,
+          -4,
+          3,
+          1,
+          -2,
+          2
+        ],
+        "dimension": 25,
+        "offset": 1346
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          4,
+          1,
+          5,
+          3
+        ],
+        "weight": [
+          0,
+          -2,
+          3,
+          -3,
+          2,
+          0
+        ],
+        "dimension": 4,
+        "offset": 1371
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          4,
+          3,
+          1,
+          5
+        ],
+        "weight": [
+          0,
+          -4,
+          3,
+          0,
+          2,
+          -1
+        ],
+        "dimension": 13,
+        "offset": 1375
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          5,
+          1,
+          3,
+          4
+        ],
+        "weight": [
+          0,
+          -2,
+          3,
+          -2,
+          -2,
+          3
+        ],
+        "dimension": 19,
+        "offset": 1388
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          0,
+          4,
+          5,
+          3
+        ],
+        "weight": [
+          -2,
+          1,
+          3,
+          -3,
+          1,
+          0
+        ],
+        "dimension": 5,
+        "offset": 1407
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4
+        ],
+        "weight": [
+          -2,
+          1,
+          3,
+          -2,
+          -2,
+          2
+        ],
+        "dimension": 11,
+        "offset": 1412
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          3,
+          0,
+          5,
+          4
+        ],
+        "weight": [
+          -3,
+          1,
+          3,
+          1,
+          -2,
+          0
+        ],
+        "dimension": 4,
+        "offset": 1423
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          3,
+          4,
+          0,
+          5
+        ],
+        "weight": [
+          -5,
+          1,
+          3,
+          1,
+          1,
+          -1
+        ],
+        "dimension": 30,
+        "offset": 1427
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          4,
+          0,
+          3,
+          5
+        ],
+        "weight": [
+          -3,
+          1,
+          3,
+          -2,
+          2,
+          -1
+        ],
+        "dimension": 15,
+        "offset": 1457
+      },
+      {
+        "permutation": [
+          2,
+          3,
+          0,
+          1,
+          5,
+          4
+        ],
+        "weight": [
+          -2,
+          -2,
+          3,
+          3,
+          -2,
+          0
+        ],
+        "dimension": 24,
+        "offset": 1472
+      },
+      {
+        "permutation": [
+          2,
+          3,
+          0,
+          4,
+          1,
+          5
+        ],
+        "weight": [
+          -2,
+          -4,
+          3,
+          3,
+          1,
+          -1
+        ],
+        "dimension": 38,
+        "offset": 1496
+      },
+      {
+        "permutation": [
+          2,
+          3,
+          1,
+          0,
+          4,
+          5
+        ],
+        "weight": [
+          -3,
+          -1,
+          3,
+          3,
+          -1,
+          -1
+        ],
+        "dimension": 37,
+        "offset": 1534
+      },
+      {
+        "permutation": [
+          2,
+          4,
+          0,
+          1,
+          3,
+          5
+        ],
+        "weight": [
+          -2,
+          -2,
+          3,
+          -2,
+          4,
+          -1
+        ],
+        "dimension": 65,
+        "offset": 1571
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          1,
+          4,
+          5,
+          2
+        ],
+        "weight": [
+          0,
+          -1,
+          -4,
+          4,
+          1,
+          0
+        ],
+        "dimension": 9,
+        "offset": 1636
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          1,
+          5,
+          2,
+          4
+        ],
+        "weight": [
+          0,
+          -1,
+          -3,
+          4,
+          -2,
+          2
+        ],
+        "dimension": 23,
+        "offset": 1645
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "weight": [
+          0,
+          -2,
+          0,
+          4,
+          -2,
+          0
+        ],
+        "dimension": 4,
+        "offset": 1668
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          2,
+          4,
+          1,
+          5
+        ],
+        "weight": [
+          0,
+          -4,
+          0,
+          4,
+          1,
+          -1
+        ],
+        "dimension": 32,
+        "offset": 1672
+      },
+      {
+        "permutation": [
+          3,
+          0,
+          4,
+          1,
+          2,
+          5
+        ],
+        "weight": [
+          0,
+          -2,
+          -3,
+          4,
+          2,
+          -1
+        ],
+        "dimension": 17,
+        "offset": 1704
+      },
+      {
+        "permutation": [
+          3,
+          1,
+          0,
+          2,
+          5,
+          4
+        ],
+        "weight": [
+          -2,
+          1,
+          -1,
+          4,
+          -2,
+          0
+        ],
+        "dimension": 8,
+        "offset": 1721
+      },
+      {
+        "permutation": [
+          3,
+          1,
+          0,
+          4,
+          2,
+          5
+        ],
+        "weight": [
+          -2,
+          1,
+          -3,
+          4,
+          1,
+          -1
+        ],
+        "dimension": 18,
+        "offset": 1729
+      },
+      {
+        "permutation": [
+          3,
+          1,
+          2,
+          0,
+          4,
+          5
+        ],
+        "weight": [
+          -3,
+          1,
+          0,
+          4,
+          -1,
+          -1
+        ],
+        "dimension": 20,
+        "offset": 1747
+      },
+      {
+        "permutation": [
+          3,
+          2,
+          0,
+          1,
+          4,
+          5
+        ],
+        "weight": [
+          -2,
+          -2,
+          2,
+          4,
+          -1,
+          -1
+        ],
+        "dimension": 32,
+        "offset": 1767
+      },
+      {
+        "permutation": [
+          4,
+          0,
+          1,
+          2,
+          5,
+          3
+        ],
+        "weight": [
+          0,
+          -1,
+          -1,
+          -3,
+          5,
+          0
+        ],
+        "dimension": 10,
+        "offset": 1799
+      },
+      {
+        "permutation": [
+          4,
+          0,
+          1,
+          3,
+          2,
+          5
+        ],
+        "weight": [
+          0,
+          -1,
+          -3,
+          0,
+          5,
+          -1
+        ],
+        "dimension": 32,
+        "offset": 1809
+      },
+      {
+        "permutation": [
+          4,
+          0,
+          2,
+          1,
+          3,
+          5
+        ],
+        "weight": [
+          0,
+          -2,
+          0,
+          -2,
+          5,
+          -1
+        ],
+        "dimension": 20,
+        "offset": 1841
+      },
+      {
+        "permutation": [
+          4,
+          1,
+          0,
+          2,
+          3,
+          5
+        ],
+        "weight": [
+          -2,
+          1,
+          -1,
+          -2,
+          5,
+          -1
+        ],
+        "dimension": 28,
+        "offset": 1861
+      }
+    ]
+  },
+  "source_sha256": {
+    "typeA_normal_form.py": "9bc51fdf21fbec04cce389b6b6471f3e74e85fb50cda22b80f95723679482f37",
+    "verify_typeA_center_bgg.py": "ead141fe0483f58bbf7f382a3f02bc990ec4c45066c35312e2d587702423e06d",
+    "verify_sl6_adjoint_b2.py": "04fc58fa3e950ae30f18b48d47afcf3484f80bf8508aae2bb70ee536d3950e33",
+    "typeA_support_audit.py": "1e1a1d6ed1e81aa136bd809bf3db867a52f36abb69da962475b2e407427bf664"
+  },
+  "seconds": 9.527
+}

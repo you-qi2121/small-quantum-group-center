@@ -1,0 +1,90 @@
+{
+  "n": 6,
+  "highest_weight": [
+    1,
+    1,
+    0,
+    0,
+    -1,
+    -1
+  ],
+  "minimum_target_length": 8,
+  "maps": 2910,
+  "all_cached_edges_singular": true,
+  "complete_rational_squares_checked": 5301,
+  "missing_requested_edges": 0,
+  "counts_by_target_length": {
+    "1": {
+      "available": 5,
+      "total": 5
+    },
+    "2": {
+      "available": 20,
+      "total": 28
+    },
+    "3": {
+      "available": 50,
+      "total": 83
+    },
+    "4": {
+      "available": 95,
+      "total": 178
+    },
+    "5": {
+      "available": 150,
+      "total": 304
+    },
+    "6": {
+      "available": 205,
+      "total": 435
+    },
+    "7": {
+      "available": 245,
+      "total": 535
+    },
+    "8": {
+      "available": 572,
+      "total": 572
+    },
+    "9": {
+      "available": 535,
+      "total": 535
+    },
+    "10": {
+      "available": 435,
+      "total": 435
+    },
+    "11": {
+      "available": 304,
+      "total": 304
+    },
+    "12": {
+      "available": 178,
+      "total": 178
+    },
+    "13": {
+      "available": 83,
+      "total": 83
+    },
+    "14": {
+      "available": 28,
+      "total": 28
+    },
+    "15": {
+      "available": 5,
+      "total": 5
+    }
+  },
+  "sign_system": {
+    "equations": 9234,
+    "rank": 2989,
+    "variables": 3708,
+    "free": 719
+  },
+  "coefficient_denominator_primes": [],
+  "max_denominator": 1,
+  "sha256": "2327b057af155a252e5a4b12c6b2f959cee7bada8114605f9eb0310268082d3c",
+  "seconds": 125.639,
+  "passed": true,
+  "operator_cache_sha256": "2327b057af155a252e5a4b12c6b2f959cee7bada8114605f9eb0310268082d3c"
+}

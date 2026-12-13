@@ -1,0 +1,7 @@
+a 11 prime 1000003 chain dimensions {7: 0, 8: 0, 9: 16, 10: 30}
+a 11 rank d7 0
+a 11 rank d8 0
+a 11 d9 source vertices 10 / 16 seconds 0.34
+a 11 d9 source vertices 16 / 16 seconds 0.5
+a 11 rank d9 16
+RESULT a 11 ranks [('7', 0), ('8', 0), ('9', 16)] multiplicity 0 seconds 0.505

@@ -1,0 +1,619 @@
+{
+  "arithmetic": "exact finite exhaustive enumeration",
+  "block_tables": [
+    {
+      "partition": [
+        3
+      ],
+      "possibilities": [
+        {
+          "subset": [],
+          "counts": [
+            3
+          ],
+          "size": 0
+        }
+      ]
+    },
+    {
+      "partition": [
+        2,
+        1
+      ],
+      "possibilities": [
+        {
+          "subset": [],
+          "counts": [
+            2,
+            1
+          ],
+          "size": 0
+        },
+        {
+          "subset": [
+            [
+              0,
+              1
+            ]
+          ],
+          "counts": [
+            3,
+            0
+          ],
+          "size": 1
+        }
+      ]
+    },
+    {
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "possibilities": [
+        {
+          "subset": [],
+          "counts": [
+            1,
+            1,
+            1
+          ],
+          "size": 0
+        },
+        {
+          "subset": [
+            [
+              0,
+              1
+            ]
+          ],
+          "counts": [
+            2,
+            0,
+            1
+          ],
+          "size": 1
+        },
+        {
+          "subset": [
+            [
+              0,
+              2
+            ]
+          ],
+          "counts": [
+            2,
+            1,
+            0
+          ],
+          "size": 1
+        },
+        {
+          "subset": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "counts": [
+            3,
+            0,
+            0
+          ],
+          "size": 2
+        },
+        {
+          "subset": [
+            [
+              1,
+              2
+            ]
+          ],
+          "counts": [
+            1,
+            2,
+            0
+          ],
+          "size": 1
+        },
+        {
+          "subset": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "counts": [
+            2,
+            1,
+            0
+          ],
+          "size": 2
+        }
+      ]
+    }
+  ],
+  "compatible_block_and_root_multiset_cases": 131,
+  "survivors_by_s": {
+    "1": 4,
+    "0": 6
+  },
+  "survivors": [
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 1,
+      "left_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "total_subset_size": 4,
+      "number_of_distinct_joining_roots": 2
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 1,
+      "left_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "total_subset_size": 4,
+      "number_of_distinct_joining_roots": 2
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 1,
+      "left_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "total_subset_size": 4,
+      "number_of_distinct_joining_roots": 2
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 0,
+      "left_subset": [
+        [
+          0,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "total_subset_size": 3,
+      "number_of_distinct_joining_roots": 3
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 0,
+      "left_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "total_subset_size": 3,
+      "number_of_distinct_joining_roots": 3
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 1,
+      "left_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "total_subset_size": 4,
+      "number_of_distinct_joining_roots": 3
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 0,
+      "left_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          1,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "total_subset_size": 3,
+      "number_of_distinct_joining_roots": 3
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 0,
+      "left_subset": [
+        [
+          0,
+          1
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "total_subset_size": 3,
+      "number_of_distinct_joining_roots": 3
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 0,
+      "left_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "total_subset_size": 3,
+      "number_of_distinct_joining_roots": 3
+    },
+    {
+      "positive_partition": [
+        1,
+        1,
+        1
+      ],
+      "negative_partition": [
+        1,
+        1,
+        1
+      ],
+      "s": 0,
+      "left_subset": [
+        [
+          1,
+          2
+        ]
+      ],
+      "right_subset": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "joining_roots": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "total_subset_size": 3,
+      "number_of_distinct_joining_roots": 3
+    }
+  ],
+  "result": "PASS: only fully split mass3, with s=0 or1; all extra restrictions verified",
+  "scope": "checks necessary conditions from the proof; does not construct BGG classes"
+}

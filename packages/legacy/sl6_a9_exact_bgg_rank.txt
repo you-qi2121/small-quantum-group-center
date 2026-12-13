@@ -1,0 +1,6 @@
+C6=18 C7=181 C8=576
+rank d6=18
+rank d7=163
+rank composition=0
+nonzero composition=0
+adjoint multiplicity H7=0

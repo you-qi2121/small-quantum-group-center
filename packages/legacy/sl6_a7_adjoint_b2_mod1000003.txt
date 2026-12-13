@@ -1,0 +1,16 @@
+a 7 prime 1000003 chain dimensions {3: 2, 4: 54, 5: 443, 6: 1730}
+a 7 d3 source vertices 2 / 2 seconds 0.39
+a 7 rank d3 2
+a 7 d4 source vertices 10 / 27 seconds 0.55
+a 7 d4 source vertices 20 / 27 seconds 1.06
+a 7 d4 source vertices 27 / 27 seconds 1.24
+a 7 rank d4 52
+a 7 d5 source vertices 10 / 69 seconds 1.42
+a 7 d5 source vertices 20 / 69 seconds 2.27
+a 7 d5 source vertices 30 / 69 seconds 3.19
+a 7 d5 source vertices 40 / 69 seconds 3.75
+a 7 d5 source vertices 50 / 69 seconds 5.02
+a 7 d5 source vertices 60 / 69 seconds 6.33
+a 7 d5 source vertices 69 / 69 seconds 6.65
+a 7 rank d5 391
+RESULT a 7 ranks [('3', 2), ('4', 52), ('5', 391)] multiplicity 0 seconds 6.725

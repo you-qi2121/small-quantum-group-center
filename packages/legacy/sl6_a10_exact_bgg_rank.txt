@@ -1,0 +1,6 @@
+C7=7 C8=67 C9=195
+rank d7=7
+rank d8=60
+rank d8d7=0
+nonzero composition=0
+adjoint multiplicity H8=0

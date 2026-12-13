@@ -1,0 +1,389 @@
+{
+  "purpose": "Independent finite checks of the uniform support proof's cut bounds",
+  "ranks": [
+    {
+      "n": 2,
+      "b1_only_possible_root": [
+        1,
+        -1
+      ],
+      "mass_two_patterns": [
+        {
+          "highest_weight": [
+            2,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 1,
+          "max_height_of_delta": 0,
+          "max_height_with_distinct_roots": -1
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "b1_only_possible_root": [
+        1,
+        0,
+        -1
+      ],
+      "mass_two_patterns": [
+        {
+          "highest_weight": [
+            2,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 1,
+          "max_height_of_delta": 0,
+          "max_height_with_distinct_roots": -1
+        },
+        {
+          "highest_weight": [
+            2,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "b1_only_possible_root": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "mass_two_patterns": [
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 1,
+          "max_height_of_delta": 0,
+          "max_height_with_distinct_roots": -1
+        },
+        {
+          "highest_weight": [
+            2,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 9,
+          "max_height_of_delta": 2,
+          "max_height_with_distinct_roots": 1
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "b1_only_possible_root": [
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "mass_two_patterns": [
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 1,
+          "max_height_of_delta": 0,
+          "max_height_with_distinct_roots": -1
+        },
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 9,
+          "max_height_of_delta": 2,
+          "max_height_with_distinct_roots": 1
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "b1_only_possible_root": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "mass_two_patterns": [
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 1,
+          "max_height_of_delta": 0,
+          "max_height_with_distinct_roots": -1
+        },
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 9,
+          "max_height_of_delta": 2,
+          "max_height_with_distinct_roots": 1
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "b1_only_possible_root": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "mass_two_patterns": [
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 1,
+          "max_height_of_delta": 0,
+          "max_height_with_distinct_roots": -1
+        },
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 9,
+          "max_height_of_delta": 2,
+          "max_height_with_distinct_roots": 1
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "b1_only_possible_root": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "mass_two_patterns": [
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 1,
+          "max_height_of_delta": 0,
+          "max_height_with_distinct_roots": -1
+        },
+        {
+          "highest_weight": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "admissible_ordered_signed_root_pairs": 3,
+          "max_height_of_delta": 1,
+          "max_height_with_distinct_roots": 0
+        },
+        {
+          "highest_weight": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "admissible_ordered_signed_root_pairs": 9,
+          "max_height_of_delta": 2,
+          "max_height_with_distinct_roots": 1
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

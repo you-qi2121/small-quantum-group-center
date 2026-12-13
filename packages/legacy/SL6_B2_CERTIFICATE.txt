@@ -1,0 +1,13 @@
+a | C^(i-1) | C^i | C^(i+1) | rank incoming | rank outgoing | H^i
+2 | 0 | 52 | 366 | 0 | 52 | 0
+3 | 19 | 172 | 861 | 19 | 153 | 0
+4 | 38 | 309 | 1443 | 35 | 274 | 0
+5 | 48 | 429 | 1943 | 46 | 383 | 0
+6 | 54 | 502 | 2056 | 52 | 450 | 0
+7 | 54 | 443 | 1730 | 52 | 391 | 0
+8 | 33 | 319 | 1159 | 31 | 288 | 0
+9 | 18 | 181 | 576 | 18 | 163 | 0
+10 | 7 | 67 | 195 | 7 | 60 | 0
+11 | 0 | 16 | 30 | 0 | 16 | 0
+All stored compositions and all 23 positive-size nonzero minors verified.
+Complete b=2 support audited for a=2,...,15.

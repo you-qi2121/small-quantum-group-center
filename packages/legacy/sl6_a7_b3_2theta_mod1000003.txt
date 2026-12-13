@@ -1,0 +1,5 @@
+case 6 7 3 (2, 0, 0, 0, 0, -2) chain dimensions {4: 5, 5: 66, 6: 450, 7: 1251, 8: 1283, 9: 525, 10: 95}
+Rational incoming rank forced by negative-HH vanishing 0 outgoing rank needed 5
+d 4 source vertices 5 / 5 seconds 0.694
+rank d 4 = 5
+RESULT 7 3 (2, 0, 0, 0, 0, -2) rational incoming 0 modular outgoing 5 vanishing True seconds 0.696

@@ -1,0 +1,5 @@
+case 6 4 3 (1, 1, 0, 0, -1, -1) chain dimensions {0: 14, 1: 164, 2: 1355, 3: 5781, 4: 12598, 5: 13715, 6: 6968, 7: 1443, 8: 60}
+Rational incoming rank forced by negative-HH vanishing 14 outgoing rank needed 150
+d 1 source vertices 5 / 5 seconds 0.704
+rank d 1 = 150
+RESULT 4 3 (1, 1, 0, 0, -1, -1) rational incoming 14 modular outgoing 150 vanishing True seconds 0.724

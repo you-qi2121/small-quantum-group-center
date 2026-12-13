@@ -1,0 +1,9 @@
+a 4 prime 1000003 chain dimensions {0: 3, 1: 38, 2: 309, 3: 1443}
+a 4 d0 source vertices 1 / 1 seconds 0.53
+a 4 rank d0 3
+a 4 d1 source vertices 5 / 5 seconds 0.55
+a 4 rank d1 35
+a 4 d2 source vertices 10 / 14 seconds 0.76
+a 4 d2 source vertices 14 / 14 seconds 0.82
+a 4 rank d2 274
+RESULT a 4 ranks [('0', 3), ('1', 35), ('2', 274)] multiplicity 0 seconds 0.901

@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "n": 3,
+      "highest_weight": [
+        0,
+        0,
+        0
+      ],
+      "maps": 8,
+      "squares": 4,
+      "both_methods_passed": true
+    },
+    {
+      "n": 3,
+      "highest_weight": [
+        2,
+        0,
+        -2
+      ],
+      "maps": 8,
+      "squares": 4,
+      "both_methods_passed": true
+    },
+    {
+      "n": 4,
+      "highest_weight": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "maps": 58,
+      "squares": 63,
+      "both_methods_passed": true
+    },
+    {
+      "n": 4,
+      "highest_weight": [
+        2,
+        0,
+        0,
+        -2
+      ],
+      "maps": 58,
+      "squares": 63,
+      "both_methods_passed": true
+    },
+    {
+      "n": 6,
+      "highest_weight": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "maps": 3708,
+      "squares": 9234,
+      "new_method_passed": true,
+      "prior_full_product_audit_passed": true
+    }
+  ]
+}

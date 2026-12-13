@@ -1,0 +1,22 @@
+{
+  "n": 6,
+  "lambda_e_coordinates": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    -1
+  ],
+  "prime": 1000003,
+  "maps_checked": 3708,
+  "available_maps": 3708,
+  "total_edges": 3708,
+  "completed_diamonds_checked": 9234,
+  "incomplete_diamonds": 0,
+  "missing_requested_edges": 0,
+  "coefficient_denominator_primes": [],
+  "failures": [],
+  "passed": true,
+  "elapsed_seconds": 29.971
+}

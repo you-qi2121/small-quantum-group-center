@@ -1,0 +1,11 @@
+a 10 prime 1000003 chain dimensions {6: 0, 7: 7, 8: 67, 9: 195}
+a 10 rank d6 0
+a 10 d7 source vertices 7 / 7 seconds 0.66
+a 10 rank d7 7
+a 10 d8 source vertices 10 / 46 seconds 0.93
+a 10 d8 source vertices 20 / 46 seconds 1.54
+a 10 d8 source vertices 30 / 46 seconds 2.14
+a 10 d8 source vertices 40 / 46 seconds 2.56
+a 10 d8 source vertices 46 / 46 seconds 3.06
+a 10 rank d8 60
+RESULT a 10 ranks [('6', 0), ('7', 7), ('8', 60)] multiplicity 0 seconds 3.082

@@ -1,0 +1,103 @@
+{
+  "n": 6,
+  "highest_weight": [
+    2,
+    0,
+    0,
+    0,
+    -1,
+    -1
+  ],
+  "minimum_target_length": 1,
+  "maps": 3708,
+  "all_cached_edges_singular": true,
+  "complete_rational_squares_checked": 9234,
+  "diamond_verification_method": "Verma Hom uniqueness after exact singular-vector checks; exact PBW leading-term comparison",
+  "missing_requested_edges": 0,
+  "counts_by_target_length": {
+    "1": {
+      "available": 5,
+      "total": 5
+    },
+    "2": {
+      "available": 28,
+      "total": 28
+    },
+    "3": {
+      "available": 83,
+      "total": 83
+    },
+    "4": {
+      "available": 178,
+      "total": 178
+    },
+    "5": {
+      "available": 304,
+      "total": 304
+    },
+    "6": {
+      "available": 435,
+      "total": 435
+    },
+    "7": {
+      "available": 535,
+      "total": 535
+    },
+    "8": {
+      "available": 572,
+      "total": 572
+    },
+    "9": {
+      "available": 535,
+      "total": 535
+    },
+    "10": {
+      "available": 435,
+      "total": 435
+    },
+    "11": {
+      "available": 304,
+      "total": 304
+    },
+    "12": {
+      "available": 178,
+      "total": 178
+    },
+    "13": {
+      "available": 83,
+      "total": 83
+    },
+    "14": {
+      "available": 28,
+      "total": 28
+    },
+    "15": {
+      "available": 5,
+      "total": 5
+    }
+  },
+  "sign_system": {
+    "equations": 9234,
+    "rank": 2989,
+    "variables": 3708,
+    "free": 719
+  },
+  "coefficient_denominator_primes": [],
+  "max_denominator": 1,
+  "division_method": "exact PBW leading-term division with rational product verification",
+  "square_selection": "least available total root height; incrementally updated",
+  "maximum_division_steps": 0,
+  "pbw_cache": {
+    "retained_term_bound": 50000,
+    "retained_entry_bound": 2048,
+    "maximum_retained_terms": 5521,
+    "maximum_single_polynomial_terms": 7,
+    "hits": 172187,
+    "misses": 469738
+  },
+  "operator_cache_sha256": "1de2377dc574d1021f854fa36bbc8edec28a53fef8bfd2352d7c037ed83cb5d4",
+  "sha256": "1de2377dc574d1021f854fa36bbc8edec28a53fef8bfd2352d7c037ed83cb5d4",
+  "seconds": 6.726,
+  "passed": true,
+  "peak_rss_kib": 88740
+}

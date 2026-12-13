@@ -1,0 +1,12 @@
+{
+  "n": 6,
+  "highest_weight_e": [
+    1,
+    1,
+    0,
+    0,
+    -1,
+    -1
+  ],
+  "format": "edge-PBW-rational-jsonl-v1"
+}

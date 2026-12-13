@@ -1,0 +1,15 @@
+a 9 prime 1000003 chain dimensions {5: 0, 6: 18, 7: 181, 8: 576}
+a 9 rank d5 0
+a 9 d6 source vertices 10 / 18 seconds 0.75
+a 9 d6 source vertices 18 / 18 seconds 1.07
+a 9 rank d6 18
+a 9 d7 source vertices 10 / 73 seconds 1.64
+a 9 d7 source vertices 20 / 73 seconds 2.38
+a 9 d7 source vertices 30 / 73 seconds 3.17
+a 9 d7 source vertices 40 / 73 seconds 3.71
+a 9 d7 source vertices 50 / 73 seconds 4.07
+a 9 d7 source vertices 60 / 73 seconds 5.09
+a 9 d7 source vertices 70 / 73 seconds 5.47
+a 9 d7 source vertices 73 / 73 seconds 5.66
+a 9 rank d7 163
+RESULT a 9 ranks [('5', 0), ('6', 18), ('7', 163)] multiplicity 0 seconds 5.684

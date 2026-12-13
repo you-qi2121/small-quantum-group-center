@@ -1,0 +1,6 @@
+a 3 prime 1000003 chain dimensions {0: 19, 1: 172, 2: 861}
+a 3 d0 source vertices 1 / 1 seconds 0.26
+a 3 rank d0 19
+a 3 d1 source vertices 5 / 5 seconds 0.33
+a 3 rank d1 153
+RESULT a 3 ranks [('0', 19), ('1', 153)] multiplicity 0 seconds 0.357

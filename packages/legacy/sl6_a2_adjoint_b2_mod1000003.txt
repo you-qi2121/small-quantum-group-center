@@ -1,0 +1,4 @@
+a 2 prime 1000003 chain dimensions {0: 52, 1: 366}
+a 2 d0 source vertices 1 / 1 seconds 0.25
+a 2 rank d0 52
+RESULT a 2 ranks [('0', 52)] multiplicity 0 seconds 0.259

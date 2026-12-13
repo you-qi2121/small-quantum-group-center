@@ -1,0 +1,11 @@
+a 5 prime 1000003 chain dimensions {1: 2, 2: 48, 3: 429, 4: 1943}
+a 5 d1 source vertices 2 / 2 seconds 0.32
+a 5 rank d1 2
+a 5 d2 source vertices 10 / 13 seconds 0.36
+a 5 d2 source vertices 13 / 13 seconds 0.37
+a 5 rank d2 46
+a 5 d3 source vertices 10 / 29 seconds 0.75
+a 5 d3 source vertices 20 / 29 seconds 1.18
+a 5 d3 source vertices 29 / 29 seconds 1.26
+a 5 rank d3 383
+RESULT a 5 ranks [('1', 2), ('2', 46), ('3', 383)] multiplicity 0 seconds 1.369

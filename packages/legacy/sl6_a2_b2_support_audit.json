@@ -1,0 +1,68 @@
+{
+  "a": 2,
+  "b": 2,
+  "target_cohomological_degree": 0,
+  "total_module_dimension": 277200,
+  "distinct_module_weights": 5121,
+  "rho_singular_weights": 4332,
+  "candidates": [
+    {
+      "highest_weight_e": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "dynkin_labels": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "target_chain_dimension": 52,
+      "chain_dimensions": {
+        "0": 52,
+        "1": 366,
+        "2": 1156,
+        "3": 1705,
+        "4": 1097,
+        "5": 293,
+        "6": 37,
+        "7": 2
+      },
+      "euler_characteristic": -24
+    },
+    {
+      "highest_weight_e": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dynkin_labels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target_chain_dimension": 1118,
+      "chain_dimensions": {
+        "0": 1118,
+        "1": 4820,
+        "2": 9130,
+        "3": 9245,
+        "4": 4918,
+        "5": 1307,
+        "6": 189,
+        "7": 12
+      },
+      "euler_characteristic": -29
+    }
+  ]
+}

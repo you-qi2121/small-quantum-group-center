@@ -1,0 +1,28 @@
+{
+  "n": 6,
+  "lambda_e_coordinates": [
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    -1
+  ],
+  "prime": 1000003,
+  "maps_checked": 3708,
+  "available_maps": 3708,
+  "total_edges": 3708,
+  "completed_diamonds_checked": 9234,
+  "incomplete_diamonds": 0,
+  "coefficient_denominator_primes": [],
+  "canonical_PBW_words_verified": true,
+  "canonical_PBW_words_checked": 45026,
+  "failures": [],
+  "passed": true,
+  "diamond_verification_method": "Verma Hom uniqueness after exact singular-vector checks; exact PBW leading-term comparison",
+  "elapsed_seconds": 7.93,
+  "missing_edges_entire_graph": 0,
+  "requested_minimum_target_length": 1,
+  "missing_requested_edges": 0,
+  "operator_cache_sha256": "fbaa78083464249ae244d5534ca784b831786f61fdcb4d03e2478fa8455e8211"
+}

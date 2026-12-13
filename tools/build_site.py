@@ -1,0 +1,62 @@
+"""Build all four pages from the canonical catalog; no external dependencies."""
+from pathlib import Path
+import html,json
+ROOT=Path(__file__).resolve().parents[1]
+records=json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))['records']
+esc=html.escape
+NAV=[('index.html','00','Introduction'),('type-a.html','01','Type A'),('singular.html','02','Singular blocks'),('other-types.html','03','Other Lie types')]
+def fmt(v):return f'{v:,}' if isinstance(v,int) else '—'
+def table(r):
+    if not r['table']:return '<p class="notice">Bigraded table not bundled. The reported total uses the project’s invariant-center dimension theorem.</p>'
+    rows=r['table'];width=max(map(len,rows)); cells=''
+    for i,row in enumerate(rows):
+        cells+=f'<tr><th scope="row">{2*i}</th>'+''.join(f'<td style="--level:{min(v or 0,60)/60}" title="i={i-j}, j={i+j}">{fmt(v) if v is not None else "?"}</td>' for j,v in enumerate(row))+('<td class="empty"></td>'*(width-len(row)))+'</tr>'
+    return '<div class="table-scroll"><table class="hodge"><caption>Bigraded dimensions · rows i+j, columns j−i</caption><thead><tr><th scope="col">i+j / j−i</th>'+''.join(f'<th scope="col">{2*j}</th>' for j in range(width))+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
+def representation(r):
+    def clean(s):
+        return s.replace('\\mathbb{C}','ℂ').replace('\\left(','(').replace('\\right)',')').replace('\\alpha','α').replace('\\,',' ').replace('_{','').replace('}','')
+    if not r['representations']:return ''
+    return '<p class="muted">Highest weights below use simple-root coordinates, not Dynkin labels.</p><ul class="modules">'+''.join(f'<li><code>{esc(clean(t["highest_weight_latex"]))}</code><span>multiplicity {t["multiplicity"]} · dimension {t["dimension"]}</span></li>' for t in r['representations'])+'</ul>'
+def card(r):
+    status=r['status'];flag='pending' if status.startswith('Project') or status.startswith('Partial') else ''
+    title=f'sl<sub>{r["m"]}</sub>' if r['m'] else esc(r['lie_type'])
+    block='Principal block' if r['block']=='Principal' else 'J = {'+', '.join(map(str,r['parabolic_subset']))+'}'
+    src=f'<a href="{esc(r["source_url"],quote=True)}" target="_blank" rel="noopener">Source ↗</a>'
+    if r.get('table_file'):src+=f' · <a href="{esc(r["table_file"],quote=True)}" download>Original TeX</a>'
+    if r['m'] and 2<=r['m']<=7:src+=f' · <a href="downloads/sl{r["m"]}.zip" download>Python package ↓</a>'
+    search=esc(' '.join(str(r.get(k,'')) for k in ['id','lie_type','m','block','status','source','g_action']).lower(),quote=True)
+    return f'''<article class="record" id="{r['id']}" data-search="{search}" data-status="{esc(status)}">
+<div class="record-top"><div><span class="eyebrow">{esc(r['lie_type'])} / {esc(block)}</span><h2>{title}</h2></div><span class="badge {flag}">{esc(status)}</span></div>
+<div class="metrics"><div><span>Center dimension</span><strong>{fmt(r['dimension'])}</strong></div><div><span>G-invariant dimension</span><strong>{fmt(r['invariant_dimension'])}</strong></div><div><span>G-action</span><strong class="action">{esc(r['g_action'])}</strong></div></div>
+<details><summary>Explore bigrading &amp; evidence <span>＋</span></summary>{table(r)}{representation(r)}<p class="muted">{esc(r['local_verification'])}</p><p class="muted">{esc(r['assumptions'])}</p><p class="source">{esc(r['source'])}<br>{src}</p></details></article>'''
+def refs():return '''<section class="references"><h2>Research foundations</h2>
+<a href="https://arxiv.org/abs/1604.07380">Lachowska–Qi I <span>Principal block in type A ↗</span></a>
+<a href="https://arxiv.org/abs/1703.02457">Lachowska–Qi II <span>Singular blocks ↗</span></a>
+<a href="https://arxiv.org/abs/1912.08783">Lachowska–Qi <span>Derived center and the g-action ↗</span></a>
+<a href="https://arxiv.org/abs/2104.05113">Hemelsoet–Voorhaar <span>BGG computations and Hochschild cohomology ↗</span></a>
+<a href="https://arxiv.org/abs/2205.09700">Hemelsoet–Kivinen–Lachowska <span>Affine Springer fibers and invariant centers ↗</span></a></section>'''
+def shell(file,title,desc,body):
+    nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'><span>{n}</span>{name}</a>' for f,n,name in NAV)
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc,quote=True)}"><title>{esc(title)} · Quantum Center Atlas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/app.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark">z<sub>0</sub></span><span>QUANTUM CENTER<br><b>ATLAS</b></span></a><span class="header-note">A computational research database</span><a class="repo" href="https://github.com/you-qi2121/small-quantum-group-center">Code &amp; data ↗</a></header>
+<div class="layout"><aside><nav aria-label="Main navigation">{nav}</nav><div class="aside-note"><span class="dot"></span> Research snapshot<br><strong>13 December 2026</strong><p>Source-linked records.<br>Explicit verification scope.</p></div></aside><main id="main">{body}</main></div>
+<footer><span>Quantum Center Atlas · Small quantum groups</span><span><a href="PROVENANCE.md">Attribution</a> · <a href="data/README.md">Data conventions</a> · <a href="README.md">Reproduction guide</a></span></footer></body></html>'''
+intro='''<section class="hero"><p class="eyebrow">00 / THE DATABASE</p><h1>The center,<br><em>with its symmetries.</em></h1><p class="lead">An atlas of the <i>G</i>-structure on <span class="math">𝔷<sub>0</sub>(𝔤)</span>, the center of the principal block of the small quantum group. Explore computed representations, bigradings, and the code behind the evidence.</p><div class="hero-actions"><a class="button" href="type-a.html">Explore type A <span>↗</span></a><a href="data/centers.json" download>Download the catalog ↓</a></div><div class="dynkin" aria-label="Dynkin diagram of type A6"><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="diagram-label">A<sub>6</sub> &nbsp; / &nbsp; sl<sub>7</sub></span></section>
+<section class="stat-strip"><div><strong>2 — 7</strong><span>Type A sizes in focus</span></div><div><strong>44</strong><span>Source-linked block records</span></div><div><strong>6</strong><span>Rank-specific Python interfaces</span></div></section>
+<section class="two-col"><div><p class="eyebrow">THE QUESTION</p><h2>How does <i>G</i> act<br>on the center?</h2></div><div><p>The adjoint action of Lusztig’s big quantum group induces the classical Lie algebra action on the center. We record its irreducible constituents, including the trivial representation, alongside the natural bigrading.</p><div class="equation">𝔷<sub>0</sub>(𝔤) ≅ ⨁<sub>λ</sub> L(λ)<sup>⊕ m<sub>λ</sub></sup></div><p>The invariant center counts the trivial constituents. In type A, the project investigates whether every constituent is trivial. Other Lie types already exhibit nontrivial representations.</p><p>The subscript 0 means the principal block; it does not mean the center of the entire small quantum group. Singular-block records specify a parabolic subset separately.</p></div></section>
+<section class="two-col"><div><p class="eyebrow">READING THE EVIDENCE</p><h2>Results you can trace.</h2></div><div><p><b>Published computation</b> means a table imported from a cited source. Its numerical consistency is checked here; the original BGG calculation has not been rerun.</p><p><b>Project-reported verification</b> marks the full sl<sub>6</sub> and sl<sub>7</sub> results reported in the project. Their complete flag-induction archive is still needed for reproduction here. The recovered earlier column calculations are bundled.</p><p><b>Partial computation</b> retains known entries and displays unknown entries as “?”. No subtotal is presented as the full dimension.</p><p>Geometric identifications retain the hypotheses of their sources. In the current type-A manuscript: odd root order ℓ &gt; m, with gcd(ℓ,m)=1. The G-action is distinct from the Lefschetz sl<sub>2</sub>-action.</p></div></section>
+<section class="downloads"><div><p class="eyebrow">OPEN DATA</p><h2>Take the mathematics with you.</h2><p>Portable records with provenance, dimensions, and representation data.</p></div><div><a href="data/centers.json" download>JSON ↓</a><a href="data/centers.csv" download>CSV ↓</a><a href="data/centers.sqlite" download>SQLite ↓</a></div></section>'''+refs()
+(ROOT/'index.html').write_text(shell('index.html','Introduction','G-structure on the center of small quantum groups.',intro),encoding='utf-8')
+pages=[('type-a.html','01','Type A','Principal blocks of slₘ, m = 2, …, 7.','Six sizes, one central question.',[r for r in records if r['m'] in range(2,8) and r['block']=='Principal'],'''<div class="notice">The sl₆ and sl₇ entries retain the project’s reported full G-invariance result. Their full flag-induction archive has not yet been recovered; available b=2/b=3 computations and support code are included with explicit scope.</div>'''),
+('singular.html','02','Singular blocks in type A','Centers indexed by parabolic stabilizers J.','Beyond the principal block.',[r for r in records if r['m'] and r['block']=='Singular'],'''<div class="notice">J lists simple reflections generating the stabilizer in the source convention. Equivalent blocks may appear under several subsets; these are source records, not a count of distinct block classes. Published projective-space computations extend beyond sl₅.</div>'''),
+('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃ and C₃ have computed nontrivial G-constituents. The D₄ table is incomplete: its missing cells remain unknown and no full dimension is asserted. Singular blocks in these types are included here.</div>''')]
+for file,no,title,desc,sub,rows,note in pages:
+    body=f'<section class="page-heading"><p class="eyebrow">{no} / COMPUTED RECORDS</p><h1>{title}</h1><p class="lead">{sub}</p><p>{desc}</p></section>'+note
+    body+='<div class="filters"><label>Find a record<input id="search" type="search" placeholder="Search type, block, author, status…"></label><label>Evidence<select id="status"><option value="">All records</option>'+''.join(f'<option>{esc(s)}</option>' for s in sorted(set(r['status'] for r in rows)))+'</select></label><span id="count" aria-live="polite">'+str(len(rows))+' records</span></div>'
+    body+='<div class="records">'+''.join(card(r) for r in rows)+'</div><p id="empty" hidden>No matching records. Try another type or clear the filters.</p>'
+    if file=='type-a.html':body+='''<section class="two-col"><div><p class="eyebrow">REPRODUCE</p><h2>One interface per size.</h2></div><div><pre><code>python -m packages.sl6 list-code
+python -m packages.sl6 run \\
+  --script certify_sl6_b2.py \\
+  --output run-sl6-b2</code></pre><p>This command checks the recovered b=2 witnesses. Rank packages share the unchanged legacy modules, preserving original imports and certificate paths. Each downloaded package includes that backend and the catalog. See its README for dependencies and verification limits.</p><a href="data/code_inventory.json">Browse source-file hashes ↗</a></div></section>'''
+    (ROOT/file).write_text(shell(file,title,desc,body),encoding='utf-8')
+print('Built four pages.')

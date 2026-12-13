@@ -1,0 +1,496 @@
+{
+  "n": 6,
+  "a": 11,
+  "b": 3,
+  "i": 8,
+  "j": 14,
+  "k": -22,
+  "highest_weight_e": [
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    -1
+  ],
+  "prime": 1000003,
+  "all_chain_dimensions": {
+    "8": 2,
+    "9": 27,
+    "10": 11
+  },
+  "rational_incoming_rank_from_negative_HH_vanishing": 0,
+  "outgoing_rank_required_for_vanishing": 2,
+  "differentials": {
+    "8": {
+      "shape": [
+        27,
+        2
+      ],
+      "rank_mod_p": 2,
+      "nonzero_entries": 8,
+      "sha256_int64_little_endian": "4e75affd3445e52689f39a3bb7f6706c44e59228e2e514dda16ab1375897aaf0",
+      "rank_witness_pivots": [
+        {
+          "row": 8,
+          "column": 0,
+          "elimination_pivot": 1000002
+        },
+        {
+          "row": 14,
+          "column": 1,
+          "elimination_pivot": 999997
+        }
+      ]
+    }
+  },
+  "compositions": {},
+  "target_cohomology_dimension_mod_p": null,
+  "characteristic_zero_vanishing_certified": true,
+  "operator_cache_file": "sl6_2omega3_bgg_maps_full.jsonl",
+  "operator_cache_sha256": "fbaa78083464249ae244d5534ca784b831786f61fdcb4d03e2478fa8455e8211",
+  "rational_operator_audit_file": "sl6_2omega3_bgg_maps_full.audit.json",
+  "rational_operator_audit_sha256": "2553eb1f1722b32ddfddda57ed66ad0dc8c6aeee2db2d3c5082523c7ff4a2ff2",
+  "coefficient_denominators_used": [
+    1
+  ],
+  "sign_system": {
+    "equations": 9234,
+    "rank": 2989,
+    "variables": 3708,
+    "free": 719
+  },
+  "vertices": {
+    "8": [
+      {
+        "permutation": [
+          1,
+          5,
+          4,
+          0,
+          2,
+          3
+        ],
+        "weight": [
+          -4,
+          2,
+          -3,
+          -3,
+          3,
+          5
+        ],
+        "dimension": 1,
+        "offset": 0
+      },
+      {
+        "permutation": [
+          2,
+          3,
+          5,
+          1,
+          0,
+          4
+        ],
+        "weight": [
+          -5,
+          -3,
+          3,
+          3,
+          -2,
+          4
+        ],
+        "dimension": 1,
+        "offset": 1
+      }
+    ],
+    "9": [
+      {
+        "permutation": [
+          0,
+          4,
+          5,
+          3,
+          2,
+          1
+        ],
+        "weight": [
+          1,
+          -5,
+          -3,
+          -1,
+          4,
+          4
+        ],
+        "dimension": 1,
+        "offset": 0
+      },
+      {
+        "permutation": [
+          0,
+          5,
+          3,
+          4,
+          2,
+          1
+        ],
+        "weight": [
+          1,
+          -5,
+          -3,
+          2,
+          0,
+          5
+        ],
+        "dimension": 1,
+        "offset": 1
+      },
+      {
+        "permutation": [
+          0,
+          5,
+          4,
+          2,
+          3,
+          1
+        ],
+        "weight": [
+          1,
+          -5,
+          -2,
+          -2,
+          3,
+          5
+        ],
+        "dimension": 2,
+        "offset": 2
+      },
+      {
+        "permutation": [
+          0,
+          5,
+          4,
+          3,
+          1,
+          2
+        ],
+        "weight": [
+          1,
+          -4,
+          -4,
+          -1,
+          3,
+          5
+        ],
+        "dimension": 2,
+        "offset": 4
+      },
+      {
+        "permutation": [
+          1,
+          4,
+          5,
+          3,
+          0,
+          2
+        ],
+        "weight": [
+          -5,
+          2,
+          -4,
+          -1,
+          4,
+          4
+        ],
+        "dimension": 1,
+        "offset": 6
+      },
+      {
+        "permutation": [
+          1,
+          5,
+          3,
+          4,
+          0,
+          2
+        ],
+        "weight": [
+          -5,
+          2,
+          -4,
+          2,
+          0,
+          5
+        ],
+        "dimension": 1,
+        "offset": 7
+      },
+      {
+        "permutation": [
+          1,
+          5,
+          4,
+          0,
+          3,
+          2
+        ],
+        "weight": [
+          -4,
+          2,
+          -4,
+          -2,
+          3,
+          5
+        ],
+        "dimension": 2,
+        "offset": 8
+      },
+      {
+        "permutation": [
+          1,
+          5,
+          4,
+          2,
+          0,
+          3
+        ],
+        "weight": [
+          -5,
+          2,
+          -2,
+          -3,
+          3,
+          5
+        ],
+        "dimension": 2,
+        "offset": 10
+      },
+      {
+        "permutation": [
+          2,
+          4,
+          5,
+          1,
+          0,
+          3
+        ],
+        "weight": [
+          -5,
+          -3,
+          3,
+          -3,
+          4,
+          4
+        ],
+        "dimension": 1,
+        "offset": 12
+      },
+      {
+        "permutation": [
+          2,
+          5,
+          1,
+          4,
+          0,
+          3
+        ],
+        "weight": [
+          -5,
+          0,
+          3,
+          -3,
+          0,
+          5
+        ],
+        "dimension": 1,
+        "offset": 13
+      },
+      {
+        "permutation": [
+          2,
+          5,
+          3,
+          1,
+          0,
+          4
+        ],
+        "weight": [
+          -5,
+          -3,
+          3,
+          2,
+          -2,
+          5
+        ],
+        "dimension": 2,
+        "offset": 14
+      },
+      {
+        "permutation": [
+          2,
+          5,
+          4,
+          0,
+          1,
+          3
+        ],
+        "weight": [
+          -4,
+          -4,
+          3,
+          -3,
+          3,
+          5
+        ],
+        "dimension": 1,
+        "offset": 16
+      },
+      {
+        "permutation": [
+          3,
+          2,
+          5,
+          1,
+          0,
+          4
+        ],
+        "weight": [
+          -5,
+          -3,
+          2,
+          4,
+          -2,
+          4
+        ],
+        "dimension": 2,
+        "offset": 17
+      },
+      {
+        "permutation": [
+          3,
+          4,
+          2,
+          1,
+          0,
+          5
+        ],
+        "weight": [
+          -5,
+          -3,
+          1,
+          4,
+          4,
+          -1
+        ],
+        "dimension": 2,
+        "offset": 19
+      },
+      {
+        "permutation": [
+          3,
+          5,
+          1,
+          2,
+          0,
+          4
+        ],
+        "weight": [
+          -5,
+          0,
+          -2,
+          4,
+          -2,
+          5
+        ],
+        "dimension": 1,
+        "offset": 21
+      },
+      {
+        "permutation": [
+          3,
+          5,
+          2,
+          0,
+          1,
+          4
+        ],
+        "weight": [
+          -4,
+          -4,
+          1,
+          4,
+          -2,
+          5
+        ],
+        "dimension": 1,
+        "offset": 22
+      },
+      {
+        "permutation": [
+          4,
+          2,
+          3,
+          1,
+          0,
+          5
+        ],
+        "weight": [
+          -5,
+          -3,
+          2,
+          2,
+          5,
+          -1
+        ],
+        "dimension": 2,
+        "offset": 23
+      },
+      {
+        "permutation": [
+          4,
+          3,
+          1,
+          2,
+          0,
+          5
+        ],
+        "weight": [
+          -5,
+          0,
+          -2,
+          3,
+          5,
+          -1
+        ],
+        "dimension": 1,
+        "offset": 25
+      },
+      {
+        "permutation": [
+          4,
+          3,
+          2,
+          0,
+          1,
+          5
+        ],
+        "weight": [
+          -4,
+          -4,
+          1,
+          3,
+          5,
+          -1
+        ],
+        "dimension": 1,
+        "offset": 26
+      }
+    ]
+  },
+  "source_sha256": {
+    "typeA_normal_form.py": "9bc51fdf21fbec04cce389b6b6471f3e74e85fb50cda22b80f95723679482f37",
+    "verify_typeA_center_bgg.py": "ead141fe0483f58bbf7f382a3f02bc990ec4c45066c35312e2d587702423e06d",
+    "verify_sl6_adjoint_b2.py": "04fc58fa3e950ae30f18b48d47afcf3484f80bf8508aae2bb70ee536d3950e33",
+    "typeA_support_audit.py": "1e1a1d6ed1e81aa136bd809bf3db867a52f36abb69da962475b2e407427bf664"
+  },
+  "seconds": 0.602
+}

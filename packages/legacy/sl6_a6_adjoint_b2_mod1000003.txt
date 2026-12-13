@@ -1,0 +1,14 @@
+a 6 prime 1000003 chain dimensions {2: 2, 3: 54, 4: 502, 5: 2056}
+a 6 d2 source vertices 2 / 2 seconds 0.37
+a 6 rank d2 2
+a 6 d3 source vertices 10 / 22 seconds 0.57
+a 6 d3 source vertices 20 / 22 seconds 0.67
+a 6 d3 source vertices 22 / 22 seconds 0.68
+a 6 rank d3 52
+a 6 d4 source vertices 10 / 49 seconds 1.0
+a 6 d4 source vertices 20 / 49 seconds 1.54
+a 6 d4 source vertices 30 / 49 seconds 2.22
+a 6 d4 source vertices 40 / 49 seconds 3.22
+a 6 d4 source vertices 49 / 49 seconds 3.6
+a 6 rank d4 450
+RESULT a 6 ranks [('2', 2), ('3', 52), ('4', 450)] multiplicity 0 seconds 3.721

@@ -1,0 +1,84 @@
+{
+  "n": 6,
+  "highest_weight": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    -1
+  ],
+  "minimum_target_length": 5,
+  "maps": 3584,
+  "complete_rational_squares_checked": 8550,
+  "counts_by_target_length": {
+    "1": {
+      "available": 5,
+      "total": 5
+    },
+    "2": {
+      "available": 20,
+      "total": 28
+    },
+    "3": {
+      "available": 50,
+      "total": 83
+    },
+    "4": {
+      "available": 95,
+      "total": 178
+    },
+    "5": {
+      "available": 304,
+      "total": 304
+    },
+    "6": {
+      "available": 435,
+      "total": 435
+    },
+    "7": {
+      "available": 535,
+      "total": 535
+    },
+    "8": {
+      "available": 572,
+      "total": 572
+    },
+    "9": {
+      "available": 535,
+      "total": 535
+    },
+    "10": {
+      "available": 435,
+      "total": 435
+    },
+    "11": {
+      "available": 304,
+      "total": 304
+    },
+    "12": {
+      "available": 178,
+      "total": 178
+    },
+    "13": {
+      "available": 83,
+      "total": 83
+    },
+    "14": {
+      "available": 28,
+      "total": 28
+    },
+    "15": {
+      "available": 5,
+      "total": 5
+    }
+  },
+  "sign_system": {
+    "equations": 9234,
+    "rank": 2989,
+    "variables": 3708,
+    "free": 719
+  },
+  "seconds": 66.03,
+  "max_denominator": 1
+}

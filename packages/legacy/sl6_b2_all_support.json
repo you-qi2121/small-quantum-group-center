@@ -1,0 +1,825 @@
+[
+  {
+    "a": 2,
+    "b": 2,
+    "target_cohomological_degree": 0,
+    "total_module_dimension": 277200,
+    "distinct_module_weights": 5121,
+    "rho_singular_weights": 4332,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 52,
+        "chain_dimensions": {
+          "0": 52,
+          "1": 366,
+          "2": 1156,
+          "3": 1705,
+          "4": 1097,
+          "5": 293,
+          "6": 37,
+          "7": 2
+        },
+        "euler_characteristic": -24
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 1118,
+        "chain_dimensions": {
+          "0": 1118,
+          "1": 4820,
+          "2": 9130,
+          "3": 9245,
+          "4": 4918,
+          "5": 1307,
+          "6": 189,
+          "7": 12
+        },
+        "euler_characteristic": -29
+      }
+    ]
+  },
+  {
+    "a": 3,
+    "b": 2,
+    "target_cohomological_degree": 1,
+    "total_module_dimension": 715260,
+    "distinct_module_weights": 7346,
+    "rho_singular_weights": 6237,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 172,
+        "chain_dimensions": {
+          "0": 19,
+          "1": 172,
+          "2": 861,
+          "3": 2249,
+          "4": 2762,
+          "5": 1485,
+          "6": 337,
+          "7": 30
+        },
+        "euler_characteristic": 43
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 5753,
+        "chain_dimensions": {
+          "0": 1092,
+          "1": 5753,
+          "2": 14802,
+          "3": 21879,
+          "4": 18292,
+          "5": 8249,
+          "6": 1928,
+          "7": 201,
+          "8": 2
+        },
+        "euler_characteristic": 34
+      }
+    ]
+  },
+  {
+    "a": 4,
+    "b": 2,
+    "target_cohomological_degree": 2,
+    "total_module_dimension": 1419600,
+    "distinct_module_weights": 9488,
+    "rho_singular_weights": 8100,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 309,
+        "chain_dimensions": {
+          "0": 3,
+          "1": 38,
+          "2": 309,
+          "3": 1443,
+          "4": 3337,
+          "5": 3456,
+          "6": 1519,
+          "7": 276,
+          "8": 18
+        },
+        "euler_characteristic": -27
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 13686,
+        "chain_dimensions": {
+          "0": 665,
+          "1": 4056,
+          "2": 13686,
+          "3": 28656,
+          "4": 36004,
+          "5": 25972,
+          "6": 10012,
+          "7": 1814,
+          "8": 114,
+          "9": 4
+        },
+        "euler_characteristic": -21
+      }
+    ]
+  },
+  {
+    "a": 5,
+    "b": 2,
+    "target_cohomological_degree": 3,
+    "total_module_dimension": 2213640,
+    "distinct_module_weights": 11127,
+    "rho_singular_weights": 9580,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 429,
+        "chain_dimensions": {
+          "1": 2,
+          "2": 48,
+          "3": 429,
+          "4": 1943,
+          "5": 3886,
+          "6": 3311,
+          "7": 1177,
+          "8": 184,
+          "9": 18,
+          "10": 2
+        },
+        "euler_characteristic": -24
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 21558,
+        "chain_dimensions": {
+          "0": 242,
+          "1": 1685,
+          "2": 7332,
+          "3": 21558,
+          "4": 40324,
+          "5": 45008,
+          "6": 28104,
+          "7": 8937,
+          "8": 1274,
+          "9": 97,
+          "10": 10
+        },
+        "euler_characteristic": 1
+      }
+    ]
+  },
+  {
+    "a": 6,
+    "b": 2,
+    "target_cohomological_degree": 4,
+    "total_module_dimension": 2745600,
+    "distinct_module_weights": 11937,
+    "rho_singular_weights": 10396,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 502,
+        "chain_dimensions": {
+          "2": 2,
+          "3": 54,
+          "4": 502,
+          "5": 2056,
+          "6": 3523,
+          "7": 2454,
+          "8": 715,
+          "9": 115,
+          "10": 14
+        },
+        "euler_characteristic": 77
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 25886,
+        "chain_dimensions": {
+          "0": 44,
+          "1": 374,
+          "2": 2192,
+          "3": 9151,
+          "4": 25886,
+          "5": 44817,
+          "6": 44572,
+          "7": 23991,
+          "8": 6412,
+          "9": 843,
+          "10": 80
+        },
+        "euler_characteristic": 10
+      }
+    ]
+  },
+  {
+    "a": 7,
+    "b": 2,
+    "target_cohomological_degree": 5,
+    "total_module_dimension": 2724150,
+    "distinct_module_weights": 11791,
+    "rho_singular_weights": 10390,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 443,
+        "chain_dimensions": {
+          "3": 2,
+          "4": 54,
+          "5": 443,
+          "6": 1730,
+          "7": 2510,
+          "8": 1392,
+          "9": 337,
+          "10": 47
+        },
+        "euler_characteristic": -69
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 25249,
+        "chain_dimensions": {
+          "0": 2,
+          "1": 32,
+          "2": 310,
+          "3": 2037,
+          "4": 9107,
+          "5": 25249,
+          "6": 40647,
+          "7": 36124,
+          "8": 16745,
+          "9": 3761,
+          "10": 401,
+          "11": 4
+        },
+        "euler_characteristic": 5
+      }
+    ]
+  },
+  {
+    "a": 8,
+    "b": 2,
+    "target_cohomological_degree": 6,
+    "total_module_dimension": 2162160,
+    "distinct_module_weights": 10716,
+    "rho_singular_weights": 9527,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 319,
+        "chain_dimensions": {
+          "4": 2,
+          "5": 33,
+          "6": 319,
+          "7": 1159,
+          "8": 1352,
+          "9": 564,
+          "10": 95
+        },
+        "euler_characteristic": 12
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 20540,
+        "chain_dimensions": {
+          "2": 10,
+          "3": 184,
+          "4": 1590,
+          "5": 7468,
+          "6": 20540,
+          "7": 30798,
+          "8": 24051,
+          "9": 9256,
+          "10": 1536,
+          "11": 56
+        },
+        "euler_characteristic": -35
+      }
+    ]
+  },
+  {
+    "a": 9,
+    "b": 2,
+    "target_cohomological_degree": 7,
+    "total_module_dimension": 1365000,
+    "distinct_module_weights": 8844,
+    "rho_singular_weights": 7914,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 181,
+        "chain_dimensions": {
+          "6": 18,
+          "7": 181,
+          "8": 576,
+          "9": 503,
+          "10": 125
+        },
+        "euler_characteristic": 35
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 14068,
+        "chain_dimensions": {
+          "4": 101,
+          "5": 1019,
+          "6": 5143,
+          "7": 14068,
+          "8": 19214,
+          "9": 12725,
+          "10": 3748,
+          "11": 348
+        },
+        "euler_characteristic": 46
+      }
+    ]
+  },
+  {
+    "a": 10,
+    "b": 2,
+    "target_cohomological_degree": 8,
+    "total_module_dimension": 677040,
+    "distinct_module_weights": 6534,
+    "rho_singular_weights": 5870,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 67,
+        "chain_dimensions": {
+          "7": 7,
+          "8": 67,
+          "9": 195,
+          "10": 95
+        },
+        "euler_characteristic": -40
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 7920,
+        "chain_dimensions": {
+          "5": 46,
+          "6": 529,
+          "7": 2919,
+          "8": 7920,
+          "9": 9665,
+          "10": 5172,
+          "11": 1048,
+          "12": 36
+        },
+        "euler_characteristic": -21
+      }
+    ]
+  },
+  {
+    "a": 11,
+    "b": 2,
+    "target_cohomological_degree": 9,
+    "total_module_dimension": 258300,
+    "distinct_module_weights": 4207,
+    "rho_singular_weights": 3770,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        "dynkin_labels": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_chain_dimension": 16,
+        "chain_dimensions": {
+          "9": 16,
+          "10": 30
+        },
+        "euler_characteristic": 14
+      },
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 3644,
+        "chain_dimensions": {
+          "6": 12,
+          "7": 204,
+          "8": 1317,
+          "9": 3644,
+          "10": 3872,
+          "11": 1566,
+          "12": 187
+        },
+        "euler_characteristic": -26
+      }
+    ]
+  },
+  {
+    "a": 12,
+    "b": 2,
+    "target_cohomological_degree": 10,
+    "total_module_dimension": 73200,
+    "distinct_module_weights": 2293,
+    "rho_singular_weights": 2030,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 1362,
+        "chain_dimensions": {
+          "8": 55,
+          "9": 470,
+          "10": 1362,
+          "11": 1202,
+          "12": 332,
+          "13": 16
+        },
+        "euler_characteristic": 61
+      }
+    ]
+  },
+  {
+    "a": 13,
+    "b": 2,
+    "target_cohomological_degree": 11,
+    "total_module_dimension": 14520,
+    "distinct_module_weights": 1036,
+    "rho_singular_weights": 891,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 406,
+        "chain_dimensions": {
+          "9": 11,
+          "10": 119,
+          "11": 406,
+          "12": 275,
+          "13": 38
+        },
+        "euler_characteristic": -61
+      }
+    ]
+  },
+  {
+    "a": 14,
+    "b": 2,
+    "target_cohomological_degree": 12,
+    "total_module_dimension": 1800,
+    "distinct_module_weights": 375,
+    "rho_singular_weights": 314,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 94,
+        "chain_dimensions": {
+          "11": 18,
+          "12": 94,
+          "13": 36
+        },
+        "euler_characteristic": 40
+      }
+    ]
+  },
+  {
+    "a": 15,
+    "b": 2,
+    "target_cohomological_degree": 13,
+    "total_module_dimension": 105,
+    "distinct_module_weights": 80,
+    "rho_singular_weights": 66,
+    "candidates": [
+      {
+        "highest_weight_e": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dynkin_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_chain_dimension": 14,
+        "chain_dimensions": {
+          "13": 14
+        },
+        "euler_characteristic": -14
+      }
+    ]
+  }
+]

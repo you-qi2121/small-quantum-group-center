@@ -1,0 +1,118 @@
+checked sl6_a10_b3_2omega1_omega4_mod1000003 d7 minor 5 det 999983
+checked sl6_a10_b3_2omega3_mod1000003 d7 minor 13 det 404764
+checked sl6_a10_b3_omega2_omega4_mod1000003 d7 minor 58 det 165843
+checked sl6_a10_b3_theta_mod1000003 d6 minor 130 det 688513
+checked sl6_a10_b3_theta_mod1000003 d7 minor 810 det 391254
+checked sl6_a11_b3_2omega3_mod1000003 d8 minor 2 det 6
+checked sl6_a11_b3_omega2_omega4_mod1000003 d7 minor 0 det 1
+checked sl6_a11_b3_omega2_omega4_mod1000003 d8 minor 18 det 410685
+checked sl6_a11_b3_theta_mod1000003 d7 minor 33 det 941920
+checked sl6_a11_b3_theta_mod1000003 d8 minor 214 det 108168
+checked sl6_a12_b3_omega2_omega4_mod1000003 d8 minor 0 det 1
+checked sl6_a12_b3_omega2_omega4_mod1000003 d9 minor 5 det 999987
+checked sl6_a12_b3_theta_mod1000003 d8 minor 4 det 934352
+checked sl6_a12_b3_theta_mod1000003 d9 minor 32 det 725135
+checked sl6_a3_b3_2omega1_omega4_mod1000003 d0 minor 21 det 999971
+checked sl6_a3_b3_2omega3_mod1000003 d0 minor 12 det 1000001
+checked sl6_a3_b3_2theta_mod1000003 d0 minor 4 det 36
+checked sl6_a3_b3_omega2_omega4_mod1000003 d0 minor 82 det 97146
+checked sl6_a3_b3_theta_mod1000003 d0 minor 1531 det 766311
+checked sl6_a4_b3_2omega1_omega4_mod1000003 d1 minor 32 det 779127
+checked sl6_a4_b3_2omega3_mod1000003 d1 minor 21 det 999939
+checked sl6_a4_b3_2theta_mod1000003 d1 minor 4 det 96
+checked sl6_a4_b3_omega2_omega4_mod1000003 d1 minor 150 det 805946
+checked sl6_a4_b3_theta_mod1000003 d1 minor 3716 det 351989
+checked sl6_a5_b3_2omega1_omega4_mod1000003 d2 minor 42 det 933150
+checked sl6_a5_b3_2omega3_mod1000003 d2 minor 37 det 125141
+checked sl6_a5_b3_2theta_mod1000003 d2 minor 5 det 999979
+checked sl6_a5_b3_omega2_omega4_mod1000003 d2 minor 225 det 677506
+checked sl6_a5_b3_theta_mod1000003 d2 minor 5497 det 338039
+checked sl6_a6_b3_2omega1_omega4_mod1000003 d3 minor 47 det 169408
+checked sl6_a6_b3_2omega3_mod1000003 d3 minor 56 det 779431
+checked sl6_a6_b3_2theta_mod1000003 d3 minor 6 det 144
+checked sl6_a6_b3_omega2_omega4_mod1000003 d3 minor 259 det 732998
+checked sl6_a6_b3_theta_mod1000003 d3 minor 6093 det 39423
+checked sl6_a7_b3_2omega1_omega4_mod1000003 d4 minor 37 det 678702
+checked sl6_a7_b3_2omega3_mod1000003 d4 minor 64 det 72068
+checked sl6_a7_b3_2theta_mod1000003 d4 minor 5 det 24
+checked sl6_a7_b3_omega2_omega4_mod1000003 d4 minor 260 det 283948
+checked sl6_a7_b3_theta_mod1000003 d4 minor 5591 det 129334
+checked sl6_a8_b3_2omega1_omega4_mod1000003 d5 minor 20 det 371278
+checked sl6_a8_b3_2omega3_mod1000003 d5 minor 59 det 340309
+checked sl6_a8_b3_omega2_omega4_mod1000003 d5 minor 203 det 986026
+checked sl6_a8_b3_theta_mod1000003 d5 minor 3707 det 190323
+checked sl6_a9_b3_2omega1_omega4_mod1000003 d6 minor 12 det 50889
+checked sl6_a9_b3_2omega3_mod1000003 d6 minor 36 det 274531
+checked sl6_a9_b3_omega2_omega4_mod1000003 d6 minor 129 det 278642
+checked sl6_a9_b3_theta_mod1000003 d6 minor 2014 det 911134
+SL6 b=3 certificate: PASS
+No full-center or normality claim.
+Direct checked calculations: 42
+Resolved nontrivial support candidates: 50/50
+Bidegrees with all nontrivial types eliminated: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Support-only cases: [13, 14, 15]
+
+a | type | C^i | forced rank incoming over Q | outgoing minor size | certified
+3 | 2omega1_omega4 | 21 | 0 | 21 | True
+4 | 2omega1_omega4 | 34 | 2 | 32 | True
+5 | 2omega1_omega4 | 43 | 1 | 42 | True
+6 | 2omega1_omega4 | 48 | 1 | 47 | True
+7 | 2omega1_omega4 | 38 | 1 | 37 | True
+8 | 2omega1_omega4 | 20 | 0 | 20 | True
+9 | 2omega1_omega4 | 12 | 0 | 12 | True
+10 | 2omega1_omega4 | 5 | 0 | 5 | True
+3 | 2omega3 | 12 | 0 | 12 | True
+4 | 2omega3 | 22 | 1 | 21 | True
+5 | 2omega3 | 38 | 1 | 37 | True
+6 | 2omega3 | 58 | 2 | 56 | True
+7 | 2omega3 | 67 | 3 | 64 | True
+8 | 2omega3 | 62 | 3 | 59 | True
+9 | 2omega3 | 39 | 3 | 36 | True
+10 | 2omega3 | 14 | 1 | 13 | True
+11 | 2omega3 | 2 | 0 | 2 | True
+3 | 2theta | 4 | 0 | 4 | True
+4 | 2theta | 4 | 0 | 4 | True
+5 | 2theta | 5 | 0 | 5 | True
+6 | 2theta | 6 | 0 | 6 | True
+7 | 2theta | 5 | 0 | 5 | True
+3 | omega2_omega4 | 82 | 0 | 82 | True
+4 | omega2_omega4 | 164 | 14 | 150 | True
+5 | omega2_omega4 | 238 | 13 | 225 | True
+6 | omega2_omega4 | 273 | 14 | 259 | True
+7 | omega2_omega4 | 272 | 12 | 260 | True
+8 | omega2_omega4 | 213 | 10 | 203 | True
+9 | omega2_omega4 | 133 | 4 | 129 | True
+10 | omega2_omega4 | 60 | 2 | 58 | True
+11 | omega2_omega4 | 18 | 0 | 18 | True
+12 | omega2_omega4 | 5 | 0 | 5 | True
+3 | theta | 1531 | 0 | 1531 | True
+4 | theta | 4295 | 579 | 3716 | True
+5 | theta | 6472 | 975 | 5497 | True
+6 | theta | 7165 | 1072 | 6093 | True
+7 | theta | 6516 | 925 | 5591 | True
+8 | theta | 4420 | 713 | 3707 | True
+9 | theta | 2347 | 333 | 2014 | True
+10 | theta | 940 | 130 | 810 | True
+11 | theta | 247 | 33 | 214 | True
+12 | theta | 36 | 4 | 32 | True
+
+Additional cases by diagram symmetry:
+a=3: 2omega1_omega4 -> omega2_2omega5
+a=4: 2omega1_omega4 -> omega2_2omega5
+a=5: 2omega1_omega4 -> omega2_2omega5
+a=6: 2omega1_omega4 -> omega2_2omega5
+a=7: 2omega1_omega4 -> omega2_2omega5
+a=8: 2omega1_omega4 -> omega2_2omega5
+a=9: 2omega1_omega4 -> omega2_2omega5
+a=10: 2omega1_omega4 -> omega2_2omega5
+
+Unresolved candidates (support alone does not imply cohomology):
+
+Exact rational diamond verification methods:
+Verma Hom uniqueness after exact singular-vector checks; exact PBW leading-term comparison
+legacy exact rational audit; method metadata absent
+
+Negative-HH vanishing forces exactness below i=a-b over Q, so the incoming rank is the alternating sum of preceding chain dimensions. Hence rank_Q(d_i)<=dim C^i-rank_Q(d_(i-1)). An invertible selected modular minor of that size gives the opposite inequality. The integral free module basis and invertible PBW denominators justify reduction. Diagram symmetry transports proven zero multiplicities to dual highest weights in the same bidegree.
+
+Verification seconds: 75.456
+

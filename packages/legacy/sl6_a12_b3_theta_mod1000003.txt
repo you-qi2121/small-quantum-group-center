@@ -1,0 +1,8 @@
+case 6 12 3 (1, 0, 0, 0, 0, -1) chain dimensions {8: 4, 9: 36, 10: 51}
+Rational incoming rank forced by negative-HH vanishing 4 outgoing rank needed 32
+d 8 source vertices 4 / 4 seconds 0.416
+rank d 8 = 4
+d 9 source vertices 10 / 20 seconds 0.542
+d 9 source vertices 20 / 20 seconds 0.84
+rank d 9 = 32
+RESULT 12 3 (1, 0, 0, 0, 0, -1) rational incoming 4 modular outgoing 32 vanishing True seconds 0.841
