@@ -46,3 +46,5 @@ Run `python tools/validate.py` for data, source inventory, and link checks.
 ## Acknowledgments
 
 We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).
+
+Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi using Codex.

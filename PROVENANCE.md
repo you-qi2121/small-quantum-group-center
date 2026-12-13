@@ -15,3 +15,5 @@ Published table import is distinct from rerunning the original algorithm.
 ## Acknowledgments
 
 We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).
+
+Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi using Codex.
