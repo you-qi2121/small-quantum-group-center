@@ -1,0 +1,2 @@
+# Preserve original certificate and source bytes for SHA-256 provenance.
+* -text
