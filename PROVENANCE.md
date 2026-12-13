@@ -11,3 +11,7 @@
 
 Upstream numeric data, representation tables and source TeX are retained with attribution.
 Published table import is distinct from rerunning the original algorithm.
+
+## Acknowledgments
+
+We gratefully acknowledge the support of Simons Collaboration-Johns Hopkins University Research provided by OpenAI.

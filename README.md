@@ -1,4 +1,4 @@
-# Small quantum group center database
+# Small Quantum Group Center Atlas
 
 Four-page research website and downloadable catalog of the G-structure on
 the center of the principal block, together with singular blocks and other types.
@@ -42,3 +42,7 @@ and its complete verifier pass. Higher-rank proposed proofs are not included.
 JSON is canonical; CSV and SQLite are portable exports. Null means unknown.
 See `data/README.md` for grading and highest-weight conventions.
 Run `python tools/validate.py` for data, source inventory, and link checks.
+
+## Acknowledgments
+
+We gratefully acknowledge the support of Simons Collaboration-Johns Hopkins University Research provided by OpenAI.
