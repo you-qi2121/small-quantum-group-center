@@ -10,8 +10,15 @@ Highest weights in the upstream tables are expressed in simple-root coordinates;
 they are NOT Dynkin labels. Original TeX is preserved to avoid notation loss.
 The G-action and the Lefschetz sl_2-action are different actions.
 
-The partial D4 source prints a subtotal as 'all'; we deliberately leave its
-total dimension null. Importing a published table is not rerunning its proof.
+The D4 and F4 records contain partial principal-block tables. For D4 the
+original pinned table covers 38 entries of subtotal 644, and Hodge and
+Lefschetz calculations add nine. F4 starts with 49 Hodge and Lefschetz
+entries. Both tables include new BGG entries and their Lefschetz reflections.
+The representation lists for these two records cover the exact
+cells only. The full dimensions are null. The JSON field
+`invariant_dimension_lower_bound` records the affine Springer bound.
+The `dimension_lower_bound` field adds the known nontrivial constituents.
+See [the D4/F4 calculation](verification/d4-f4/README.md) for the proof and scope.
 SL6/SL7 flag-induction certificates are recovered and rerun. Their full-center
 dimensions remain conditional on the manuscript's invariant dimension theorem.
 A full bigraded table is not bundled; matrix-input certificates are not such a table.

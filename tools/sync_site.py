@@ -53,6 +53,7 @@ def main():
         'source_commit': sha,
         'catalog_sha256': hashlib.sha256((ROOT / 'data/centers.json').read_bytes()).hexdigest(),
         'consistency_checks': 'passed',
+        'd4_f4_partial_tables': 'passed: Hodge and Lefschetz checks and saved BGG receipt consistency; BGG replay separate',
         'sl6_b2_stored_witness_check': 'passed' if args.check_certificates else 'not run',
         'sl6_flag_induction': 'passed' if args.check_certificates else 'not run',
         'sl7_flag_induction': 'passed' if args.check_certificates else 'not run',

@@ -1,0 +1,264 @@
+{
+  "D4": [
+    {
+      "row": 2,
+      "column": 1,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "dimension": 11,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 11,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "dimension": 44,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 44,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "dimension": 70,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 70,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "dimension": 68,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 68,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 1,
+      "dimension": 53,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 53,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "dimension": 256,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 88,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "multiplicity": 6,
+          "dimension": 28
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "column": 1,
+      "dimension": 32,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 32,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "column": 2,
+      "dimension": 175,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 63,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "multiplicity": 4,
+          "dimension": 28
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "column": 1,
+      "dimension": 15,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 15,
+          "dimension": 1
+        }
+      ]
+    }
+  ],
+  "F4": [
+    {
+      "row": 1,
+      "column": 1,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "dimension": 9,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 9,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "dimension": 16,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 16,
+          "dimension": 1
+        }
+      ]
+    }
+  ]
+}

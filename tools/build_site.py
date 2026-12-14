@@ -56,12 +56,27 @@ def card(r):
                       repo_link('downloads/sl8-proof-source.zip','Original verification source and case witnesses'),
                       repo_link('data/verification/sl8','Complete certificate evidence',folder=True),
                       '<a href="https://github.com/you-qi2121/small-quantum-group-center/releases/tag/sl8-complete-2026-12-13">Original matrix downloads</a>'])
+    dimension = fmt(r['dimension'])
+    invariant = fmt(r['invariant_dimension'])
+    extent = ''
+    if 'invariant_dimension_lower_bound' in r:
+        invariant = f"≥ {fmt(r['invariant_dimension_lower_bound'])}"
+        dimension = f"≥ {fmt(r['dimension_lower_bound'])}"
+        subtotal = fmt(r['known_dimension_subtotal'])
+        extent = f'<p class="muted">The exact cells have combined dimension {subtotal}. The representation list covers those cells. The bound above is for the entire invariant center.</p>'
+        links.extend([repo_link('data/verification/d4-f4/README.md', 'Calculation and sources'),
+                      repo_link('data/verification/d4-f4/edges.json', 'Hodge entries'),
+                      repo_link('data/verification/d4-f4/bgg-cells.json', 'BGG entries'),
+                      repo_link('tools/verify_d4_f4_edges.py', 'Python verifier')])
+        if r['lie_type'] == 'D4':
+            links.append(repo_link('data/verification/d4-f4/bgg-invariants.json',
+                                   'Additional invariant multiplicities'))
     src=' · '.join(links)
     search=esc(' '.join(str(r.get(k,'')) for k in ['id','lie_type','m','block','status','source','g_action']).lower(),quote=True)
     return f'''<article class="record" id="{r['id']}" data-search="{search}" data-status="{esc(status)}">
 <div class="record-top"><div><span class="eyebrow">{esc(r['lie_type'])} / {esc(block)}</span><h2>{title}</h2></div><span class="badge {flag}">{esc(status)}</span></div>
-<div class="metrics"><div><span>Center dimension</span><strong>{fmt(r['dimension'])}</strong></div><div><span>G-invariant dimension</span><strong>{fmt(r['invariant_dimension'])}</strong></div><div><span>G-action</span><strong class="action">{esc(r['g_action'])}</strong></div></div>
-<details><summary>Explore bigrading &amp; evidence <span>＋</span></summary>{table(r)}{representation(r)}<p class="muted">{esc(r['local_verification'])}</p><p class="muted">{esc(r['assumptions'])}</p><p class="source">{src}</p></details></article>'''
+<div class="metrics"><div><span>Center dimension</span><strong>{dimension}</strong></div><div><span>G-invariant dimension</span><strong>{invariant}</strong></div><div><span>G-action</span><strong class="action">{esc(r['g_action'])}</strong></div></div>
+<details><summary>Explore bigrading &amp; evidence <span>＋</span></summary>{table(r)}{extent}{representation(r)}<p class="muted">{esc(r['local_verification'])}</p><p class="muted">{esc(r['assumptions'])}</p><p class="source">{src}</p></details></article>'''
 def refs():return '''<section class="references" id="references"><h2>Bibliography</h2>
 <a id="ref-bl" href="https://arxiv.org/abs/math/0609819">Bezrukavnikov–Lachowska <span>The small quantum group and the Springer resolution ↗</span></a>
 <a id="ref-hv-bgg" href="https://arxiv.org/abs/1911.00871">Hemelsoet–Voorhaar <span>A computer algorithm for the BGG resolution ↗</span></a>
@@ -87,7 +102,7 @@ intro=intro.replace('<strong>44</strong>',f'<strong>{len(records)}</strong>')
 (ROOT/'index.html').write_text(shell('index.html','Introduction','G-structure on the center of small quantum groups.',intro),encoding='utf-8')
 pages=[('type-a.html','01','Type A principal blocks','Principal blocks of slₘ, m = 2, …, 8.','Seven sizes, one central question.',[r for r in records if r['m'] in range(2,9) and r['block']=='Principal'],'''<div class="notice">The recovered sl₆ and sl₇ flag-induction verifiers pass: two matrix inputs for sl₆ and thirteen for sl₇, together with exhaustive support. Code, matrices and rerun certificates are in the repository and the rank downloads. The completed sl₈ certificate verifies all 68 required obligations and proves G-invariance under the stated hypotheses. Each publication build reruns the sl₆/sl₇ verifiers and checks the saved complete sl₈ evidence; the full sl₈ numerical computation is a separate reproduction step.</div>'''),
 ('singular.html','02','Type A singular blocks','Centers indexed by parabolic stabilizers J.','Beyond the principal block.',[r for r in records if r['m'] and r['block']=='Singular'],'''<div class="notice">J lists simple reflections generating the stabilizer in the source convention. Equivalent blocks may appear under several subsets; these are source records, not a count of distinct block classes. Published projective-space computations extend beyond sl₅.</div>'''),
-('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃ and C₃ have computed nontrivial G-constituents. The D₄ table is incomplete: its missing cells remain unknown and no full dimension is asserted. Singular blocks in these types are included here.</div>''')]
+('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃, C₃ and D₄ have computed nontrivial G-constituents. The partial D₄ and F₄ principal-block records include exact Hodge and BGG entries, their Lefschetz reflections, and affine Springer lower bounds.</div>''')]
 for file,no,title,desc,sub,rows,note in pages:
     body=f'<section class="page-heading"><p class="eyebrow">{no} / COMPUTED RECORDS</p><h1>{title}</h1><p class="lead">{sub}</p><p>{desc}</p></section>'+note
     body+='<div class="filters"><label>Find a record<input id="search" type="search" placeholder="Search type, block, author, status…"></label><label>Evidence<select id="status"><option value="">All records</option>'+''.join(f'<option>{esc(s)}</option>' for s in sorted(set(r['status'] for r in rows)))+'</select></label><span id="count" aria-live="polite">'+str(len(rows))+' records</span></div>'

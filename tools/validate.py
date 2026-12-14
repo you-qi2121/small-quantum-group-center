@@ -1,3 +1,4 @@
+from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
@@ -13,6 +14,42 @@ for r in records:
         assert 0<=r['invariant_dimension']<=r['dimension'],r['id']
     if r['status']=='Partial computation':assert r['dimension'] is None
     if r['m'] and r['block']=='Principal' and r['dimension'] is not None:assert r['dimension']==(r['m']+1)**(r['m']-1)
+rank_four = json.loads(RECEIPT.read_text(encoding='utf-8'))
+assert rank_four == {lie_type: compute(lie_type) for lie_type in CARTAN}
+bgg = json.loads(BGG_RECEIPT.read_text(encoding='utf-8'))
+assert bgg.keys() == rank_four.keys()
+verify_d4_adjoint(bgg["D4"])
+for lie_type, evidence in rank_four.items():
+    record = next(r for r in records if r['id'] == f'{lie_type.lower()}-principal')
+    table, representations = catalog_data(lie_type, evidence, bgg[lie_type])
+    subtotal = sum(v for row in table for v in row if v is not None)
+    assert record['table'] == table
+    assert record['known_dimension_subtotal'] == subtotal
+    assert record['invariant_dimension_lower_bound'] == evidence['affine_springer_invariant_lower_bound']
+    assert record['dimension'] is record['invariant_dimension'] is None
+    assert record['g_action'] == ('Nontrivial' if len(representations) > 1 else 'Unknown')
+    assert record['representations'] == representations
+    known_nontrivial = sum(rep['multiplicity'] * rep['dimension']
+                           for rep in representations if rep['dimension'] > 1)
+    assert record['dimension_lower_bound'] == record['invariant_dimension_lower_bound'] + known_nontrivial
+rank_four_invariants = json.loads(BGG_RECEIPT.with_name('bgg-invariants.json').read_text(encoding='utf-8'))
+for lie_type, cells in rank_four_invariants.items():
+    evidence = rank_four[lie_type]
+    n = evidence['positive_roots']
+    table, _ = catalog_data(lie_type, evidence, bgg[lie_type])
+    decompositions = {(cell['row'], cell['column']): cell['constituents'] for cell in bgg[lie_type]}
+    seen = set()
+    for cell in cells:
+        row, column, value = cell['row'], cell['column'], cell['multiplicity']
+        assert 0 < column <= row and row + column <= n and value >= 0
+        assert (row, column) not in seen
+        seen.add((row, column))
+        if (row, column) in decompositions:
+            trivial = sum(rep['multiplicity'] for rep in decompositions[row, column]
+                          if rep['weight'] == [0] * 4)
+            assert trivial == value
+        else:
+            assert table[row][column] in (None, value)
 with sqlite3.connect(ROOT/'data/centers.sqlite') as db:
     actual=db.execute('SELECT id, lie_type, m, block, dimension, invariant_dimension, status, record_json FROM centers ORDER BY id').fetchall()
     expected=[(r['id'],r['lie_type'],r['m'],r['block'],r['dimension'],r['invariant_dimension'],r['status'],r) for r in sorted(records,key=lambda r:r['id'])]
