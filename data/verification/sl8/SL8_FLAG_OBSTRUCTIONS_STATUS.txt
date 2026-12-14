@@ -1,0 +1,19 @@
+SL8 flag-induction obstruction status: PARTIAL
+Verified 9 of 68 positive-Hochschild multiplicity obligations; 59 remain.
+The full SL8 equality is not proved by this certificate.
+
+highest weight | total | verified | remaining
+[2, 1, 1, -1, -1, -2] | 14 | 0 | 14
+[2, 1, 0, 0, -1, -2] | 20 | 0 | 20
+[2, 0, 0, 0, 0, -2] | 34 | 9 | 25
+
+n r s | previous middle next | rank_in rank_out
+6 3 10 | [2609, 778, 104] | [679, 99]
+6 3 11 | [2539, 652, 82] | [574, 78]
+6 3 12 | [1897, 444, 56] | [392, 52]
+6 3 13 | [1113, 232, 25] | [207, 25]
+6 3 5 | [20, 15, 0] | [15, 0]
+6 3 6 | [166, 73, 10] | [63, 10]
+6 3 7 | [557, 227, 32] | [195, 32]
+6 3 8 | [1251, 450, 66] | [389, 61]
+6 3 9 | [2052, 677, 108] | [575, 102]

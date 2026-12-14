@@ -3224,6 +3224,23 @@
       "representations": [],
       "local_verification": "Flag-induction verifier rerun: PASS (13 matrix inputs). Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.",
       "assumptions": "Odd ell > 7, gcd(ell,7)=1. G-invariance uses the stated flag-projection, duality and Hochschild-comparison premises. Total dimension additionally uses the manuscript invariant-center formula; a full bigraded table is not bundled."
+    },
+    {
+      "id": "a7-principal",
+      "lie_type": "A7",
+      "m": 8,
+      "block": "Principal",
+      "parabolic_subset": [],
+      "dimension": null,
+      "invariant_dimension": 4782969,
+      "g_action": "Unresolved",
+      "status": "Partial computation",
+      "source": "Recovered partial sl8 flag-obstruction certificate, 2026-12-13",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.json",
+      "table": null,
+      "representations": [],
+      "local_verification": "Partial flag-obstruction verifier rerun: 9 of 68 positive-Hochschild multiplicity obligations verified; 59 remain. Original integer CSR matrices, exact zero compositions, nonzero minors modulo 1009 and source/cache hashes checked. Saved rational PBW audits are read, not reconstructed. Remaining support candidates do not establish nonzero cohomology.",
+      "assumptions": "Odd ell > 8, gcd(ell,8)=1. The invariant dimension 4,782,969 = 9^7 uses the manuscript invariant-center formula. The full center dimension and G-invariance remain unresolved by this partial certificate; a full bigraded table is not bundled."
     }
   ]
 }

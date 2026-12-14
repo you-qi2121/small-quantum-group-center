@@ -7,14 +7,14 @@ or external data repositories. Bibliographic attribution remains in
 
 | Material | Repository files | Verification scope |
 | --- | --- | --- |
-| Catalog of all 44 block records | [JSON](centers.json), [CSV](centers.csv), [SQLite](centers.sqlite) | Table and representation dimensions checked for consistency; evidence status retained per record. |
+| Catalog of all 45 block records | [JSON](centers.json), [CSV](centers.csv), [SQLite](centers.sqlite) | Table and representation dimensions checked for consistency; evidence status retained per record. |
 | 41 imported computation tables | [TeX tables and upstream license](upstream/) | Exact imported tables; original BGG computations have not been rerun here. |
 | sl6 b=2 | [Certificate](../packages/legacy/SL6_B2_CERTIFICATE.json), [checker](../packages/legacy/certify_sl6_b2.py) | Stored matrix compositions, nonzero minors and support are checked on each publication build. The rational-map audit is read from the saved report. |
 | sl6 b=3 | [Certificate](../packages/legacy/SL6_B3_CERTIFICATE.json), [checker](../packages/legacy/certify_sl6_b3.py), [saved check log](../packages/legacy/SL6_B3_CERTIFICATE_check.log) | Recovered project certificate and saved check; not rerun by the publication workflow. |
 | sl7 support | [Audit data](../packages/legacy/sl7_support_audit.json), [checker](../packages/legacy/verify_sl7_support.py) | Support calculation only; not a full-center equality certificate. |
 | Shared computation files | [Code, NPZ matrices, JSON records, maps and audit reports](../packages/legacy/) | Recovered files preserved with their original bytes. |
 | Original archive inventory | [SHA-256 inventory](code_inventory.json), [earlier b2 versions](../archive/b2/) | Every inventoried file is checked against its archived hash before publication. |
-| Rank packages | [sl2](../downloads/sl2.zip), [sl3](../downloads/sl3.zip), [sl4](../downloads/sl4.zip), [sl5](../downloads/sl5.zip), [sl6](../downloads/sl6.zip), [sl7](../downloads/sl7.zip) | Include recovered backend, catalog, tables and documentation; ZIP contents must match repository files. |
+| Rank packages | [sl2](../downloads/sl2.zip), [sl3](../downloads/sl3.zip), [sl4](../downloads/sl4.zip), [sl5](../downloads/sl5.zip), [sl6](../downloads/sl6.zip), [sl7](../downloads/sl7.zip), [sl8](../downloads/sl8.zip) | Include recovered backend, catalog, tables and documentation; ZIP contents must match repository files. |
 
 ## Recovered flag-induction archive
 
@@ -27,3 +27,12 @@ files retain their original bytes; the accompanying manuscript PDF is omitted.
 
 Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.
 Both verifiers run on every publication build. See the [reproduction guide](../README.md#recovered-flag-induction-certificates) for premises and commands.
+
+## sl8 partial computation
+
+[Reproduced partial certificate](verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.json)
+and [obligation summary](verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.txt):
+9 of 68 obligations verified, 59 remaining. The [verifier](../packages/flag_induction/verify_sl8_flag_obstructions.py)
+checks original integer matrices, exact zero compositions, minors modulo 1009
+and source hashes on every publication build. Saved rational audits are read,
+not reconstructed. This is not a full-center dimension or G-invariance proof.

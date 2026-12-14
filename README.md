@@ -9,7 +9,7 @@ http://localhost:8000. The website needs no build step or external service.
 ## Pages
 
 0. Introduction: `index.html`
-1. Type A principal blocks (sl_m, m=2,...,7): `type-a.html`
+1. Type A principal blocks (sl_m, m=2,...,8): `type-a.html`
 2. Type A singular blocks: `singular.html`
 3. Other Lie types: `other-types.html`
 4. References and computation methods: `references.html`
@@ -17,7 +17,7 @@ http://localhost:8000. The website needs no build step or external service.
 ## Code and verification
 
 Install `requirements.txt`, then use `python -m packages.sl6 list-code`.
-Six rank-specific Python packages use a shared, unchanged legacy backend.
+Seven rank-specific Python packages use a shared, unchanged legacy backend.
 `python -m packages.sl6 run --script certify_sl6_b2.py --output run-sl6-b2`
 checks recovered b=2 matrix witnesses. This is not a full-center proof check.
 `python -m packages.sl7 run --script verify_sl7_support.py --output run-sl7-support`
@@ -35,12 +35,17 @@ The computational contents of `typeA_flag_induction_verified_2026-12-13.zip`
 are now in `packages/flag_induction`: 149 files preserved byte-for-byte and
 checked against `data/flag_inventory.json`. Only the accompanying manuscript
 PDF is omitted; the inventory records this omission. The original manifest
-also lists that PDF. Historical partial sl8 files are retained as archive
-context, not as a verified atlas result.
+also lists that PDF. The sl8 partial data is exposed in the catalog and rank download. A fresh
+partial-certificate replay is saved in `data/verification/sl8`: 9 of 68
+obligations verified, with 59 remaining. This does not prove sl8 G-invariance
+or determine the full center dimension. The invariant dimension 9^7 uses
+the manuscript invariant-center formula; unresolved support candidates
+are not evidence of nonzero cohomology.
 
 ```sh
 python -m packages.sl6 verify-flag --output run-sl6-flag
 python -m packages.sl7 verify-flag --output run-sl7-flag
+python -m packages.sl8 verify-obstructions --output run-sl8-obstructions
 ```
 
 Both verifiers passed on recovery: two matrix inputs for sl6 and thirteen for
@@ -62,9 +67,9 @@ Run `python tools/validate.py` for data, source inventory, and link checks.
 
 The atlas repository is the source of record. Every push to `main` triggers
 `.github/workflows/publish.yml`. It regenerates CSV and SQLite from
-`data/centers.json`, builds the pages and all six downloads, checks their
+`data/centers.json`, builds the pages and all seven downloads, checks their
 consistency and original source hashes, and reruns the recovered sl6 b=2 stored
-witness checker and both sl6/sl7 flag-induction verifiers. Only a successful build is deployed to GitHub Pages; a failed
+witness checker and both sl6/sl7 flag-induction verifiers, and the sl8 partial obstruction verifier. Only a successful build is deployed to GitHub Pages; a failed
 build leaves the previous website live. Pull requests run the checks without
 publishing. The workflow can also be started manually in GitHub Actions.
 

@@ -6,4 +6,4 @@ Pair counts before each BGG removal: [31, 329, 710, 698, 260, 1]
 No negative-k state is discarded by the enumeration.
 SL8 remains unproved by this certificate.
 Mathematical premises: see FLAG_INDUCTION_THEORY_AUDIT.md.
-Elapsed seconds: 9.39
+Elapsed seconds: 4.11

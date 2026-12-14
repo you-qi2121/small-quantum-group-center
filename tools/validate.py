@@ -12,7 +12,7 @@ for r in records:
         assert sum(t['multiplicity']*t['dimension'] for t in r['representations'])==r['dimension'],r['id']
         assert 0<=r['invariant_dimension']<=r['dimension'],r['id']
     if r['status']=='Partial computation':assert r['dimension'] is None
-    if r['m'] and r['block']=='Principal':assert r['dimension']==(r['m']+1)**(r['m']-1)
+    if r['m'] and r['block']=='Principal' and r['dimension'] is not None:assert r['dimension']==(r['m']+1)**(r['m']-1)
 with sqlite3.connect(ROOT/'data/centers.sqlite') as db:
     actual=db.execute('SELECT id, lie_type, m, block, dimension, invariant_dimension, status, record_json FROM centers ORDER BY id').fetchall()
     expected=[(r['id'],r['lie_type'],r['m'],r['block'],r['dimension'],r['invariant_dimension'],r['status'],r) for r in sorted(records,key=lambda r:r['id'])]
@@ -43,7 +43,7 @@ class Links(HTMLParser):
     def handle_endtag(self,tag):
         if tag=='article':self.in_record=False
 for name in ['index','type-a','singular','other-types','references']:Links().feed((ROOT/f'{name}.html').read_text(encoding='utf-8'))
-for m in range(2,8):
+for m in range(2,9):
     with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:
         assert z.testzip() is None
         assert f'packages/sl{m}/__main__.py' in z.namelist()
@@ -67,5 +67,18 @@ for m in (6,7):
         assert hashlib.sha256(p.read_bytes()).hexdigest()==digest,name
     with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:
         assert f'packages/flag_induction/verify_sl{m}_flag_induction.py' in z.namelist()
-print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, five pages, six ZIP archives, {len(inv)} original-file hashes.')
+sl8=json.loads((ROOT/'data/verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.json').read_text())
+assert sl8['status']=='PARTIAL_CERTIFICATE' and not sl8['SL8_equality_proved']
+assert (sl8['total_positive_HH_multiplicity_obligations'],sl8['verified_positive_HH_multiplicity_obligations'],sl8['remaining_positive_HH_multiplicity_obligations'])==(68,9,59)
+assert len(sl8['verified_cases'])==9 and len(sl8['remaining_cases'])==59
+for name,digest in sl8['source_sha256'].items():
+    assert hashlib.sha256((ROOT/'packages/flag_induction'/name).read_bytes()).hexdigest()==digest,name
+for case in sl8['verified_cases']:
+    assert hashlib.sha256((ROOT/'packages/flag_induction'/case['record_file']).read_bytes()).hexdigest()==case['record_sha256']
+r=next(r for r in records if r['id']=='a7-principal')
+assert r['status']=='Partial computation' and r['dimension'] is None and r['g_action']=='Unresolved'
+assert r['invariant_dimension']==9**7
+with zipfile.ZipFile(ROOT/'downloads/sl8.zip') as z:
+    assert 'packages/flag_induction/verify_sl8_flag_obstructions.py' in z.namelist()
+print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, five pages, seven ZIP archives, {len(inv)} original-file hashes.')
 print(f'PASS: {len(flag["files"])} flag-archive hashes and both rerun certificate bindings.')

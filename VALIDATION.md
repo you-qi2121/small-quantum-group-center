@@ -1,9 +1,9 @@
 # Validation on 2026-12-13
 
-- All 44 catalog records have unique identifiers and source links.
+- All 45 catalog records have unique identifiers and source links.
 - Every complete imported table sums to its stated dimension; representation
   multiplicity times dimension gives the same total. Invariant counts agree.
-- SQLite row count, local page links, six downloadable ZIPs, and 348 source
+- SQLite row count, local page links, seven downloadable ZIPs, and 348 source
   inventory entries (including archived revisions) passed validation.
 - The packaged SL6 interface successfully ran `certify_sl6_b2.py` in a fresh
   output directory with NumPy and SymPy 1.14.0. All stored compositions and
@@ -18,3 +18,8 @@
   use the manuscript invariant-center formula.
 
 To repeat catalog validation: `python tools/validate.py`.
+
+The sl8 partial verifier checks 9 of 68 obligations (59 remain), exact integer
+zero compositions, nonzero minors modulo 1009 and source/artifact hashes.
+The catalog retains an unknown full dimension and unresolved G-action;
+4,782,969 is the invariant dimension from the manuscript formula.
