@@ -28,11 +28,13 @@ files retain their original bytes; the accompanying manuscript PDF is omitted.
 Original-matrix minors modulo 1000003, stored compositions and source/cache hashes checked; exhaustive Pieri/BWB support regenerated. Saved rational PBW audits are read, not reconstructed.
 Both verifiers run on every publication build. See the [reproduction guide](../README.md#recovered-flag-induction-certificates) for premises and commands.
 
-## sl8 partial computation
+## sl8 completed computation
 
-[Reproduced partial certificate](verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.json)
-and [obligation summary](verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.txt):
-9 of 68 obligations verified, 59 remaining. The [verifier](../packages/flag_induction/verify_sl8_flag_obstructions.py)
-checks original integer matrices, exact zero compositions, minors modulo 1009
-and source hashes on every publication build. Saved rational audits are read,
-not reconstructed. This is not a full-center dimension or G-invariance proof.
+[Completed aggregate certificate](verification/sl8/FLAG_INDUCTION_SL8_CERTIFICATE.json),
+[all 68 ranks](verification/sl8/SL8_VERIFIED_RANKS.csv),
+[proof report](verification/sl8/SL8_FINAL_REPORT.md), and
+[original source and case witnesses](../downloads/sl8-proof-source.zip).
+All 68 obligations are verified; the principal-block center is G-invariant
+and has dimension 4,782,969 under the stated premises. Publication checks the
+complete saved evidence. The full numerical replay is separate; see
+[reproduction instructions](../packages/sl8/README.md).

@@ -9,5 +9,6 @@ for m in range(2,9):
         if m in (6,7,8):folders.append('packages/flag_induction')
         for folder in folders:
             files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
+        if m==8:files.append(ROOT/'downloads/sl8-proof-source.zip')
         for f in files:z.write(f,f.relative_to(ROOT))
     print('Built',f'sl{m}.zip')

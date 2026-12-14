@@ -18,5 +18,5 @@ n  r  s  Cprev  Cmiddle  Cnext  rank_in  rank_out
 5 5 5 2189 580 66 518 62
 5 5 6 4251 950 112 838 112
 
-Independent minor check elapsed seconds: 3.657
+Independent minor check elapsed seconds: 7.406
 Completeness of the cases must also be checked by the flag-support iteration.

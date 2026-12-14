@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "verified_original_binary_files": 278,
+  "required_binary_inputs_present": 185,
+  "release_url": "https://github.com/you-qi2121/small-quantum-group-center/releases/tag/sl8-complete-2026-12-13",
+  "archives": [
+    {
+      "file": "typeA_sl8_data_01.zip",
+      "bytes": 215806230,
+      "sha256": "4453b9cf0687d90241213599a9a238ed1cc430dde66aeee5b13f57a677b0ddb5",
+      "url": "https://github.com/you-qi2121/small-quantum-group-center/releases/download/sl8-complete-2026-12-13/typeA_sl8_data_01.zip"
+    },
+    {
+      "file": "typeA_sl8_data_02.zip",
+      "bytes": 211895894,
+      "sha256": "05247ead93b2d9e96f32d90765ff486195f8170ac16e7893cdcc341366ad7650",
+      "url": "https://github.com/you-qi2121/small-quantum-group-center/releases/download/sl8-complete-2026-12-13/typeA_sl8_data_02.zip"
+    },
+    {
+      "file": "typeA_sl8_data_03.zip",
+      "bytes": 210118282,
+      "sha256": "7e839243975e9fb7d82ddd5e0d16d220fcac47aa21f7b4c364c24323682e291a",
+      "url": "https://github.com/you-qi2121/small-quantum-group-center/releases/download/sl8-complete-2026-12-13/typeA_sl8_data_03.zip"
+    },
+    {
+      "file": "typeA_sl8_data_04.zip",
+      "bytes": 334527207,
+      "sha256": "2903e42cc61ab030c455fe32c3a332ca24696a833f814dbcf8b158b99b03b834",
+      "url": "https://github.com/you-qi2121/small-quantum-group-center/releases/download/sl8-complete-2026-12-13/typeA_sl8_data_04.zip"
+    },
+    {
+      "file": "typeA_sl8_data_05.zip",
+      "bytes": 30981204,
+      "sha256": "7310d0db9e1d64efee2b6062de0abe3019aa8956e4b500d7e57999944228890a",
+      "url": "https://github.com/you-qi2121/small-quantum-group-center/releases/download/sl8-complete-2026-12-13/typeA_sl8_data_05.zip"
+    }
+  ]
+}

@@ -3231,16 +3231,16 @@
       "m": 8,
       "block": "Principal",
       "parabolic_subset": [],
-      "dimension": null,
+      "dimension": 4782969,
       "invariant_dimension": 4782969,
-      "g_action": "Unresolved",
-      "status": "Partial computation",
-      "source": "Recovered partial sl8 flag-obstruction certificate, 2026-12-13",
-      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.json",
+      "g_action": "Trivial",
+      "status": "Completed certificate",
+      "source": "Completed SL8 flag-induction certificate, 2026-12-13",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/sl8/FLAG_INDUCTION_SL8_CERTIFICATE.json",
       "table": null,
       "representations": [],
-      "local_verification": "Partial flag-obstruction verifier rerun: 9 of 68 positive-Hochschild multiplicity obligations verified; 59 remain. Original integer CSR matrices, exact zero compositions, nonzero minors modulo 1009 and source/cache hashes checked. Saved rational PBW audits are read, not reconstructed. Remaining support candidates do not establish nonzero cohomology.",
-      "assumptions": "Odd ell > 8, gcd(ell,8)=1. The invariant dimension 4,782,969 = 9^7 uses the manuscript invariant-center formula. The full center dimension and G-invariance remain unresolved by this partial certificate; a full bigraded table is not bundled."
+      "local_verification": "Completed aggregate certificate: PASS, all 68 required rank-six HH2 obligations verified (34 + 20 + 14), no unresolved or rejected cases, and exhaustive flag support leaves only the trivial SL8 representation. Publication checks authenticate the saved certificate, case records, source hashes and rank arithmetic; they do not repeat the full numerical computation.",
+      "assumptions": "Odd ell > 8, gcd(ell,8)=1, with the stated geometric comparison, flag-induction and upper-tail exactness premises. The complete G-invariance certificate together with the manuscript invariant-center formula gives dim z0 = dim z0^G = 9^7 = 4,782,969. A full bigraded dimension table is not bundled."
     }
   ]
 }

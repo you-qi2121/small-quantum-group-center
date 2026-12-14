@@ -33,7 +33,7 @@
     "verify_sl6_flag_induction.py": "eb79a6da6f6efd913b100ebc39bc4cfe62d72d2118b980c32a650cab78ddb6e3",
     "certify_flag_positive_hh.py": "7e192a91bd3be9531415abbd3e7e6d78d7a6691a5d743f20cd6d8e1bfc30ebba",
     "flag_induction_support_v1.py": "b377bd6d0e24a0f1c691a62e39130830a3c986d48ead8ab50b6c216cf417d2b3",
-    "FLAG_SL6_BGG_INPUTS.json": "da943f050e35db3988861fb2f94f7f45883e7803d81c9f6ddd5720b30a03f1e4"
+    "FLAG_SL6_BGG_INPUTS.json": "92139578168153921dcc858801660624c90fb0e14cadb18620bd795db1c69a0b"
   },
-  "seconds": 0.203
+  "seconds": 0.219
 }

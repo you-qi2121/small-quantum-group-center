@@ -19,7 +19,9 @@
 
 To repeat catalog validation: `python tools/validate.py`.
 
-The sl8 partial verifier checks 9 of 68 obligations (59 remain), exact integer
-zero compositions, nonzero minors modulo 1009 and source/artifact hashes.
-The catalog retains an unknown full dimension and unresolved G-action;
-4,782,969 is the invariant dimension from the manuscript formula.
+The completed SL8 certificate records PASS for all 68 required obligations,
+with no unresolved or rejected cases and trivial final support. Publication
+checks all 68 saved case bindings, rank sums, source hashes and the support
+receipt. It does not repeat the full numerical computation. The catalog
+records the completed G-invariance result and dimension 4,782,969 under the
+stated geometric and root-of-unity hypotheses.

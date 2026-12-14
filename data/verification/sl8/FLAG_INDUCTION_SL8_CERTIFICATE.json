@@ -1,0 +1,3003 @@
+{
+  "status": "PASS",
+  "certified_type_A_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "statement": "Every constituent of E_m^0 is trivial, hence z_0=z_0^G for SL_m, 2<=m<=8, under the stated geometric comparison and root-of-unity hypotheses.",
+  "root_of_unity_hypotheses": "q has odd order ell>m and gcd(ell,m)=1",
+  "required_rank_six_HH2_obligations": 68,
+  "verified_rank_six_HH2_obligations": 68,
+  "verified_family_counts": {
+    "(2, 0, 0, 0, 0, -2)": 34,
+    "(2, 1, 0, 0, -1, -2)": 20,
+    "(2, 1, 1, -1, -1, -2)": 14
+  },
+  "computational_inputs_fully_discharged": true,
+  "fresh_original_minor_verification": true,
+  "fresh_complete_tail_character_counts": true,
+  "cases": [
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 5,
+      "F_cohomological_degree": 6,
+      "chain_dimensions": [
+        20,
+        15,
+        0
+      ],
+      "incoming": {
+        "rank": 15,
+        "prime": 1009,
+        "determinant_mod_p": 735,
+        "shape": [
+          15,
+          20
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "4cefa9888e6aeb77f2f2d8e5dcd3440cb8338dcfea3a7bbb7d70b7e165bd238f"
+      },
+      "outgoing": {
+        "rank": 0,
+        "prime": 1009,
+        "determinant_mod_p": 1,
+        "shape": [
+          0,
+          15
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "557c725968bc75920c6fd50e4156735ba888f99bd4e9f872380faec1a0760fde"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s5.json",
+      "certificate_sha256": "d6e8831324f1cdd9a655490627439ee05976d4d4e55f5095e3d70ee0f3837465",
+      "verified": true,
+      "seconds": 0.141
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 6,
+      "F_cohomological_degree": 7,
+      "chain_dimensions": [
+        166,
+        73,
+        10
+      ],
+      "incoming": {
+        "rank": 63,
+        "prime": 1009,
+        "determinant_mod_p": 893,
+        "shape": [
+          73,
+          166
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "6a04f092a91136a18b2a75fae0984ce227de34cfe7040d36734e39552b197c01"
+      },
+      "outgoing": {
+        "rank": 10,
+        "prime": 1009,
+        "determinant_mod_p": 409,
+        "shape": [
+          10,
+          73
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "23eb682eaef9770a49bcd0134abf3a073257660ff2f38f33ec6a5056e9058650"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s6.json",
+      "certificate_sha256": "327ce0314c27247caeeca02f2096f67c4c51afdd09992b6ac473b59f9e05a131",
+      "verified": true,
+      "seconds": 0.286
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 7,
+      "F_cohomological_degree": 8,
+      "chain_dimensions": [
+        557,
+        227,
+        32
+      ],
+      "incoming": {
+        "rank": 195,
+        "prime": 1009,
+        "determinant_mod_p": 591,
+        "shape": [
+          227,
+          557
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "89d3877e619a8fde011901aab8f901ca9d1a8adfd37b38695a21848df376edad"
+      },
+      "outgoing": {
+        "rank": 32,
+        "prime": 1009,
+        "determinant_mod_p": 893,
+        "shape": [
+          32,
+          227
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "e4992cc06f77bc072252ab432374fc1550e18abe164a8c693ee097ab4f490c4a"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s7.json",
+      "certificate_sha256": "6cd10987b144af151e4c9658ca6a64da6229004fb547db788e43c53044c68a38",
+      "verified": true,
+      "seconds": 0.422
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 8,
+      "F_cohomological_degree": 9,
+      "chain_dimensions": [
+        1251,
+        450,
+        66
+      ],
+      "incoming": {
+        "rank": 389,
+        "prime": 1009,
+        "determinant_mod_p": 589,
+        "shape": [
+          450,
+          1251
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "f6db37375f6772b4a5a460561deb4eed98fe1cd66201bd3df721fbc6b7d30d24"
+      },
+      "outgoing": {
+        "rank": 61,
+        "prime": 1009,
+        "determinant_mod_p": 49,
+        "shape": [
+          66,
+          450
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "a41a0df91e7809a507c66d8c34097266226e49b3d0f450e9e6792b3a404405e8"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s8.json",
+      "certificate_sha256": "33ee70982b78f5330fbb47ea24b0432a36e4098b7952ba716abb4eb5efc05855",
+      "verified": true,
+      "seconds": 0.616
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 9,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        2052,
+        677,
+        108
+      ],
+      "incoming": {
+        "rank": 575,
+        "prime": 1009,
+        "determinant_mod_p": 588,
+        "shape": [
+          677,
+          2052
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "233cd0a60e8a6960c4ab7f4d78b8b871a917501c125ba232684f9ccec162240f"
+      },
+      "outgoing": {
+        "rank": 102,
+        "prime": 1009,
+        "determinant_mod_p": 167,
+        "shape": [
+          108,
+          677
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "d928f2610d91dd0f58ca0eb0e25597258352a54a7a54889000a3a31228d818d4"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s9.json",
+      "certificate_sha256": "b4041ecb77230fb3dc6acbccb1c32b370491c39a2468170a670449c4f2f9d664",
+      "verified": true,
+      "seconds": 0.635
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 10,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        2609,
+        778,
+        104
+      ],
+      "incoming": {
+        "rank": 679,
+        "prime": 1009,
+        "determinant_mod_p": 287,
+        "shape": [
+          778,
+          2609
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "5e991d7e7031bc28c32e1a8bbed96e1875dbdccafd0ede723779fb5d7d6606b7"
+      },
+      "outgoing": {
+        "rank": 99,
+        "prime": 1009,
+        "determinant_mod_p": 432,
+        "shape": [
+          104,
+          778
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "4b672549a8914f19ec1e829bb6f9a5a013c0961a8878cdaf503b5eef4bc74c14"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s10.json",
+      "certificate_sha256": "d5bdfec834372eb8ae16a93f2d71181e4bb10aa4be37b4d4dcb34f24a179075f",
+      "verified": true,
+      "seconds": 0.494
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 11,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        2539,
+        652,
+        82
+      ],
+      "incoming": {
+        "rank": 574,
+        "prime": 1009,
+        "determinant_mod_p": 287,
+        "shape": [
+          652,
+          2539
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "0dd026346720ad9efd9b79b846a3697401c9e6f7bfc9c3a80457ec6ece459582"
+      },
+      "outgoing": {
+        "rank": 78,
+        "prime": 1009,
+        "determinant_mod_p": 896,
+        "shape": [
+          82,
+          652
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "c4bb66265662260f8fbd03be725f332e4dc93d02a9786eb6ceba14b0592d7889"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s11.json",
+      "certificate_sha256": "d79ec3dc8b364617bb72e245a0dd8a92ca65a41a2524065b0215ac279d8661d6",
+      "verified": true,
+      "seconds": 0.316
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 12,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        1897,
+        444,
+        56
+      ],
+      "incoming": {
+        "rank": 392,
+        "prime": 1009,
+        "determinant_mod_p": 1005,
+        "shape": [
+          444,
+          1897
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "13c1935854756fb84f6d1661c6d4f1e0dd8edc8b27d6ce30b91a0fbe766b06f3"
+      },
+      "outgoing": {
+        "rank": 52,
+        "prime": 1009,
+        "determinant_mod_p": 609,
+        "shape": [
+          56,
+          444
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "4159b055a9efb9209d9cbf5ab45ddfc8815051b73d3200c7a1b4a59972dadf13"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s12.json",
+      "certificate_sha256": "bce2bbe049f01a2056843c8882e66024ef3125a093406c65a5b8e2080ed74bf6",
+      "verified": true,
+      "seconds": 0.16
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 3,
+      "s": 13,
+      "F_cohomological_degree": 14,
+      "chain_dimensions": [
+        1113,
+        232,
+        25
+      ],
+      "incoming": {
+        "rank": 207,
+        "prime": 1009,
+        "determinant_mod_p": 583,
+        "shape": [
+          232,
+          1113
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "d0f9ed7462d39c94a2930a0eb7802e950157277c5e63e4f21d31304aec180024"
+      },
+      "outgoing": {
+        "rank": 25,
+        "prime": 1009,
+        "determinant_mod_p": 14,
+        "shape": [
+          25,
+          232
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "37f21466b7bea8b25943ed92993b4f772eab39b70fb113f098c4d6b1e35222fb"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_audit_sl6_2theta_r3_s13.json",
+      "certificate_sha256": "f4f6ebb74fb6896b0fc86335096f47b7136719d9c19e6d40f0893da567a70fd1",
+      "verified": true,
+      "seconds": 0.072
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 4,
+      "F_cohomological_degree": 6,
+      "chain_dimensions": [
+        30,
+        30,
+        5
+      ],
+      "incoming": {
+        "rank": 25,
+        "prime": 1009,
+        "determinant_mod_p": 942,
+        "shape": [
+          30,
+          30
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "257859a37dd364ff3429bc70a4ac863a9a4a7b7d7a534e8036dd0c4aff6a40d8"
+      },
+      "outgoing": {
+        "rank": 5,
+        "prime": 1009,
+        "determinant_mod_p": 24,
+        "shape": [
+          5,
+          30
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "ba1784cfbac50b4615831b775484a8d4add60426209e97f4b92205388e8721cd"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_2theta_r4_s4.json",
+      "certificate_sha256": "6db258bac7854ca5e9f51449007101e570068a7e90fe9280a7217e1643151bed",
+      "verified": true,
+      "seconds": 0.168
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 5,
+      "F_cohomological_degree": 7,
+      "chain_dimensions": [
+        458,
+        272,
+        51
+      ],
+      "incoming": {
+        "rank": 221,
+        "prime": 1009,
+        "determinant_mod_p": 676,
+        "shape": [
+          272,
+          458
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "712dfc5cac4c1e99981f0e304627e0cd05ca8b4e6c4da566a0c8dea76a494aed"
+      },
+      "outgoing": {
+        "rank": 51,
+        "prime": 1009,
+        "determinant_mod_p": 981,
+        "shape": [
+          51,
+          272
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "8ed97322c8703b39739ef2b549b3421661816ece08ca6d12a300b8b81834a8a8"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_2theta_r4_s5.json",
+      "certificate_sha256": "b083146b2895b6956e4431b8e6908c6d9acee1347a885fdcf0e13c93333d92d8",
+      "verified": true,
+      "seconds": 0.378
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 6,
+      "F_cohomological_degree": 8,
+      "chain_dimensions": [
+        2435,
+        1212,
+        249
+      ],
+      "incoming": {
+        "rank": 980,
+        "prime": 1009,
+        "determinant_mod_p": 871,
+        "shape": [
+          1212,
+          2435
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "042a9d6b090b771bc71be47afb46d0e522137457ec9c41c826b4f080679afecd"
+      },
+      "outgoing": {
+        "rank": 232,
+        "prime": 1009,
+        "determinant_mod_p": 617,
+        "shape": [
+          249,
+          1212
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "058e620015ffa57b28a7c97525865ae32931e77c44fb88bfa1f346af115f1c2e"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_2theta_r4_s6.json",
+      "certificate_sha256": "10b6b2f00defe49663051b1083809839de94dc9e3675c58811d0c8516de895a0",
+      "verified": true,
+      "seconds": 0.701
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 7,
+      "F_cohomological_degree": 9,
+      "chain_dimensions": [
+        7973,
+        3464,
+        738
+      ],
+      "incoming": {
+        "rank": 2812,
+        "prime": 1009,
+        "determinant_mod_p": 994,
+        "shape": [
+          3464,
+          7973
+        ],
+        "independent_scalar_updates": 26157,
+        "original_matrix_sha256": "dab79350a4bc949dcedae91adb31e77c7bc0cdbe48a893064300165c4a3e6419",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 652,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r4_s7.json",
+      "certificate_sha256": "d169a0a57cff485aed6763960f176fc60b06985bae5973c74c08e4d216b455c2",
+      "verified": true,
+      "seconds": 0.909
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 8,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        18138,
+        7114,
+        1531
+      ],
+      "incoming": {
+        "rank": 5720,
+        "prime": 1009,
+        "determinant_mod_p": 85,
+        "shape": [
+          7114,
+          18138
+        ],
+        "independent_scalar_updates": 56630,
+        "original_matrix_sha256": "cc5177f1da55fe9835e8967211d2728deb4df3aa54ed2fc6ea383db035e9d5fb",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 1394,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r4_s8.json",
+      "certificate_sha256": "c3cb6ff2b7ecf798690eaab706e44d950a4d7c5c0a319775d64f84afd5290914",
+      "verified": true,
+      "seconds": 1.046
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 9,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        30743,
+        10744,
+        1957
+      ],
+      "incoming": {
+        "rank": 8960,
+        "prime": 1009,
+        "determinant_mod_p": 915,
+        "shape": [
+          10744,
+          30743
+        ],
+        "independent_scalar_updates": 83228,
+        "original_matrix_sha256": "8f11c58b15c2b2254624380f57cba0104bc3343d9910a02fafa7545f7a03f3f8",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 1784,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r4_s9.json",
+      "certificate_sha256": "78d82875c568c3f21f3b83a84abc48545241ac1e2e9d3691c11bcc4c2ead7cff",
+      "verified": true,
+      "seconds": 1.167
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 10,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        38807,
+        11643,
+        2040
+      ],
+      "incoming": {
+        "rank": 9798,
+        "prime": 1009,
+        "determinant_mod_p": 426,
+        "shape": [
+          11643,
+          38807
+        ],
+        "independent_scalar_updates": 57395,
+        "original_matrix_sha256": "8f8b3e4575dfd0ba61042f679d23dea0647a74e2e236a3e050ae53308d837e94",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 1845,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r4_s10.json",
+      "certificate_sha256": "fd1140db77bb796901008fcb03485cc4c0eab5e14d2a53d41cbf62fbe04db8e6",
+      "verified": true,
+      "seconds": 0.887
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 11,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        36701,
+        9958,
+        1664
+      ],
+      "incoming": {
+        "rank": 8454,
+        "prime": 1009,
+        "determinant_mod_p": 1,
+        "shape": [
+          9958,
+          36701
+        ],
+        "independent_scalar_updates": 37973,
+        "original_matrix_sha256": "2908913349cacf7c93c64c0e36900aeecb3484f2d1ac7f548036ddff617b4931",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 1504,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r4_s11.json",
+      "certificate_sha256": "bc43f2367bf391b794a34c0d2c330d5a367091927e03749ea87ba080a315ae31",
+      "verified": true,
+      "seconds": 0.543
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 4,
+      "s": 12,
+      "F_cohomological_degree": 14,
+      "chain_dimensions": [
+        26462,
+        6251,
+        813
+      ],
+      "incoming": {
+        "rank": 5438,
+        "prime": 1009,
+        "determinant_mod_p": 988,
+        "shape": [
+          6251,
+          26462
+        ],
+        "independent_scalar_updates": 6711,
+        "original_matrix_sha256": "54417de28d230ae8d3dd35660d79bc266889f4a745834183ff5ca7993d3a0e99",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 813,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r4_s12.json",
+      "certificate_sha256": "0b0c7f7df5b7c81952ab4f6c9458f1308cd43d42e5a961197f80af2bd794bb0b",
+      "verified": true,
+      "seconds": 0.286
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 5,
+      "s": 5,
+      "F_cohomological_degree": 8,
+      "chain_dimensions": [
+        3914,
+        2036,
+        438
+      ],
+      "incoming": {
+        "rank": 1630,
+        "prime": 1009,
+        "determinant_mod_p": 271,
+        "shape": [
+          2036,
+          3914
+        ],
+        "independent_scalar_updates": 21533,
+        "original_matrix_sha256": "95895e2bcfe343e042bd78ac89cad9ab6f3e1d3c55e4cb921271e8e74f10fee9",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 406,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r5_s5.json",
+      "certificate_sha256": "feb6d3aae387a068cdc9189b0a97551de5438ccf8139b2633cdfb5aff2cb9050",
+      "verified": true,
+      "seconds": 0.703
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 5,
+      "s": 6,
+      "F_cohomological_degree": 9,
+      "chain_dimensions": [
+        19049,
+        8633,
+        2015
+      ],
+      "incoming": {
+        "rank": 6885,
+        "prime": 1009,
+        "determinant_mod_p": 962,
+        "shape": [
+          8633,
+          19049
+        ],
+        "independent_scalar_updates": 114284,
+        "original_matrix_sha256": "5aae0588737697bdf5ec825cdaedd794a6a69487c9f935f17b19141c93202250",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 1748,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r5_s6.json",
+      "certificate_sha256": "7a391113280964631626f24ab75bd429257f1e20ef3369069583eb4fabf3e4ca",
+      "verified": true,
+      "seconds": 1.405
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 5,
+      "s": 7,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        60921,
+        24980,
+        5893
+      ],
+      "incoming": {
+        "rank": 19718,
+        "prime": 1009,
+        "determinant_mod_p": 664,
+        "shape": [
+          24980,
+          60921
+        ],
+        "independent_scalar_updates": 4690625,
+        "original_matrix_sha256": "f0e2064775a96faa9ff6502c7f7a944b48403c68d54a682d9b3a8672e1fc7459",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 5262,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r5_s7.json",
+      "certificate_sha256": "56b688b0d8ac80c44184f64e6789bf8c44d7953b7e42283c2d700a7d316e9487",
+      "verified": true,
+      "seconds": 1.881
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 5,
+      "s": 8,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        139492,
+        50875,
+        10276
+      ],
+      "incoming": {
+        "rank": 41704,
+        "prime": 1009,
+        "determinant_mod_p": 428,
+        "shape": [
+          50875,
+          139492
+        ],
+        "independent_scalar_updates": 200686792,
+        "original_matrix_sha256": "ca5dd096eb5058dafd50d5c0f441b3c074731b9f8c00ea07440ba8026a776457",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 9171,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r5_s8.json",
+      "certificate_sha256": "31f460884f5c58f2fb445e89d39b531fbe869ed708766941c674e872baaa18fb",
+      "verified": true,
+      "seconds": 3.087
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 5,
+      "s": 9,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        230765,
+        72117,
+        14087
+      ],
+      "incoming": {
+        "rank": 59651,
+        "prime": 1009,
+        "determinant_mod_p": 157,
+        "shape": [
+          72117,
+          230765
+        ],
+        "independent_scalar_updates": 401941876,
+        "original_matrix_sha256": "5bbd0ba936f6e67d54f25aae4b30408ad50145170c4a7e6d644c98ca1c710eb5",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 12466,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r5_s9.json",
+      "certificate_sha256": "d03cee1d1fe1985048adef5509c52f0cd14fd96377836fa5569dbcf17176c72e",
+      "verified": true,
+      "seconds": 4.244
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 5,
+      "s": 10,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        278762,
+        78675,
+        14426
+      ],
+      "incoming": {
+        "rank": 65822,
+        "prime": 1009,
+        "determinant_mod_p": 552,
+        "shape": [
+          78675,
+          278762
+        ],
+        "independent_scalar_updates": 41859678,
+        "original_matrix_sha256": "b7826e83a0dff869b6b4ec6e79b5a5db2bae5e0ade7f640511b7870a51d2d696",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 12853,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r5_s10.json",
+      "certificate_sha256": "fd8dc8280b1ebc0a1d3137a2c739a754139e3c12238b25edb0101281ca04b3d8",
+      "verified": true,
+      "seconds": 3.135
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 5,
+      "s": 11,
+      "F_cohomological_degree": 14,
+      "chain_dimensions": [
+        251949,
+        61176,
+        8349
+      ],
+      "incoming": {
+        "rank": 52827,
+        "prime": 1009,
+        "determinant_mod_p": 741,
+        "shape": [
+          61176,
+          251949
+        ],
+        "independent_scalar_updates": 143117,
+        "original_matrix_sha256": "2d95a337ceb452d6afca94a08cc1108f7a9b45bc62b32a7cf3c10c7e73e53fd6",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 8349,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r5_s11.json",
+      "certificate_sha256": "ac5cc7e17eac74ad62aa57eff51fb6241b65268bd7075e09df6eb5aead45311f",
+      "verified": true,
+      "seconds": 1.253
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 6,
+      "s": 6,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        89941,
+        37224,
+        9050
+      ],
+      "incoming": {
+        "rank": 29198,
+        "prime": 1009,
+        "determinant_mod_p": 448,
+        "shape": [
+          37224,
+          89941
+        ],
+        "independent_scalar_updates": 33275764,
+        "original_matrix_sha256": "32522f0b28f556b6a79dac5bfd8f4ee002c1e919117eb08d20431915a99f65de",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 8026,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r6_s6.json",
+      "certificate_sha256": "e093f3cb7e007a30680c4d39401cf85ee3f4f391d28204eaa892cf55721e350d",
+      "verified": true,
+      "seconds": 2.264
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 6,
+      "s": 7,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        287229,
+        106354,
+        22426
+      ],
+      "incoming": {
+        "rank": 86522,
+        "prime": 1009,
+        "determinant_mod_p": 160,
+        "shape": [
+          106354,
+          287229
+        ],
+        "independent_scalar_updates": 13307933320,
+        "original_matrix_sha256": "6f1545e610858b25175b354d2da646252a76708110416d689c7187bc7bf9ac54",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 19832,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r6_s7.json",
+      "certificate_sha256": "44f652d1a90865a94ce8cb113c548d2985ac78ab3f8f94de48e4614afc9c89a1",
+      "verified": true,
+      "seconds": 14.654
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 6,
+      "s": 8,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        637668,
+        202399,
+        41456
+      ],
+      "incoming": {
+        "rank": 166097,
+        "prime": 1009,
+        "determinant_mod_p": 895,
+        "shape": [
+          202399,
+          637668
+        ],
+        "independent_scalar_updates": 127802876083,
+        "original_matrix_sha256": "a294171d3257dc4111cc648f159047193eb958085b1bc641244de3b2d7ef494f",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 36302,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r6_s8.json",
+      "certificate_sha256": "044a62528fbdf4e366eafdf7ed048bd734bcb1109d911318c58888b0894e4a80",
+      "verified": true,
+      "seconds": 51.459
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 6,
+      "s": 9,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        1001912,
+        287195,
+        55047
+      ],
+      "incoming": {
+        "rank": 238529,
+        "prime": 1009,
+        "determinant_mod_p": 576,
+        "shape": [
+          287195,
+          1001912
+        ],
+        "independent_scalar_updates": 355899585257,
+        "original_matrix_sha256": "079a1da192e306e79fb2602fea39ded9cb5cfbf0f0218fd0ffaa72ad0027a722",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 48666,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r6_s9.json",
+      "certificate_sha256": "2fff489d16644304a375f46f2249fa4c3a846b04ebd5352fd3b6413303923fd7",
+      "verified": true,
+      "seconds": 86.385
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 6,
+      "s": 10,
+      "F_cohomological_degree": 14,
+      "chain_dimensions": [
+        1153302,
+        283145,
+        39702
+      ],
+      "incoming": {
+        "rank": 243443,
+        "prime": 1009,
+        "determinant_mod_p": 707,
+        "shape": [
+          283145,
+          1153302
+        ],
+        "independent_scalar_updates": 222743667,
+        "original_matrix_sha256": "56b075c84a37f3e676ad05f4a6e062a41734b926b68c0d0059e25e0b30add56b",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 39702,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r6_s10.json",
+      "certificate_sha256": "5af8eb20d0e8006138fd316631521e6a5ec980418d447d3eb1379a4c43bb8999",
+      "verified": true,
+      "seconds": 10.094
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 7,
+      "s": 7,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        888007,
+        283196,
+        58785
+      ],
+      "incoming": {
+        "rank": 231871,
+        "prime": 1009,
+        "determinant_mod_p": 534,
+        "shape": [
+          283196,
+          888007
+        ],
+        "independent_scalar_updates": 460176891800,
+        "original_matrix_sha256": "60b5cc1cc48a0d19e9d4736cf123e667e02a0abd24461b973095f49211826beb",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 51325,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r7_s7.json",
+      "certificate_sha256": "c7d19ed5f55e0222150f9b06ae60c39a99df24d00756c57fb19ed4dced1a7eb8",
+      "verified": true,
+      "seconds": 121.128
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 7,
+      "s": 8,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        1865285,
+        537956,
+        104933
+      ],
+      "incoming": {
+        "rank": 445446,
+        "prime": 1009,
+        "determinant_mod_p": 573,
+        "shape": [
+          537956,
+          1865285
+        ],
+        "independent_scalar_updates": 3523212940245,
+        "original_matrix_sha256": "34c62dd4701a3975d0cc1629617e86f5bff9137764ebd2d22331836b5341fd81",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 92510,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r7_s8.json",
+      "certificate_sha256": "b21c5e5717d194a828505766d76560cb37a3f8314dd1ce670bc44f393732b289",
+      "verified": true,
+      "seconds": 822.965
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 7,
+      "s": 9,
+      "F_cohomological_degree": 14,
+      "chain_dimensions": [
+        2789243,
+        688228,
+        97701
+      ],
+      "incoming": {
+        "rank": 590527,
+        "prime": 1009,
+        "determinant_mod_p": 200,
+        "shape": [
+          688228,
+          2789243
+        ],
+        "independent_scalar_updates": 27031735,
+        "original_matrix_sha256": "59156032b76eb8eccdd25b855a16a422a83eff0e1a33e01a80e2238aac0339de",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 97701,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r7_s9.json",
+      "certificate_sha256": "7500ee7ac1799f27a1a860fba793c35ed54bdb3c81bb42c010b7cf03910c6c75",
+      "verified": true,
+      "seconds": 30.325
+    },
+    {
+      "highest_weight": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2
+      ],
+      "r": 8,
+      "s": 8,
+      "F_cohomological_degree": 14,
+      "chain_dimensions": [
+        3727453,
+        920937,
+        131151
+      ],
+      "incoming": {
+        "rank": 789786,
+        "prime": 1009,
+        "determinant_mod_p": 666,
+        "shape": [
+          920937,
+          3727453
+        ],
+        "independent_scalar_updates": 190193504512,
+        "original_matrix_sha256": "2b64388ef1cf62b8ebe7c5cd4fe930d9a79dcd8e89626dfdf1f7d1a2ce3ebcfe",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 131151,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_2theta_r8_s8.json",
+      "certificate_sha256": "7ceef3fea9990e42d5503fc8041b12d89d4242ef89242152db99af5599d00e09",
+      "verified": true,
+      "seconds": 127.149
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 4,
+      "F_cohomological_degree": 6,
+      "chain_dimensions": [
+        10,
+        5,
+        0
+      ],
+      "incoming": {
+        "rank": 5,
+        "prime": 1009,
+        "determinant_mod_p": 959,
+        "shape": [
+          5,
+          10
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "2bd28fe0eb4ae0b24edfdafbd8a1c460fe5d7cfe4f8e8174d00e03883d3cee54"
+      },
+      "outgoing": {
+        "rank": 0,
+        "prime": 1009,
+        "determinant_mod_p": 1,
+        "shape": [
+          0,
+          5
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "5903fe61879283edde9d3b3e67a5dc4a19c8aef31a2babe8246f402310f8529a"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s4.json",
+      "certificate_sha256": "557ac268123ee20b8ed05325ae6cafb52808a478f3d9f89fee9b80cc2fc998b0",
+      "verified": true,
+      "seconds": 0.26
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 5,
+      "F_cohomological_degree": 7,
+      "chain_dimensions": [
+        84,
+        20,
+        0
+      ],
+      "incoming": {
+        "rank": 20,
+        "prime": 1009,
+        "determinant_mod_p": 985,
+        "shape": [
+          20,
+          84
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "e66b07742bb627174d0c36cd7c474434f36cde5c729d44d88c3239a0e431cf5f"
+      },
+      "outgoing": {
+        "rank": 0,
+        "prime": 1009,
+        "determinant_mod_p": 1,
+        "shape": [
+          0,
+          20
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "7f95b0f4db6c7875023a9d688f3592beb5b6870aa3d1bd4af1c90273e7370d02"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s5.json",
+      "certificate_sha256": "26a85a292936682edeb7ac33a0a81dedf4f6c6be81ff0edabf3bb4d086a2cecc",
+      "verified": true,
+      "seconds": 0.325
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 6,
+      "F_cohomological_degree": 8,
+      "chain_dimensions": [
+        312,
+        73,
+        2
+      ],
+      "incoming": {
+        "rank": 71,
+        "prime": 1009,
+        "determinant_mod_p": 882,
+        "shape": [
+          73,
+          312
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "cfbaaddea71f1d6ffa09fd03e9401519546625e524da005c20a28d4906676b3f"
+      },
+      "outgoing": {
+        "rank": 2,
+        "prime": 1009,
+        "determinant_mod_p": 1007,
+        "shape": [
+          2,
+          73
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "a9dec547fdf38eef88e4bb6aa0f3012b938a355b09b24b573fb0eafa47d4b388"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s6.json",
+      "certificate_sha256": "a0a6e0c522a4db3df8beb3fe0d5645e0aa42d863b09532db03975a946f2a74a1",
+      "verified": true,
+      "seconds": 0.5
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 7,
+      "F_cohomological_degree": 9,
+      "chain_dimensions": [
+        851,
+        189,
+        8
+      ],
+      "incoming": {
+        "rank": 181,
+        "prime": 1009,
+        "determinant_mod_p": 347,
+        "shape": [
+          189,
+          851
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "41ce5e9541ff3759babaf0e5b142b4fc6ea76992e18463236a42e21ade47d8aa"
+      },
+      "outgoing": {
+        "rank": 8,
+        "prime": 1009,
+        "determinant_mod_p": 661,
+        "shape": [
+          8,
+          189
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "410a091dfe1c11cd2c73814b71a3e7648f469116950d7a5af45ceecb622a2da1"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s7.json",
+      "certificate_sha256": "7269e9e8e14b376339444813f2f04224f8c4501b4246156ac4a9a41ede0bb61e",
+      "verified": true,
+      "seconds": 0.756
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 8,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        1799,
+        356,
+        19
+      ],
+      "incoming": {
+        "rank": 337,
+        "prime": 1009,
+        "determinant_mod_p": 486,
+        "shape": [
+          356,
+          1799
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "2d036cff3ed24eeb1eaebd559252405ba0f440468913824257433387dc816fdb"
+      },
+      "outgoing": {
+        "rank": 19,
+        "prime": 1009,
+        "determinant_mod_p": 567,
+        "shape": [
+          19,
+          356
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "078b41dc636f6cd66e4d5041f6ae1af8c5c77e72e284a7fb42efb5896c9e0c98"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s8.json",
+      "certificate_sha256": "6c82a0ad5addf60c67e86f95f224d9a4b86de7bcc1ef8187009f44911bb1988f",
+      "verified": true,
+      "seconds": 0.895
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 9,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        2892,
+        487,
+        26
+      ],
+      "incoming": {
+        "rank": 461,
+        "prime": 1009,
+        "determinant_mod_p": 906,
+        "shape": [
+          487,
+          2892
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "a808ade74d64cb3de89b3512ae5edff9e13c06eacd17aa9b85ccd8301518ce52"
+      },
+      "outgoing": {
+        "rank": 26,
+        "prime": 1009,
+        "determinant_mod_p": 512,
+        "shape": [
+          26,
+          487
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "6654c2b429ef2a2d012b112ebda0c928513eaee6ae10b91300ba486c3b63f22f"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s9.json",
+      "certificate_sha256": "9d11bfb57fe157c4e4f9775cecbacd37571b60361112de8c29a0e77dcb9b937b",
+      "verified": true,
+      "seconds": 0.994
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 10,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        3443,
+        503,
+        25
+      ],
+      "incoming": {
+        "rank": 478,
+        "prime": 1009,
+        "determinant_mod_p": 147,
+        "shape": [
+          503,
+          3443
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "3748c1d3de3c58cbeab72b32d76c9c8fad73064ff8da29e2bfbd1c910d782be1"
+      },
+      "outgoing": {
+        "rank": 25,
+        "prime": 1009,
+        "determinant_mod_p": 906,
+        "shape": [
+          25,
+          503
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "74a86c5bec0a0143ca2093d5d4e43c5b761ff57ae05767190f70ee6190f51c70"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s10.json",
+      "certificate_sha256": "e7a825c7375d0b3bd5bc8df664f637e46eb83d96e6eebaeb60dd057b7473633b",
+      "verified": true,
+      "seconds": 0.703
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 11,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        3124,
+        401,
+        22
+      ],
+      "incoming": {
+        "rank": 380,
+        "prime": 1009,
+        "determinant_mod_p": 656,
+        "shape": [
+          401,
+          3124
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "16db523d4561edb69eaa7f1284c37ccb9dc44466735fcb993f51b634f91ec989"
+      },
+      "outgoing": {
+        "rank": 21,
+        "prime": 1009,
+        "determinant_mod_p": 135,
+        "shape": [
+          22,
+          401
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "3708b825d079b6effce88885cba3634625ec1fd1dd65b5dd773e9e0e4e91d6a0"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r4_s11.json",
+      "certificate_sha256": "68c91ef1e5d484ed78c4b2889008bc40db7062e40cdcaa6b5f32a970da118d75",
+      "verified": true,
+      "seconds": 0.297
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 5,
+      "F_cohomological_degree": 8,
+      "chain_dimensions": [
+        584,
+        160,
+        7
+      ],
+      "incoming": {
+        "rank": 153,
+        "prime": 1009,
+        "determinant_mod_p": 804,
+        "shape": [
+          160,
+          584
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "2c2f55c1ff5e34d46957fdbea3372c9d8e0233b2c2034f0ba4aaac9465295c89"
+      },
+      "outgoing": {
+        "rank": 7,
+        "prime": 1009,
+        "determinant_mod_p": 993,
+        "shape": [
+          7,
+          160
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "9d0315b8c9e290d826c887a7e1b5d1692b6840ffa48a47f9afd4171caf20eeca"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r5_s5.json",
+      "certificate_sha256": "ec57feda9198c73f843ba8ea3d79ba06ea908f8bca9156bc33093e976ace91ff",
+      "verified": true,
+      "seconds": 0.7
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 6,
+      "F_cohomological_degree": 9,
+      "chain_dimensions": [
+        2521,
+        672,
+        50
+      ],
+      "incoming": {
+        "rank": 622,
+        "prime": 1009,
+        "determinant_mod_p": 185,
+        "shape": [
+          672,
+          2521
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "1a80a1b8a4b1d2d45d563e2c959b23c47fa4f28bd13748323301230152df3557"
+      },
+      "outgoing": {
+        "rank": 50,
+        "prime": 1009,
+        "determinant_mod_p": 16,
+        "shape": [
+          50,
+          672
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "a93d4d6b199d83f8adefd78fe3eec2b9845cadbc75b8be7997ade47b7ef3ad39"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r5_s6.json",
+      "certificate_sha256": "33864dfb34000735ae8a23f4f6b9144391e616be8493273e817c0732d92a6794",
+      "verified": true,
+      "seconds": 0.907
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 7,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        7768,
+        1890,
+        166
+      ],
+      "incoming": {
+        "rank": 1726,
+        "prime": 1009,
+        "determinant_mod_p": 607,
+        "shape": [
+          1890,
+          7768
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "9a93d4d49fd0365ac1683b8c8dee0ae9c6fc570ce297cb0d4cdba18eb5f4293d"
+      },
+      "outgoing": {
+        "rank": 164,
+        "prime": 1009,
+        "determinant_mod_p": 253,
+        "shape": [
+          166,
+          1890
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "3126653e8cfd261b5ad9dfd301ef36da57b6f0d5b2090ccae1b28b51e9cde0dd"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_mixed_r5_s7.json",
+      "certificate_sha256": "4c8ac2dbb4c6648acd0e8dbd080a4123f0c926a3a9f5d614cbb237da552ecf8c",
+      "verified": true,
+      "seconds": 1.274
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 8,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        17366,
+        3645,
+        302
+      ],
+      "incoming": {
+        "rank": 3349,
+        "prime": 1009,
+        "determinant_mod_p": 494,
+        "shape": [
+          3645,
+          17366
+        ],
+        "independent_scalar_updates": 9897,
+        "original_matrix_sha256": "3968cf0663338bf853b9ff239c07ff99ed5339844a48e5d97b7770724a1fd87b",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 296,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r5_s8.json",
+      "certificate_sha256": "d0004905c2542699a85e79505017578a7dc783a63c98066cb00721fb0bd7a16f",
+      "verified": true,
+      "seconds": 1.359
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 9,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        27690,
+        5023,
+        418
+      ],
+      "incoming": {
+        "rank": 4618,
+        "prime": 1009,
+        "determinant_mod_p": 628,
+        "shape": [
+          5023,
+          27690
+        ],
+        "independent_scalar_updates": 14486,
+        "original_matrix_sha256": "fc5b748f7cfa847c2ee082ddfa65462ea5a384a983a3444d275f16d3eeeb3273",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 405,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r5_s9.json",
+      "certificate_sha256": "7839d169b9ce1886462425466c537f3c7254e1eb33ebae2199a5a3cfd5fe60e7",
+      "verified": true,
+      "seconds": 1.152
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 10,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        32793,
+        5312,
+        479
+      ],
+      "incoming": {
+        "rank": 4865,
+        "prime": 1009,
+        "determinant_mod_p": 315,
+        "shape": [
+          5312,
+          32793
+        ],
+        "independent_scalar_updates": 22044,
+        "original_matrix_sha256": "1fa2257e9043e733154647bc707a330ee92a4a108b7c053cd26b2fea7b496343",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 447,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r5_s10.json",
+      "certificate_sha256": "24b12bb6dab5d46a2217cdc3dc83d62b5fcc3e83788760a89c95899d04262716",
+      "verified": true,
+      "seconds": 0.717
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 6,
+      "s": 6,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        12312,
+        3121,
+        310
+      ],
+      "incoming": {
+        "rank": 2818,
+        "prime": 1009,
+        "determinant_mod_p": 374,
+        "shape": [
+          3121,
+          12312
+        ],
+        "independent_scalar_updates": 8876,
+        "original_matrix_sha256": "245bae470aa27dc0782cc393c98c14843ee717ba5c208cbfa0a1eccf40b91c52",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 303,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r6_s6.json",
+      "certificate_sha256": "c3b87f27dba14596d7c0d05681931988611f115f92bc7e1d4dba9926bb1d2ff7",
+      "verified": true,
+      "seconds": 1.393
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 6,
+      "s": 7,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        39977,
+        8957,
+        849
+      ],
+      "incoming": {
+        "rank": 8131,
+        "prime": 1009,
+        "determinant_mod_p": 359,
+        "shape": [
+          8957,
+          39977
+        ],
+        "independent_scalar_updates": 35875,
+        "original_matrix_sha256": "cd116e8fb8f889c0c79ee5a9169dfe89bb5f658dbd56971e770af1303ace0ed4",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 826,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r6_s7.json",
+      "certificate_sha256": "cedf16386d2979fe2f3aaf007da2fcba3decd8f989207af34ce492a8993e921d",
+      "verified": true,
+      "seconds": 1.916
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 6,
+      "s": 8,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        87877,
+        17094,
+        1682
+      ],
+      "incoming": {
+        "rank": 15494,
+        "prime": 1009,
+        "determinant_mod_p": 253,
+        "shape": [
+          17094,
+          87877
+        ],
+        "independent_scalar_updates": 75953,
+        "original_matrix_sha256": "479810e514621fe7e4693858a199bcf0b64907bd764f66b52c73651a8e585391",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 1600,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r6_s8.json",
+      "certificate_sha256": "e6d4880a66caf0553c28af27a4b7da6658c0bb7e55029eed02dba38acb921c88",
+      "verified": true,
+      "seconds": 1.82
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 6,
+      "s": 9,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        138070,
+        24401,
+        2639
+      ],
+      "incoming": {
+        "rank": 21977,
+        "prime": 1009,
+        "determinant_mod_p": 242,
+        "shape": [
+          24401,
+          138070
+        ],
+        "independent_scalar_updates": 123075,
+        "original_matrix_sha256": "bbe1c762a859ee435ee45b68dd5cae573303628e52b9caffdaab998915eac05d",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 2424,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r6_s9.json",
+      "certificate_sha256": "22e11133d3e3741d6aa571c9850e6fd5a97d82bf2ead76cac1e9783343a61b25",
+      "verified": true,
+      "seconds": 1.511
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 7,
+      "s": 7,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        127495,
+        25288,
+        2606
+      ],
+      "incoming": {
+        "rank": 22823,
+        "prime": 1009,
+        "determinant_mod_p": 569,
+        "shape": [
+          25288,
+          127495
+        ],
+        "independent_scalar_updates": 234430,
+        "original_matrix_sha256": "00c8617495feb4cecb6608cff4861de25ae8defd5b08372fe337e591fc1e3a8a",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 2465,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r7_s7.json",
+      "certificate_sha256": "e3459c0eba9352eac0067feaf9d6972c0be677798560d998ea9b4acb11a9e221",
+      "verified": true,
+      "seconds": 2.195
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        0,
+        0,
+        -1,
+        -2
+      ],
+      "r": 7,
+      "s": 8,
+      "F_cohomological_degree": 13,
+      "chain_dimensions": [
+        274954,
+        50256,
+        5808
+      ],
+      "incoming": {
+        "rank": 44953,
+        "prime": 1009,
+        "determinant_mod_p": 948,
+        "shape": [
+          50256,
+          274954
+        ],
+        "independent_scalar_updates": 10053933,
+        "original_matrix_sha256": "f3523854325c79d9c190920e53894afc53add7d2924a243f89d5fdcbc9075fdd",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 5303,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_mixed_r7_s8.json",
+      "certificate_sha256": "6c835d9a8e2466909c62fe02b672b2ad7efc381606a3439faaf77516dc3f703f",
+      "verified": true,
+      "seconds": 2.593
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 6,
+      "F_cohomological_degree": 8,
+      "chain_dimensions": [
+        89,
+        15,
+        1
+      ],
+      "incoming": {
+        "rank": 14,
+        "prime": 1009,
+        "determinant_mod_p": 508,
+        "shape": [
+          15,
+          89
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "fcb1067c70dfaca99c5b8a501221eca6b1367f1bce3c1d7d49985c1c301317c7"
+      },
+      "outgoing": {
+        "rank": 1,
+        "prime": 1009,
+        "determinant_mod_p": 84,
+        "shape": [
+          1,
+          15
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "44f27acd198fda425317fa83f6dee55f5c6cdc538e25839ec9fc4cc5da164fc6"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r4_s6.json",
+      "certificate_sha256": "7fbdd939efe650ecb728ad93177f950ac769cd5d218bd2f1086e8e309f44b7b1",
+      "verified": true,
+      "seconds": 0.377
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 7,
+      "F_cohomological_degree": 9,
+      "chain_dimensions": [
+        250,
+        55,
+        3
+      ],
+      "incoming": {
+        "rank": 52,
+        "prime": 1009,
+        "determinant_mod_p": 659,
+        "shape": [
+          55,
+          250
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "36037a2dc21cf9a2d3f5a4f461ddd59078cac236ceed8069bde4f42942333e38"
+      },
+      "outgoing": {
+        "rank": 3,
+        "prime": 1009,
+        "determinant_mod_p": 420,
+        "shape": [
+          3,
+          55
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "05732a9edd69201c4396f9cdb7b152e83cfc9c2266f9a4c688eb5f145d7725a7"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r4_s7.json",
+      "certificate_sha256": "508732873d609b834ac122f5f01c3ef64677735589e958646b81bbfefc01a325",
+      "verified": true,
+      "seconds": 0.534
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 8,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        542,
+        102,
+        3
+      ],
+      "incoming": {
+        "rank": 99,
+        "prime": 1009,
+        "determinant_mod_p": 662,
+        "shape": [
+          102,
+          542
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "13f5d04322008b8d8ece2ff6386c0bc7625d33b1d3c1221d0135a9b2f13d3376"
+      },
+      "outgoing": {
+        "rank": 3,
+        "prime": 1009,
+        "determinant_mod_p": 709,
+        "shape": [
+          3,
+          102
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "5f1d8f3694efacf97b36b366b7649cdd6ae51365851bbf402bfd272fab0022ed"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r4_s8.json",
+      "certificate_sha256": "b9adc203639ade9cf092523b7ed828ff081aa5d2f279819b90ace197ee3093b8",
+      "verified": true,
+      "seconds": 0.627
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 9,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        818,
+        116,
+        3
+      ],
+      "incoming": {
+        "rank": 113,
+        "prime": 1009,
+        "determinant_mod_p": 353,
+        "shape": [
+          116,
+          818
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "953bebccec452f658d52dd32b3baa2b323c0abfca75eee8cdb443b4af90ea291"
+      },
+      "outgoing": {
+        "rank": 3,
+        "prime": 1009,
+        "determinant_mod_p": 240,
+        "shape": [
+          3,
+          116
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "4248cc58d676b54bcd00c979497f6a7afeeae2025ca585447785e881e2988527"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r4_s9.json",
+      "certificate_sha256": "b87ef49bb1e3e4702783a5d01af1e84cf9c625db7032e48ba73cbccb47381e93",
+      "verified": true,
+      "seconds": 0.745
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 4,
+      "s": 10,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        885,
+        100,
+        2
+      ],
+      "incoming": {
+        "rank": 98,
+        "prime": 1009,
+        "determinant_mod_p": 109,
+        "shape": [
+          100,
+          885
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "ac502e35c6c0ade3211f4cb33660b42428a3832aabd045f79debe070b9869f15"
+      },
+      "outgoing": {
+        "rank": 2,
+        "prime": 1009,
+        "determinant_mod_p": 120,
+        "shape": [
+          2,
+          100
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "eb4fe4681934b8a8eb3a080bb94f8f3fc54526e21cb59ffc670bd7e1729d1920"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r4_s10.json",
+      "certificate_sha256": "fe1f49e1a1def06ddeccbd515c5bb0d460b02ff517d8269a31b69b4a063aecf2",
+      "verified": true,
+      "seconds": 0.51
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 5,
+      "F_cohomological_degree": 8,
+      "chain_dimensions": [
+        186,
+        45,
+        2
+      ],
+      "incoming": {
+        "rank": 43,
+        "prime": 1009,
+        "determinant_mod_p": 676,
+        "shape": [
+          45,
+          186
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "bf6ea44c7657adff4fe6cda42a4a6b6ffd2d3816c24834eeb486518f2ec33bb1"
+      },
+      "outgoing": {
+        "rank": 2,
+        "prime": 1009,
+        "determinant_mod_p": 1002,
+        "shape": [
+          2,
+          45
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "63a763f1f095e2d05eea705eae0e892e59faddec9e59150ea5aeeb3b3d5ceaa7"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r5_s5.json",
+      "certificate_sha256": "b9ed55a75086e2c748b907215863645ed485ea9083b8ec8297749c366c5a92b4",
+      "verified": true,
+      "seconds": 0.447
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 6,
+      "F_cohomological_degree": 9,
+      "chain_dimensions": [
+        896,
+        240,
+        15
+      ],
+      "incoming": {
+        "rank": 225,
+        "prime": 1009,
+        "determinant_mod_p": 884,
+        "shape": [
+          240,
+          896
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "e2f436b14265a368d952cbc3fa3cb5be541af95ff04534be9f05c893f0096b63"
+      },
+      "outgoing": {
+        "rank": 15,
+        "prime": 1009,
+        "determinant_mod_p": 123,
+        "shape": [
+          15,
+          240
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "20877007c3fe3e4133ef945c5217917880c1f31c15b58bb54ed8c6f9beff0150"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r5_s6.json",
+      "certificate_sha256": "52bbdc6ea866e706d1f659ce17e6d21bdfa4c26e2914a98adfe02856c534ae15",
+      "verified": true,
+      "seconds": 0.797
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 7,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        2954,
+        665,
+        34
+      ],
+      "incoming": {
+        "rank": 631,
+        "prime": 1009,
+        "determinant_mod_p": 813,
+        "shape": [
+          665,
+          2954
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "7dfb0758a7b620d11b74b14bd71ed8456fe85f700159f0982c25f15186b96c19"
+      },
+      "outgoing": {
+        "rank": 34,
+        "prime": 1009,
+        "determinant_mod_p": 148,
+        "shape": [
+          34,
+          665
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "dec6821a2961b8cb74e61877826dfab8bdd0ad2d8b7cd55182658c38617be572"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r5_s7.json",
+      "certificate_sha256": "51462bf98b93d2acd6b9482ebca5c63fc2b23d14f9db0b551c05dc17b6099796",
+      "verified": true,
+      "seconds": 1.03
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 8,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        6355,
+        1135,
+        63
+      ],
+      "incoming": {
+        "rank": 1072,
+        "prime": 1009,
+        "determinant_mod_p": 603,
+        "shape": [
+          1135,
+          6355
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "f49ed158cb49903a38a2d6918c61db536143de40aecb6ef48524885c7a988650"
+      },
+      "outgoing": {
+        "rank": 63,
+        "prime": 1009,
+        "determinant_mod_p": 209,
+        "shape": [
+          63,
+          1135
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "3681692d8b103357249bb245fb7026e882ca5b16f1d19f9ba10c716addb00e6f"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r5_s8.json",
+      "certificate_sha256": "4229d6af5d07031569cc78633df5cc16eba0ab7e25229585404c4643163af00e",
+      "verified": true,
+      "seconds": 1.178
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 5,
+      "s": 9,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        9460,
+        1416,
+        71
+      ],
+      "incoming": {
+        "rank": 1345,
+        "prime": 1009,
+        "determinant_mod_p": 454,
+        "shape": [
+          1416,
+          9460
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "5c53e7f33481b24c76fe2afd100b62bcbd7fb29582fca0a4e5888c65032be9b1"
+      },
+      "outgoing": {
+        "rank": 71,
+        "prime": 1009,
+        "determinant_mod_p": 515,
+        "shape": [
+          71,
+          1416
+        ],
+        "independent_scalar_updates": null,
+        "original_matrix_sha256": "b152720da2d17fadb9daa04d3e2fcfb6e5ac3904508b14a6820a460952ec23e8"
+      },
+      "verification_method": "both original minors and freshly checked integer zero composition",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r5_s9.json",
+      "certificate_sha256": "c166ae8b3afe29e5eeb1a0bc81bc0b10b085951e319a09871c3420d98018f31f",
+      "verified": true,
+      "seconds": 0.875
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 6,
+      "s": 6,
+      "F_cohomological_degree": 10,
+      "chain_dimensions": [
+        4942,
+        1153,
+        69
+      ],
+      "incoming": {
+        "rank": 1084,
+        "prime": 1009,
+        "determinant_mod_p": 974,
+        "shape": [
+          1153,
+          4942
+        ],
+        "independent_scalar_updates": 1253,
+        "original_matrix_sha256": "8d53632048efdd6c497dac2487edeb64b8edf201dc830f2c905972af43a12259",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 69,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r6_s6.json",
+      "certificate_sha256": "56ad907b588ef16e2274e2ccac879c83510cd7e7b300afe8ac52b0c8697af9b0",
+      "verified": true,
+      "seconds": 1.087
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 6,
+      "s": 7,
+      "F_cohomological_degree": 11,
+      "chain_dimensions": [
+        15937,
+        3020,
+        194
+      ],
+      "incoming": {
+        "rank": 2826,
+        "prime": 1009,
+        "determinant_mod_p": 20,
+        "shape": [
+          3020,
+          15937
+        ],
+        "independent_scalar_updates": 4104,
+        "original_matrix_sha256": "bcf5a09ac5b7f493154a5b3f818cb8f271fea353000164fe2e50e8a0cb90ae19",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 194,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r6_s7.json",
+      "certificate_sha256": "d1faae41066550c7f8ce128d43efe228f2d5ea4d0e0228818e0be65a61cd1f24",
+      "verified": true,
+      "seconds": 1.156
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 6,
+      "s": 8,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        33316,
+        5400,
+        358
+      ],
+      "incoming": {
+        "rank": 5052,
+        "prime": 1009,
+        "determinant_mod_p": 804,
+        "shape": [
+          5400,
+          33316
+        ],
+        "independent_scalar_updates": 17234,
+        "original_matrix_sha256": "7dc34bcb8fbaa98061654f3f5a2326397a68f2603a273b8c09cfd351eabb27e1",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 348,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r6_s8.json",
+      "certificate_sha256": "9f9871ee88fa761829c2b06c591063f83ca80e1a0ac940c252c3ce1f8efebabc",
+      "verified": true,
+      "seconds": 1.227
+    },
+    {
+      "highest_weight": [
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        -2
+      ],
+      "r": 7,
+      "s": 7,
+      "F_cohomological_degree": 12,
+      "chain_dimensions": [
+        49732,
+        8214,
+        581
+      ],
+      "incoming": {
+        "rank": 7654,
+        "prime": 1009,
+        "determinant_mod_p": 202,
+        "shape": [
+          8214,
+          49732
+        ],
+        "independent_scalar_updates": 30467,
+        "original_matrix_sha256": "95b8f905e1498f517f2eadb169715ea457897d3d338b57e45d670b623901cbd6",
+        "verifier": "independent fixed-order hash/direct-index integer blocked dense-tail verifier, capacity23168, parallel trailing rows",
+        "maximum_verifier_threads": 3
+      },
+      "outgoing": {
+        "rank": 560,
+        "method": "authenticated exact upper tail with all dimensions freshly recomputed"
+      },
+      "verification_method": "original incoming minor and proved upper-tail exactness",
+      "certificate": "flag_sl8_sl6_theta_2omega3_r7_s7.json",
+      "certificate_sha256": "2d47b90c29abb757c0d755440322d0450f96a4139a9039441a205988295a8e87",
+      "verified": true,
+      "seconds": 1.448
+    }
+  ],
+  "unresolved": [],
+  "rejected": [],
+  "support_propagation": {
+    "path": "FLAG_SL8_VERIFIED_SUPPORT.json",
+    "sha256": "272d8cd4075d4d0fae486994687f198409ed8c061afd984fac87f984baac507c",
+    "pair_counts_before_removals": [
+      42,
+      687,
+      2140,
+      3328,
+      2777,
+      785,
+      1
+    ],
+    "pair_counts_after_removals": [
+      42,
+      687,
+      2139,
+      3327,
+      2774,
+      785,
+      1
+    ],
+    "zero_degree_bidegree_count": 435,
+    "zero_degree_only_trivial": true
+  },
+  "SL8_equality_proved": true,
+  "normality_consequence": "Using the manuscript Corollary 5.2, the reduced isospectral commuting variety is normal for these sizes; this consequence uses the manuscript identification.",
+  "source_sha256": {
+    "certify_flag_induction_sl8.py": "947f3f19d3bb79739d94dc7ab36dd6cc66fed30f428bc9e59bfbc5029a5d1165",
+    "flag_induction_support_sl8.py": "80e67d9595c86e6b52a9f0126c345888c9360353debd82a653cf69af6e31f047",
+    "flag_induction_support_v1.py": "b377bd6d0e24a0f1c691a62e39130830a3c986d48ead8ab50b6c216cf417d2b3",
+    "flag_induction_support_v1_checks.json": "43958c349f80d712fe59c7022ec7264f7394a079cc3d7195fdf670781c5916e3",
+    "FLAG_INDUCTION_SL7_CERTIFICATE.json": "c8c91ffd69eb003fe5bff433c9e9d501417064f843ca2bfc33fb3de8dc1f6678",
+    "FLAG_SL6_HH2_TAIL_EXACTNESS.json": "53715765c09bf4f1f52f5a3a55fe82ce5834e0cb3cc3bd0d2e5d048bea430b62",
+    "flag_targeted_F_v2.py": "74131c298cce2dbe4e3c414a17276ee7f4b90906b80186c3a54a3c78f847c82b",
+    "FLAG_TARGETED_F_V2_AUDIT.json": "6f19d0f22a7b97f8970f9881abeef55ea85dab966be490b9e3af9676595fca59",
+    "flag_audit_positive_F_certificate.py": "56250a3dfc9d3a427b863270e7524b927795a10bda682fb069642d81e8d2740d",
+    "flag_audit_positive_F_certificate_v2.py": "b759a05999795b591a408b1fc42f2a824c6aa6aa11b8a0c714bc5856d9c2e626",
+    "flag_sparse_rank_cpp.py": "b6a10799f1d70f0ac33e12a4e0ec5fca3a75f71cb671606a857083de3d3bb74f",
+    "flag_minor_verify_cpp.cpp": "32456392f5a3932841b7cf265c24e3769ec4f3da3e620d933653c741a5adef8b",
+    "FLAG_SPARSE_RANK_CPP_AUDIT.json": "20b3b8988c57410b8e55f9c797c2c1508f31434c325822a66101a9e344a4b02a",
+    "verify_sl8_complete_v10.py": "16bb1fc382b5065678eabacfe9e714bcbfdcdb2ac5f491dd0b4121b623189c05",
+    "certify_flag_induction_sl8_v10.py": "db92be2a72181d3d6b230c9980951f8f76f7af1d5cdd714146ece53e82b038d1",
+    "verify_sl8_complete_v9.py": "5a8c9d812d40c8d604da0dea96d732a1e309fd96db46204fc57817ae23e4b869",
+    "certify_flag_induction_sl8_v9.py": "4ecfead36b0cd5d4001a81e43842be5a04e72c58981099f2b0800d283bf7c69d",
+    "certify_flag_induction_sl8_fixed_hash_v1.py": "e06e1bfa24f9b0734f9e4c46b6bf17d38a76d5e12583416d8a3a73bd1cfec047",
+    "flag_original_minor_hash_v1.py": "f3045ac463612b8dd7361e4db3ce78055a9fa3b67709fa034c840afcede2cade",
+    "flag_minor_verify_cpp_hash_v1.cpp": "e86fc95922fdb849ee66ab3c52b334fe287d44f97c719492b9070b75d7acc5ff",
+    "FLAG_ORIGINAL_HASH_V1_AUDIT.json": "9a1fa2cdabef2b97eafc9d0766946003ec0e2aa53b0bf77a2cd5fd68356a7c89",
+    "FLAG_ORIGINAL_HASH_V1_MODULE_REVIEW.json": "56b25e6653e052779e4331b887714085563bfcfcdd8fd9d996e341a31defebac",
+    "verify_sl8_complete_v8.py": "ea42199c4148d77c3abea8f7fecf2066a29616d05332d60c5e23cf04b1998fed",
+    "certify_flag_induction_sl8_v8.py": "5a61069e0d21339985a2b0b47c7346533381ab162cc6f23782c01151b1f8a41e",
+    "certify_flag_induction_sl8_fixed_capacity_v2.py": "050608350975dbf42c00659aa307e0a272c7bb0f3f5967eefd0983def4175e0b",
+    "verify_sl8_complete_v7.py": "913fd3dbed02e0aadee7479936520dc108b47c55da8c54df1a873761a597a09f",
+    "certify_flag_induction_sl8_v7.py": "f17cc4afd959c77a1a790b99db1ed583846302d77a1b81de37b2c99858e54a5b",
+    "certify_flag_induction_sl8_fixed_hash_trim_v2.py": "6b741ecbf8ce91f91d70a21912568fcd96a7c874c90593db777f4495485f5fe8",
+    "certify_flag_induction_sl8_v6.py": "a6432b60fc51400e4d3fa804c845089603ac015bbe441e627f22021d5ce25e46",
+    "certify_flag_induction_sl8_v4.py": "3219d88238a33bb9514d2fc240da4dd1f33dcbffffba51e47fe1f820a644d24c",
+    "flag_original_minor_hash_v2.py": "3b1794417234ec072403e7ea0221ed3fb1c8e78ed9ab90668835cfa738c52078",
+    "flag_original_minor_lowmem_v1.py": "6fc4fea943663ad76ab5c2a811c71d51c5825032809304a36a38e4e5c10f735e",
+    "flag_minor_verify_cpp_hash_v2.cpp": "cebf0ee95c77b44b9830365784b4a847c3a3a53064fb5507140521b4dd400e45",
+    "FLAG_ORIGINAL_HASH_TRIM_V2_AUDIT.json": "d1da3f05cab6263c73ec37bbd17759b3d0c6883f1559fa1a96cfeba2d93cc735",
+    "FLAG_ORIGINAL_HASH_TRIM_V2_BGG_REVIEW.json": "b5c86d993cdb186cf38c0249f8042110e81602dbbca76eeaaa275148634aea18"
+  },
+  "seconds": 22.273,
+  "parallel_fresh_case_checks": {
+    "path": "FLAG_INDUCTION_SL8_CERTIFICATE.fresh_case_checks.json",
+    "sha256": "a86d096085a62d4a1ee7989e03b8a9f33c7bf12cb243b8ba850f412a09578aab",
+    "jobs": 1,
+    "no_saved_numerical_results_consumed": true,
+    "case_and_original_matrix_hashes_rechecked_after_workers": true,
+    "case_verifier": "Frozen complete per-case logic with the independently reviewed parallel fixed-order hash/direct-index original checker with capacity23168",
+    "maximum_threads_per_original_check": 3
+  },
+  "independent_minor_verifier": {
+    "method": "Full original CSR; fixed witness order; exact integer blocked dense tail; parallel trailing rows",
+    "source": "flag_minor_verify_cpp_hash_v2.cpp",
+    "maximum_dense_tail_entries": 536756224,
+    "maximum_threads_per_original_check": 3,
+    "every_saved_pivot_rechecked": true,
+    "floating_arithmetic_used": false,
+    "support_and_character_engine": "Unmodified frozen certify_flag_induction_sl8.py",
+    "audit": {
+      "path": "FLAG_ORIGINAL_HASH_TRIM_V2_AUDIT.json",
+      "sha256": "d1da3f05cab6263c73ec37bbd17759b3d0c6883f1559fa1a96cfeba2d93cc735"
+    },
+    "source_review": {
+      "path": "FLAG_ORIGINAL_HASH_TRIM_V2_BGG_REVIEW.json",
+      "sha256": "b5c86d993cdb186cf38c0249f8042110e81602dbbca76eeaaa275148634aea18"
+    }
+  }
+}

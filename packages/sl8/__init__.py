@@ -1,1 +1,1 @@
-"""SL8 partial flag-obstruction data and verification."""
+"""Completed SL8 certificate and saved-evidence checks."""

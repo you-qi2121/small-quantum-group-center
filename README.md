@@ -35,17 +35,16 @@ The computational contents of `typeA_flag_induction_verified_2026-12-13.zip`
 are now in `packages/flag_induction`: 149 files preserved byte-for-byte and
 checked against `data/flag_inventory.json`. Only the accompanying manuscript
 PDF is omitted; the inventory records this omission. The original manifest
-also lists that PDF. The sl8 partial data is exposed in the catalog and rank download. A fresh
-partial-certificate replay is saved in `data/verification/sl8`: 9 of 68
-obligations verified, with 59 remaining. This does not prove sl8 G-invariance
-or determine the full center dimension. The invariant dimension 9^7 uses
-the manuscript invariant-center formula; unresolved support candidates
-are not evidence of nonzero cohomology.
+also lists that PDF. The completed sl8 certificate is published in `data/verification/sl8`: all
+68 obligations verified, no unresolved or rejected cases, and trivial final
+SL8 support. Under the stated hypotheses, the full center is G-invariant
+and has dimension 9^7 = 4,782,969. The old nine-case certificate is historical.
+See [SL8 verification and reproduction](packages/sl8/README.md).
 
 ```sh
 python -m packages.sl6 verify-flag --output run-sl6-flag
 python -m packages.sl7 verify-flag --output run-sl7-flag
-python -m packages.sl8 verify-obstructions --output run-sl8-obstructions
+python -m packages.sl8 verify-certificate
 ```
 
 Both verifiers passed on recovery: two matrix inputs for sl6 and thirteen for
@@ -69,7 +68,7 @@ The atlas repository is the source of record. Every push to `main` triggers
 `.github/workflows/publish.yml`. It regenerates CSV and SQLite from
 `data/centers.json`, builds the pages and all seven downloads, checks their
 consistency and original source hashes, and reruns the recovered sl6 b=2 stored
-witness checker and both sl6/sl7 flag-induction verifiers, and the sl8 partial obstruction verifier. Only a successful build is deployed to GitHub Pages; a failed
+witness checker and both sl6/sl7 flag-induction verifiers, and the sl8 completed-evidence checker (without repeating the full numerical SL8 computation). Only a successful build is deployed to GitHub Pages; a failed
 build leaves the previous website live. Pull requests run the checks without
 publishing. The workflow can also be started manually in GitHub Actions.
 

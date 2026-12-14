@@ -67,18 +67,15 @@ for m in (6,7):
         assert hashlib.sha256(p.read_bytes()).hexdigest()==digest,name
     with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:
         assert f'packages/flag_induction/verify_sl{m}_flag_induction.py' in z.namelist()
-sl8=json.loads((ROOT/'data/verification/sl8/SL8_FLAG_OBSTRUCTIONS_STATUS.json').read_text())
-assert sl8['status']=='PARTIAL_CERTIFICATE' and not sl8['SL8_equality_proved']
-assert (sl8['total_positive_HH_multiplicity_obligations'],sl8['verified_positive_HH_multiplicity_obligations'],sl8['remaining_positive_HH_multiplicity_obligations'])==(68,9,59)
-assert len(sl8['verified_cases'])==9 and len(sl8['remaining_cases'])==59
-for name,digest in sl8['source_sha256'].items():
-    assert hashlib.sha256((ROOT/'packages/flag_induction'/name).read_bytes()).hexdigest()==digest,name
-for case in sl8['verified_cases']:
-    assert hashlib.sha256((ROOT/'packages/flag_induction'/case['record_file']).read_bytes()).hexdigest()==case['record_sha256']
+import sys
+sys.path.insert(0,str(ROOT))
+from packages.sl8.verify_certificate import verify
+verify()
 r=next(r for r in records if r['id']=='a7-principal')
-assert r['status']=='Partial computation' and r['dimension'] is None and r['g_action']=='Unresolved'
-assert r['invariant_dimension']==9**7
+assert r['status']=='Completed certificate' and r['dimension']==r['invariant_dimension']==9**7 and r['g_action']=='Trivial'
+assert '9 of 68' not in (ROOT/'type-a.html').read_text(encoding='utf-8')
 with zipfile.ZipFile(ROOT/'downloads/sl8.zip') as z:
-    assert 'packages/flag_induction/verify_sl8_flag_obstructions.py' in z.namelist()
+    assert 'packages/sl8/verify_certificate.py' in z.namelist()
+    assert 'downloads/sl8-proof-source.zip' in z.namelist()
 print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, five pages, seven ZIP archives, {len(inv)} original-file hashes.')
 print(f'PASS: {len(flag["files"])} flag-archive hashes and both rerun certificate bindings.')

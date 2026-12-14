@@ -32,12 +32,7 @@ def main():
                 for stem in [f'FLAG_INDUCTION_SL{m}_CERTIFICATE',subsidiary]:
                     for suffix in ('.json','.txt'):
                         shutil.copy2(output/(stem+suffix),target/(stem+suffix))
-            output=Path(tmp)/'sl8-obstructions'
-            run('-m', 'packages.sl8', 'verify-obstructions', '--output', str(output))
-            target=ROOT/'data/verification/sl8'
-            target.mkdir(parents=True,exist_ok=True)
-            for suffix in ('.json','.txt'):
-                shutil.copy2(output/('SL8_FLAG_OBSTRUCTIONS_STATUS'+suffix),target/('SL8_FLAG_OBSTRUCTIONS_STATUS'+suffix))
+            run('-m', 'packages.sl8', 'verify-certificate')
     run('tools/build_exports.py')
     run('tools/build_site.py')
     run('tools/build_downloads.py')
@@ -61,8 +56,8 @@ def main():
         'sl6_b2_stored_witness_check': 'passed' if args.check_certificates else 'not run',
         'sl6_flag_induction': 'passed' if args.check_certificates else 'not run',
         'sl7_flag_induction': 'passed' if args.check_certificates else 'not run',
-        'sl8_partial_obstructions': '9 of 68 verified; 59 remain' if args.check_certificates else 'not run',
-        'scope': 'SL8 partial certificate checks exact integer compositions and minors modulo 1009 for 9 of 68 obligations; it does not establish SL8 G-invariance. SL6/SL7 original matrix minors, stored compositions, source/cache hashes and exhaustive flag support regenerated. Rational PBW audits are read from saved reports, not reconstructed in this workflow. G-invariance uses the stated flag-projection, duality and Hochschild comparison premises; total dimensions additionally use the manuscript invariant-center formula.'
+        'sl8_complete_certificate_evidence': 'passed: 68 of 68; numerical replay not repeated' if args.check_certificates else 'not run',
+        'scope': 'SL8 complete saved certificate authenticates all 68 cases and trivial final support; publication checks hashes and rank arithmetic, not a fresh full numerical replay. SL6/SL7 original matrix minors, stored compositions, source/cache hashes and exhaustive flag support regenerated. Rational PBW audits are read from saved reports, not reconstructed in this workflow. G-invariance uses the stated flag-projection, duality and Hochschild comparison premises; total dimensions additionally use the manuscript invariant-center formula.'
     }
     (stage / 'data/build-status.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print('Validated publication staged in _site.')
