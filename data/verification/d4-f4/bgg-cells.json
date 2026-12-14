@@ -2575,6 +2575,67 @@
       ]
     },
     {
+      "row": 5,
+      "column": 1,
+      "dimension": 26,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 26,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "dimension": 40,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 40,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "column": 1,
+      "dimension": 360,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 152,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "multiplicity": 8,
+          "dimension": 26
+        }
+      ]
+    },
+    {
       "row": 19,
       "column": 1,
       "dimension": 170,
@@ -2619,6 +2680,33 @@
       ]
     },
     {
+      "row": 20,
+      "column": 2,
+      "dimension": 680,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 160,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "multiplicity": 20,
+          "dimension": 26
+        }
+      ]
+    },
+    {
       "row": 21,
       "column": 1,
       "dimension": 55,
@@ -2659,6 +2747,43 @@
           ],
           "multiplicity": 8,
           "dimension": 26
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "column": 3,
+      "dimension": 1266,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 174,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "multiplicity": 34,
+          "dimension": 26
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            2
+          ],
+          "multiplicity": 4,
+          "dimension": 52
         }
       ]
     },

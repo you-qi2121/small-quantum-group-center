@@ -1,0 +1,115 @@
+"""Replay selected F4 weights, using exact incoming ranks and only d_out."""
+import argparse
+from collections import defaultdict
+from heapq import heappop, heappush
+import json
+from time import monotonic
+
+import d4_weight_bgg as wb
+from d4_native_bgg import native_rank
+from replay_rank_four_weights import RankFourCalculation
+from verify_d4_f4_edges import CARTAN, f4_chain_dimensions, f4_weight_data, f4_candidates
+
+
+class PlannedMaps(wb.ExactMapSolver):
+    def needed(self, degree, required):
+        actions = self.action_dic
+        waiting = defaultdict(list)
+        plans = []
+        for a,b,d,e,_ in self.BGG.cycles:
+            edges = ((a,b),(b,d),(a,e),(e,d))
+            height = int(sum(actions[a]-actions[d]))
+            for idx,edge in enumerate(edges):
+                if edge in self.maps:
+                    continue
+                prerequisites = tuple(dep for k,dep in enumerate(edges) if k!=idx)
+                p = len(plans)
+                plans.append((height,idx,edges,prerequisites))
+                for dep in prerequisites:
+                    waiting[dep].append(p)
+        queue = [(0,0,edge,-1) for edge in sorted(self.maps)]
+        best = {}
+        active = set(required)
+        scores = {}
+        while active and queue:
+            max_cost,total,edge,p = heappop(queue)
+            if edge in scores:
+                continue
+            active.discard(edge)
+            scores[edge]=(max_cost,total)
+            best[edge]=p
+            for num in waiting[edge]:
+                height,idx,edges,dependencies=plans[num]
+                if edges[idx] in scores or not all(dep in scores for dep in dependencies):
+                    continue
+                heappush(queue,(max(height,*(scores[dep][0] for dep in dependencies)),
+                               height**3+sum(scores[dep][1] for dep in dependencies),
+                               edges[idx],num))
+        assert not active,active
+
+        def evaluate(edge):
+            if edge not in self.maps:
+                _,idx,edges,_=plans[best[edge]]
+                other = 2 if idx<2 else 0
+                denominator = evaluate(edges[idx ^ 1])
+                numerator = evaluate(edges[other+1])*evaluate(edges[other])
+                self._solve_problem({'known_LHS':denominator,'RHS':numerator,'edge':edge,
+                                     'side':'left' if idx%2==0 else 'right'})
+            return self.maps[edge]
+
+        for edge in sorted(required):
+            evaluate(edge)
+        return self.maps
+
+
+def run(calculation, r, c, highest, modular_only):
+    i,j=r-c,r+c
+    start=monotonic()
+    dims=f4_chain_dimensions(r,c,highest)
+    exact_in=0
+    for value in dims[:-2]:
+        exact_in=value-exact_in
+        assert exact_in>=0
+    q=wb.WeightQuotient(calculation.bgg,j,-2*r)
+    orbit={w:wb.encode(x) for w,x in calculation.weights.get_vertex_weights(highest).items()}
+    dimensions={w:q.character[weight] for w,weight in orbit.items()}
+    assert dims == [sum(dimensions[w] for w in calculation.bgg.column[t]) for t in range(i+2)]
+    edges=calculation.signed_edges(i,dimensions)
+    print('PLANNING',r,c,highest,'edges',len(edges),'dims',dims[-3:],flush=True)
+    if edges:
+        solver=PlannedMaps(calculation.bgg,calculation.weights,highest)
+        maps=solver.needed(i,set(edges))
+        operators={edge:[(tuple(int(q.factory.root_to_index[root]) for root in word.to_word_list()[::-1]),
+                          int(coeff)*calculation.bgg.signs[edge]) for word,coeff in
+                         maps[edge].monomial_coefficients().items()] for edge in edges}
+        assert all(coefficient in wb.ZZ for edge in edges for coefficient in maps[edge].monomial_coefficients().values())
+        print('MAPS READY',r,c,highest,round(monotonic()-start,1),flush=True)
+        matrix=calculation.differential(q,orbit,i,edges,operators)
+        print('MATRIX READY',r,c,highest,matrix.dimensions(),flush=True)
+        actual=native_rank(matrix,1000003 if modular_only else None)
+    else:
+        actual=0
+        modular_only=False
+    assert 0<=actual<=min(dims[-2]-exact_in,dims[-1])
+    entry=dict(row=r,column=c,weight=highest,chain_dimensions=dims,incoming_rank=exact_in,
+               outgoing_rank=actual,multiplicity=dims[-2]-exact_in-actual,
+               exact=not modular_only,elapsed=round(monotonic()-start,2))
+    print(json.dumps(entry),flush=True)
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('cells',nargs='+')
+    p.add_argument('--modular-only',action='store_true')
+    args=p.parse_args()
+    wb.CARTAN=CARTAN['F4']
+    wb.RHO=f4_weight_data()[1]
+    calc=RankFourCalculation('F4',0)
+    for coord in args.cells:
+        r,c,*w=map(int,coord.split(','))
+        for highest in ([tuple(w)] if w else sorted(f4_candidates(r,c),key=lambda w:(not any(w),w))):
+            run(calc,r,c,highest,args.modular_only)
+
+
+if __name__=='__main__':
+    main()

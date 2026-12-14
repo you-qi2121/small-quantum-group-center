@@ -236,9 +236,9 @@ The [F4 weight receipt](f4-weight-ranks.json) includes exact
 multiplicities and lower bounds in additional cells. For example,
 the little adjoint has multiplicity two at $(18,20)$ and eight at
 $(17,19)$ and $(19,23)$. The adjoint has multiplicity at least two at
-$(16,20)$ and $(17,21)$ and at least eleven at $(17,23)$. In the last
-case the middle BGG term has dimension 98, the incoming rank is 51,
-and the next term has dimension 36, giving $98-51-36=11$.
+$(16,20)$ and $(17,21)$ and exactly seventeen at $(17,23)$. In the last case the middle BGG term
+has dimension 98, the incoming rank is 51, and the outgoing rank over
+$\mathbb Q$ is 30.
 Lefschetz injection and reflection propagate these lower bounds on each
 fixed-$i$ chain. Highest-weight multiplicities for a partially checked
 cell give a lower bound on its dimension.
@@ -254,6 +254,36 @@ The Python catalog verifier independently computes the F4 weight
 characters and BGG chain dimensions from the root system, checks rank
 arithmetic, and checks all candidate weights for each fully recorded
 cell. The exact differential rank computations are in the Sage replay.
+
+### Further F4 cells
+
+Write $S=L(1,2,3,2)$ for the little adjoint and $A=L(2,3,4,2)$ for the
+adjoint. The midpoint $Z_{18,24}$ is
+$\mathbb C^{174}\oplus S^{\oplus34}\oplus A^{\oplus4}$, of dimension
+$1266$. The adjoint term follows from chain dimensions and the other
+two multiplicities follow from the outgoing ranks 2809 and 36.
+The cell $Z_{18,22}$ and its reflection are
+$\mathbb C^{160}\oplus S^{\oplus20}$. At $(17,21)$ the nontrivial part
+is $S^{\oplus40}\oplus A^{\oplus2}$. In $(17,23)$ the nontrivial part is $S^{\oplus72}\oplus A^{\oplus17}$.
+The two additional
+candidate highest weights, $(2,4,6,3)$ and $(2,4,6,4)$, vanish.
+
+The targeted replay uses the Euler calculation in negative Hochschild
+degrees to get the exact incoming rank. It reconstructs only the
+required outgoing BGG operators, choosing Bruhat diamonds with smaller
+PBW degrees, and calculates the outgoing rank over $\mathbb Q$ from an integer matrix.
+With the same patched Sage environment and compiled helper as above:
+
+~~~sh
+sage -python data/verification/d4-f4/replay_f4_targeted.py \
+  5,1 18,1 19,2 20,2 21,3
+sage -python data/verification/d4-f4/replay_f4_targeted.py \
+  20,3,2,3,4,2 20,3,2,4,6,3 20,3,2,4,6,4
+~~~
+
+Each argument uses table coordinates. Append a four-coordinate highest
+weight to replay just that weight. As with the earlier computations,
+the saved rank receipt is distinct from a fresh numerical replay.
 
 ## Affine Springer lower bounds
 
