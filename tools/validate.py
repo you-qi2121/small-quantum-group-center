@@ -1,4 +1,5 @@
-from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint
+from annotate_nontrivial_cells import annotations
+from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint, verify_d4_incoming_rank_profile, verify_d4_nontrivial_vanishing, verify_d4_weight_traces
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
@@ -18,6 +19,8 @@ rank_four = json.loads(RECEIPT.read_text(encoding='utf-8'))
 assert rank_four == {lie_type: compute(lie_type) for lie_type in CARTAN}
 bgg = json.loads(BGG_RECEIPT.read_text(encoding='utf-8'))
 assert bgg.keys() == rank_four.keys()
+for record in records:
+    assert record.get('nontrivial_cells', []) == annotations(record, bgg), record['id']
 verify_d4_adjoint(bgg["D4"])
 for lie_type, evidence in rank_four.items():
     record = next(r for r in records if r['id'] == f'{lie_type.lower()}-principal')
@@ -33,6 +36,10 @@ for lie_type, evidence in rank_four.items():
                            for rep in representations if rep['dimension'] > 1)
     assert record['dimension_lower_bound'] == record['invariant_dimension_lower_bound'] + known_nontrivial
 rank_four_invariants = json.loads(BGG_RECEIPT.with_name('bgg-invariants.json').read_text(encoding='utf-8'))
+d4_table, _ = catalog_data('D4', rank_four['D4'], bgg['D4'])
+verify_d4_weight_traces(bgg['D4'], rank_four_invariants['D4'], d4_table)
+verify_d4_nontrivial_vanishing(d4_table)
+verify_d4_incoming_rank_profile(d4_table)
 for lie_type, cells in rank_four_invariants.items():
     evidence = rank_four[lie_type]
     n = evidence['positive_roots']

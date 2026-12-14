@@ -173,6 +173,159 @@ def verify_d4_adjoint(bgg_cells):
     assert any(rep == {'weight': [1, 2, 1, 1], 'multiplicity': 4, 'dimension': 28}
                for rep in center['constituents'])
 
+
+def d4_weight_character(row, column):
+    roots = positive_coroots('D4')
+    radix = (1, 128, 128**2, 128**3)
+    positive = tuple(sum(a*b for a,b in zip(root,radix)) for root in roots)
+    negative = tuple(-value for value in positive)
+    character = Counter()
+    j = row+column
+    for r in range(column+1):
+        symmetric = Counter(map(sum, combinations_with_replacement(positive,column-r)))
+        horizontal = Counter(map(sum, combinations(positive,r)))
+        vertical = Counter(map(sum, combinations(negative,j-r)))
+        pair = Counter()
+        for a, da in symmetric.items():
+            for b, db in horizontal.items():
+                pair[a+b] += da*db
+        for a, da in pair.items():
+            for b, db in vertical.items():
+                character[a+b] += da*db
+    return character
+
+
+def d4_receipt_chains(row, column, *, from_degree_zero=False):
+    character = d4_weight_character(row,column)
+    cartan = CARTAN['D4']
+    rho = (3,5,3,3)
+    i = row-column
+    candidates = set()
+    for number in character:
+        coords = []
+        for shift in rho:
+            number, residue = divmod(number+64,128)
+            coords.append(residue-64+shift)
+        assert number == 0
+        length = 0
+        while True:
+            labels = [sum(a*b for a,b in zip(r,coords)) for r in cartan]
+            negative = next((k for k,label in enumerate(labels) if label<0),None)
+            if negative is None:
+                if length == i and all(labels):
+                    candidates.add(tuple(a-b for a,b in zip(coords,rho)))
+                break
+            coords[negative] -= labels[negative]
+            length += 1
+    lengths = weyl_lengths(cartan)
+    result = {}
+    for weight in candidates:
+        shifted = [a+b for a,b in zip(weight,rho)]
+        start = 0 if from_degree_zero else i-1
+        counts = [0]*(i+2-start)
+        for element,length in lengths.items():
+            if start <= length <= i+1:
+                root = [sum(element[b][a]*shifted[b] for b in range(4))-rho[a] for a in range(4)]
+                number = sum(root[a]*128**a for a in range(4))
+                counts[length-start] += character[number]
+        result[weight] = counts
+    return result
+
+
+def verify_d4_weight_traces(bgg_cells, invariants, table):
+    invariant_by_cell = {(item['row'],item['column']): item['multiplicity']
+                         for item in invariants}
+    decompositions = {(item['row'],item['column']): {
+        tuple(rep['weight']): rep['multiplicity'] for rep in item['constituents']
+    } for item in bgg_cells}
+    zero = (0,)*4
+    for cell in bgg_cells:
+        trace = cell.get('weight_space_trace')
+        if trace is None:
+            continue
+        row,column = cell['row'],cell['column']
+        chains = d4_receipt_chains(row,column)
+        observed = {tuple(entry['weight']): entry for entry in trace}
+        assert chains.keys() == observed.keys() and len(trace) == len(observed)
+        unknown = decompositions[row,column].keys() - observed.keys()
+        assert not unknown, unknown
+        for weight, (previous, middle, following) in chains.items():
+            item = observed[weight]
+            mult = decompositions[row,column].get(weight,0)
+            if item['method'] == 'saved exact invariant':
+                assert weight == zero and mult == invariant_by_cell[row,column]
+                assert item['chain_dimension'] is item['ranks'] is None
+                continue
+            assert item['chain_dimension'] == middle
+            incoming,outgoing = item['ranks']
+            assert 0 <= incoming <= min(middle,previous)
+            assert 0 <= outgoing <= min(middle,following)
+            assert middle-incoming-outgoing == mult
+            if item['method'] == 'integer':
+                continue
+            assert item['method'] == 'modular equality at 1000003'
+            lower = 0
+            i = row-column
+            for c in range(column):
+                if (i+c,c) in decompositions:
+                    lower = max(lower,decompositions[i+c,c].get(weight,0))
+                elif weight == zero and table[i+c][c] is not None:
+                    lower = max(lower,table[i+c][c])
+            if weight == zero:
+                lower = max([lower]+[v for (a,b),v in invariant_by_cell.items()
+                                     if a-b == i and b <= column])
+            assert lower == mult, (row,column,weight,lower,mult)
+
+
+def verify_d4_nontrivial_vanishing(table):
+    proofs = json.loads(BGG_RECEIPT.with_name('d4-nontrivial-vanishing.json')
+                        .read_text(encoding='utf-8'))
+    seen = set()
+    for proof in proofs:
+        row,column = proof['row'],proof['column']
+        assert 0 < column <= row and row+column <= 12 and table[row][column] is None
+        assert (row,column) not in seen
+        seen.add((row,column))
+        chains = {weight:dims for weight,dims in d4_receipt_chains(row,column).items()
+                  if any(weight)}
+        trace = proof['nontrivial_weight_trace']
+        observed = {tuple(entry['weight']):entry for entry in trace}
+        assert len(trace) == len(observed) and observed.keys() == chains.keys()
+        for weight,(previous,middle,following) in chains.items():
+            item = observed[weight]
+            assert item['chain_dimension'] == middle
+            incoming,outgoing = item['ranks']
+            assert 0 <= incoming <= min(previous,middle)
+            assert 0 <= outgoing <= min(middle,following)
+            assert incoming+outgoing == middle
+            assert item['method'] in ('integer','modular equality at 1000003')
+
+
+def d4_incoming_rank_profile(table):
+    """Incoming ranks from exactness in the negative Hochschild degrees."""
+    records = []
+    for row, columns in enumerate(table):
+        for column, value in enumerate(columns):
+            if value is not None or row+column>12:
+                continue
+            i = row-column
+            chains = []
+            for weight,dimensions in sorted(d4_receipt_chains(row,column,from_degree_zero=True).items()):
+                rank = 0
+                for dimension in dimensions[:i]:
+                    rank = dimension-rank
+                    assert rank >= 0
+                assert rank <= dimensions[i]
+                chains.append({'weight':list(weight),'chain_dimensions':dimensions,'incoming_rank':rank})
+            records.append({'row':row,'column':column,'chains':chains})
+    return records
+
+
+def verify_d4_incoming_rank_profile(table):
+    receipt = BGG_RECEIPT.with_name('d4-incoming-ranks.json')
+    assert json.loads(receipt.read_text(encoding='utf-8')) == d4_incoming_rank_profile(table)
+
+
 def catalog_data(lie_type, edges, bgg_cells):
     table = [row.copy() for row in edges['table']]
     n = edges['positive_roots']
@@ -228,7 +381,12 @@ def main():
         assert json.loads(RECEIPT.read_text(encoding='utf-8')) == result
     bgg = json.loads(BGG_RECEIPT.read_text(encoding='utf-8'))
     assert bgg.keys() == result.keys()
-    verify_d4_adjoint(bgg["D4"])
+    verify_d4_adjoint(bgg['D4'])
+    invariants = json.loads(BGG_RECEIPT.with_name('bgg-invariants.json').read_text(encoding='utf-8'))
+    table, _ = catalog_data('D4', result['D4'], bgg['D4'])
+    verify_d4_weight_traces(bgg['D4'], invariants['D4'], table)
+    verify_d4_nontrivial_vanishing(table)
+    verify_d4_incoming_rank_profile(table)
     for lie_type, data in result.items():
         table, _ = catalog_data(lie_type, data, bgg[lie_type])
         known = [value for row in table for value in row if value is not None]

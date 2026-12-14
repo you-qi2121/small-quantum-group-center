@@ -60,10 +60,11 @@ In bidegree $(7,11)$, the calculation gives
 $\mathbb C^{88}\oplus\mathfrak{so}_8^{\oplus6}$, of dimension 256.
 Both quotient constructions also agree in $(7,11)$.
 Lefschetz symmetry gives the same decomposition in $(7,13)$.
-The 16 known adjoint constituents contribute 448 dimensions in
-addition to the affine Springer lower bound of 2,401 for the invariant
-center. Thus the full D4 principal-block center has dimension at least
-2,849.
+The bidegree $(6,12)$ has $\mathbb C^{95}\oplus\mathfrak{so}_8^{\oplus4}$,
+of dimension 207. The 20 known adjoint constituents contribute 560
+dimensions in addition to the affine Springer lower bound of 2,401
+for the invariant center. Thus the full D4 principal-block center has
+dimension at least 2,961.
 
 For D4, the invariant multiplicities in column $j-i=4$ are now known
 throughout. In row order they are $1,4,11,24,44,68,88,88,63,32,9$.
@@ -97,6 +98,77 @@ PYTHONPATH="$PWD" sage -python /path/to/atlas/data/verification/d4-f4/replay_bgg
 Catalog validation combines the saved BGG receipt with the recomputed
 edges and verifies the reflected entries and subtotals. Replaying BGG is
 a separate command.
+
+## Further D4 cells
+
+The exact dimensions in the entire column $j-i=4$, in row order, are
+$1,4,11,24,44,68,88,256,175,32,9$. The two new cells in this
+column, $(5,9)$ and $(6,10)$, have only trivial constituents. The
+entries at $(1,7)$, $(0,8)$ and $(0,10)$ have respective dimensions
+$4,1,1$ and also have only trivial constituents.
+
+The [nontrivial-weight vanishing receipt](d4-nontrivial-vanishing.json)
+records the cells where all nontrivial constituents vanish and the
+multiplicity of the trivial constituent is still unknown.
+
+The [quotient weight-space implementation](d4_weight_bgg.py) builds
+the required weight spaces directly. It applies the Borel-action
+substitutions after each root operator, and computes the required
+BGG edge operators by exact division in PBW order. For a modular
+rank check, reduction modulo 1,000,003 gives a lower bound on each
+characteristic-zero rank and hence an upper bound on cohomology.
+If this upper bound matches a known lower bound from Lefschetz
+injectivity or a saved exact invariant multiplicity, both ranks
+are determined. In particular a zero upper bound proves vanishing.
+The Python verifier independently regenerates the candidate highest
+weights and the three neighboring chain dimensions from the
+quotient's character, and checks the rank-trace arithmetic.
+Use the Sage replay for the differentials and their ranks.
+
+## Higher-weight-space continuation
+
+The invariant in bidegree $(0,12)$ is one-dimensional. Its degree-zero
+BGG term for the trivial representation has dimension 131,100, and
+the outgoing rank modulo 1,000,003 is 131,099. This gives a
+characteristic-zero upper bound of one, attained by the sixth power
+of the symplectic bivector. All 15 other candidate highest weights
+vanish. Together with the earlier entries and Lefschetz symmetry,
+this completes the $i=0$ family.
+
+The cell $(5,11)$ is $\mathbb C^{72}$. The incoming BGG rank at the
+trivial weight is 1,957, and the outgoing rank after taking a
+complement to the incoming image is 4,617 over $\mathbb Q$. The
+middle chain space has dimension 6,646. The other candidate highest
+weights vanish.
+
+The [incoming rank profile](d4-incoming-ranks.json) gives the exact
+incoming rank for every candidate weight in all remaining
+representative cells. For fixed $(j,k)$ at a center cell, the lower
+BGG degrees contribute to negative Hochschild degrees. They vanish
+by the Hochschild comparison and its direct-sum decomposition
+(Hemelsoet–Voorhaar, Theorem 2.5 and formula (1)). Consequently the
+incoming rank is the alternating sum of the chain dimensions
+through degree $i-1$. Modular pivot rows of the incoming
+differential can then be checked against this rank. The remaining
+coordinate vectors give a complement to its image over $\mathbb Q$,
+so restricting the outgoing matrix to this complement preserves
+its rank.
+
+The faster replay uses SciPy sparse products with explicit
+overflow bounds and the included C++17 elimination helper. From the
+atlas checkout, with the patched BGG package on the Python path,
+run the following commands.
+
+~~~sh
+c++ -std=c++17 -O3 data/verification/d4-f4/d4_elimination.cpp \
+  -o data/verification/d4-f4/d4_elimination
+sage -python data/verification/d4-f4/d4_native_bgg.py --weight 0,0,0,0 --modular-bounds . 6,6
+sage -python data/verification/d4-f4/d4_quotient_rank.py --weight 0,0,0,0 --modular-bounds . 8,3
+~~~
+
+The evidence in the catalog records the exact ranks and modular
+equalities. The full Sage replay remains available independently of
+the compiled helper.
 
 ## Affine Springer lower bounds
 

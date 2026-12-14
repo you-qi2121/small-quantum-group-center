@@ -10,6 +10,16 @@ Highest weights in the upstream tables are expressed in simple-root coordinates;
 they are NOT Dynkin labels. Original TeX is preserved to avoid notation loss.
 The G-action and the Lefschetz sl_2-action are different actions.
 
+The canonical JSON and SQLite record JSON include a nontrivial_cells list for
+each block with nontrivial constituents. Each entry records the zero-based
+row and column and the full G-module decomposition of that cell. Each
+constituent carries its simple-root weight vector, multiplicity, and
+irreducible dimension. The zero vector denotes the trivial module.
+Published entries come from the pinned TeX representation tables. D4
+entries come from the BGG receipt and its Lefschetz reflections. Run
+tools/annotate_nontrivial_cells.py to regenerate these annotations; the
+atlas validator checks each cell dimension and each aggregate multiplicity.
+
 The D4 and F4 records contain partial principal-block tables. For D4 the
 original pinned table covers 38 entries of subtotal 644, and Hodge and
 Lefschetz calculations add nine. F4 starts with 49 Hodge and Lefschetz

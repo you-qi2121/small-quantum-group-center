@@ -1,0 +1,154 @@
+[
+  {
+    "row": 5,
+    "column": 3,
+    "nontrivial_weight_trace": [
+      {
+        "weight": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "chain_dimension": 1065,
+        "ranks": [
+          138,
+          927
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "chain_dimension": 317,
+        "ranks": [
+          36,
+          281
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "chain_dimension": 317,
+        "ranks": [
+          36,
+          281
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "chain_dimension": 317,
+        "ranks": [
+          36,
+          281
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          2,
+          2
+        ],
+        "chain_dimension": 3,
+        "ranks": [
+          0,
+          3
+        ],
+        "method": "modular equality at 1000003"
+      }
+    ]
+  },
+  {
+    "row": 6,
+    "column": 3,
+    "nontrivial_weight_trace": [
+      {
+        "weight": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "chain_dimension": 924,
+        "ranks": [
+          107,
+          817
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "chain_dimension": 293,
+        "ranks": [
+          19,
+          274
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "chain_dimension": 293,
+        "ranks": [
+          19,
+          274
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "chain_dimension": 293,
+        "ranks": [
+          19,
+          274
+        ],
+        "method": "modular equality at 1000003"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          2,
+          2
+        ],
+        "chain_dimension": 6,
+        "ranks": [
+          0,
+          6
+        ],
+        "method": "modular equality at 1000003"
+      }
+    ]
+  }
+]

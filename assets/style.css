@@ -3,3 +3,8 @@
 .brand-logo{width:80px;height:80px;object-fit:contain;border-radius:4px;flex-shrink:0}.hero-logo{float:right;width:280px;height:auto;margin:0 0 24px 30px;border-radius:6px}.hero:after{content:"";display:block;clear:both}@media(max-width:1100px){.hero-logo{width:210px}}@media(max-width:700px){.hero-logo{float:none;display:block;width:230px;margin:0 auto 28px}.brand-logo{width:56px;height:56px}.brand{gap:10px}.brand b{font-size:14px;letter-spacing:2px}}
 
 .method-section{padding:36px 0;border-bottom:1px solid var(--line);max-width:1000px}.method-section p,.method-section li{font-size:14px;line-height:1.85}.method-section h3{font:normal 23px Georgia;margin:28px 0 16px}.method-jumps{font-size:12px;line-height:2.2}.math-scroll{overflow-x:auto;white-space:nowrap;font-size:22px}.rank-example{margin:28px 0;padding:22px;background:#fcfcf8;border:1px solid var(--line)}.method-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.method-table caption{text-align:left;color:var(--muted);padding:0 0 10px;font-size:12px}.method-table th,.method-table td{padding:10px 12px;border-bottom:1px solid var(--line)}.method-table th{color:var(--accent);font-weight:600}.method-table td:last-child{font-variant-numeric:tabular-nums}section[id],a[id]{scroll-margin-top:24px}
+
+.hodge .hodge-key{display:block;margin-top:.4rem;font-size:.875rem}
+.hodge td.hodge-nontrivial{background:#fff0d5;color:#542b07;vertical-align:middle}
+.cell-dimension{display:block;font-weight:700}
+.cell-module{display:block;font-size:.875rem;line-height:1.4;white-space:nowrap}

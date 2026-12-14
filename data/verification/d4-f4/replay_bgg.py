@@ -6,6 +6,7 @@ from bggcohomology.bggcomplex import BGGComplex
 from bggcohomology.la_modules import BGGCohomology
 from bggcohomology.quantum_center import Eijk_basis, Mjk
 from direct_quotient import DirectQuotient
+from d4_weight_bgg import BGGCalculation, known_bounds
 
 RECEIPT = Path(__file__).with_name('bgg-cells.json')
 INVARIANT_RECEIPT = RECEIPT.with_name('bgg-invariants.json')
@@ -47,7 +48,28 @@ def main():
     invariants = json.loads(INVARIANT_RECEIPT.read_text(encoding='utf-8'))
     for lie_type, cells in receipt.items():
         bgg = BGGComplex(lie_type)
+        weight_calculation = None
         for cell in cells:
+            if 'weight_space_trace' in cell:
+                assert lie_type == 'D4'
+                weight_calculation = weight_calculation or BGGCalculation()
+                row,column = cell['row'],cell['column']
+                invariant = next((c['multiplicity'] for c in invariants['D4']
+                                  if (c['row'],c['column']) == (row,column)), None)
+                bounds = known_bounds(RECEIPT.parents[3],row,column)
+                result = weight_calculation.cell(row,column,bounds=bounds,invariant=invariant)
+                actual = {
+                    'row': row, 'column': column, 'dimension': result['dimension'],
+                    'constituents': [
+                        {'weight': list(weight), 'multiplicity': multiplicity,
+                         'dimension': int(weight_calculation.weights.highest_weight_rep_dim(weight))}
+                        for weight,multiplicity in sorted(result['constituents'])
+                    ],
+                }
+                expected = {key:value for key,value in cell.items() if key != 'weight_space_trace'}
+                assert actual == expected, (lie_type, actual, expected)
+                print(f"{lie_type} {row},{column}: {actual['dimension']}", flush=True)
+                continue
             actual = compute_cell(bgg, cell['row'], cell['column'])
             assert actual == cell, (lie_type, actual, cell)
             if lie_type == 'D4' and cell['column'] == 2 and cell['row'] in (9, 10):

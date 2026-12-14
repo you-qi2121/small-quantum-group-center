@@ -16,13 +16,48 @@ def repo_link(path,label,folder=False):
     url=f'https://github.com/you-qi2121/small-quantum-group-center/{kind}/main/{quote(path,safe="/")}'
     return f'<a href="{url}">{esc(label)}</a>'
 def fmt(v):return f'{v:,}' if isinstance(v,int) else '—'
+def cell_module(constituents):
+    terms = []
+    for rep in constituents:
+        weight = rep['weight']
+        label = f"L({','.join(map(str, weight))})" if any(weight) else 'ℂ'
+        multiplicity = rep['multiplicity']
+        exponent = f'<sup>{multiplicity}</sup>' if multiplicity > 1 else ''
+        terms.append(f'<span>{label}{exponent}</span>')
+    return ' ⊕ '.join(terms)
+
 def table(r):
     if not r['table'] and r['m']==8 and r['block']=='Principal':return '<p class="notice">Completed sl₈ certificate: all 68 obligations verified, with no unresolved or rejected cases. The principal-block center is G-invariant and has dimension 4,782,969 under the stated hypotheses. No full bigraded dimension table is bundled.</p>'
     if not r['table']:return '<p class="notice">Full bigraded table not bundled. The total uses the invariant-center dimension theorem; the flag certificate checks G-invariance.</p>'
-    rows=r['table'];width=max(map(len,rows)); cells=''
-    for i,row in enumerate(rows):
-        cells+=f'<tr><th scope="row">{2*i}</th>'+''.join(f'<td style="--level:{min(v or 0,60)/60}" title="i={i-j}, j={i+j}">{fmt(v) if v is not None else "?"}</td>' for j,v in enumerate(row))+('<td class="empty"></td>'*(width-len(row)))+'</tr>'
-    return '<div class="table-scroll"><table class="hodge"><caption>Bigraded dimensions · rows i+j, columns j−i</caption><thead><tr><th scope="col">i+j / j−i</th>'+''.join(f'<th scope="col">{2*j}</th>' for j in range(width))+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
+    rows = r['table']
+    width = max(map(len, rows))
+    marked = {(cell['row'], cell['column']): cell['constituents']
+              for cell in r.get('nontrivial_cells', [])}
+    legend = (' <span class="hodge-key">Highlighted cells show the full <i>G</i>-module decomposition. '
+              '<i>L</i>(a,b,…) uses simple-root coordinates.</span>') if marked else ''
+    cells = []
+    for row_index, row in enumerate(rows):
+        cells.append(f'<tr><th scope="row">{2*row_index}</th>')
+        for column_index, value in enumerate(row):
+            coordinates = f'i={row_index-column_index}, j={row_index+column_index}'
+            displayed = fmt(value) if value is not None else '?'
+            constituents = marked.get((row_index, column_index))
+            if constituents:
+                module = cell_module(constituents)
+                cells.append(
+                    f'<td class="hodge-nontrivial" title="{coordinates}">'
+                    f'<span class="cell-dimension">{displayed}</span>'
+                    f'<span class="cell-module">{module}</span></td>'
+                )
+            else:
+                level = min(value or 0,60)/60
+                cells.append(f'<td style="--level:{level}" title="{coordinates}">{displayed}</td>')
+        cells.extend(['<td class="empty"></td>']*(width-len(row)))
+        cells.append('</tr>')
+    headers = ''.join(f'<th scope="col">{2*j}</th>' for j in range(width))
+    return (f'<div class="table-scroll"><table class="hodge"><caption>Bigraded dimensions · rows i+j, '
+            f'columns j−i{legend}</caption><thead><tr><th scope="col">i+j / j−i</th>{headers}</tr></thead>'
+            f"<tbody>{''.join(cells)}</tbody></table></div>")
 def representation(r):
     def clean(s):
         return s.replace('\\mathbb{C}','ℂ').replace('\\left(','(').replace('\\right)',')').replace('\\alpha','α').replace('\\,',' ').replace('_{','').replace('}','')
@@ -71,6 +106,10 @@ def card(r):
         if r['lie_type'] == 'D4':
             links.append(repo_link('data/verification/d4-f4/bgg-invariants.json',
                                    'Additional invariant multiplicities'))
+            links.append(repo_link('data/verification/d4-f4/d4-nontrivial-vanishing.json',
+                                   'Nontrivial-weight vanishing'))
+            links.append(repo_link('data/verification/d4-f4/d4-incoming-ranks.json',
+                                   'Incoming BGG ranks'))
     src=' · '.join(links)
     search=esc(' '.join(str(r.get(k,'')) for k in ['id','lie_type','m','block','status','source','g_action']).lower(),quote=True)
     return f'''<article class="record" id="{r['id']}" data-search="{search}" data-status="{esc(status)}">
@@ -89,7 +128,7 @@ def refs():return '''<section class="references" id="references"><h2>Bibliograph
 <a href="https://arxiv.org/abs/2205.09700">Hemelsoet–Kivinen–Lachowska <span>Affine Springer fibers and invariant centers ↗</span></a></section>'''
 def shell(file,title,desc,body):
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'><span>{n}</span>{name}</a>' for f,n,name in NAV)
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc,quote=True)}"><title>{esc(title)} · Small Quantum Group Center Atlas</title><link rel="stylesheet" href="assets/style.css?v=20261213-methods"><script src="assets/app.js" defer></script></head>
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc,quote=True)}"><title>{esc(title)} · Small Quantum Group Center Atlas</title><link rel="stylesheet" href="assets/style.css?v=cell-modules"><script src="assets/app.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><img class="brand-logo" src="assets/atlas-logo.jpeg" width="80" height="80" alt="Small Quantum Group Center Atlas logo"><span>SMALL QUANTUM GROUP<br><b>CENTER ATLAS</b></span></a><span class="header-note">A computational research database</span><a class="repo" href="https://github.com/you-qi2121/small-quantum-group-center">Code &amp; data ↗</a></header>
 <div class="layout"><aside><nav aria-label="Main navigation">{nav}</nav><div class="aside-note"><span class="dot"></span> Research snapshot<br><strong>{snapshot_date}</strong><p>Repository data and code.<br>Explicit verification scope.</p></div></aside><main id="main">{body}</main></div>
 <footer><span>Small Quantum Group Center Atlas<br>Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi using Codex.</span><span><a href="references.html">References &amp; methods</a> · <a href="index.html#acknowledgments">Acknowledgments</a> · <a href="PROVENANCE.md">Attribution</a> · <a href="data/README.md">Data conventions</a> · <a href="README.md">Reproduction guide</a></span></footer></body></html>'''

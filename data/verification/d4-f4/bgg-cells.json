@@ -35,6 +35,511 @@
       ]
     },
     {
+      "row": 4,
+      "column": 3,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "dimension": 1
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": 20038,
+          "ranks": [
+            4641,
+            15393
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 1066,
+          "ranks": [
+            174,
+            892
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 354,
+          "ranks": [
+            44,
+            310
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 354,
+          "ranks": [
+            44,
+            310
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 354,
+          "ranks": [
+            44,
+            310
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            2,
+            3,
+            2,
+            2
+          ],
+          "chain_dimension": 6,
+          "ranks": [
+            0,
+            6
+          ],
+          "method": "integer"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": 36977,
+          "ranks": [
+            0,
+            36976
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 3971,
+          "ranks": [
+            0,
+            3971
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 1620,
+          "ranks": [
+            0,
+            1620
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 1620,
+          "ranks": [
+            0,
+            1620
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 1620,
+          "ranks": [
+            0,
+            1620
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            2,
+            3,
+            2,
+            2
+          ],
+          "chain_dimension": 112,
+          "ranks": [
+            0,
+            112
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 27,
+          "ranks": [
+            0,
+            27
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            3
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            3,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "integer"
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": 95809,
+          "ranks": [
+            0,
+            95808
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 11322,
+          "ranks": [
+            0,
+            11322
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 4981,
+          "ranks": [
+            0,
+            4981
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 4981,
+          "ranks": [
+            0,
+            4981
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 4981,
+          "ranks": [
+            0,
+            4981
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            3,
+            2,
+            2
+          ],
+          "chain_dimension": 448,
+          "ranks": [
+            0,
+            448
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 109,
+          "ranks": [
+            0,
+            109
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            3
+          ],
+          "chain_dimension": 27,
+          "ranks": [
+            0,
+            27
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            4
+          ],
+          "chain_dimension": 1,
+          "ranks": [
+            0,
+            1
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "chain_dimension": 27,
+          "ranks": [
+            0,
+            27
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            3,
+            3
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "chain_dimension": 1,
+          "ranks": [
+            0,
+            1
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            3,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 27,
+          "ranks": [
+            0,
+            27
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            3,
+            4,
+            2,
+            3
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            3,
+            4,
+            3,
+            2
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            4,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 1,
+          "ranks": [
+            0,
+            1
+          ],
+          "method": "modular equality at 1000003"
+        }
+      ]
+    },
+    {
       "row": 6,
       "column": 2,
       "dimension": 44,
@@ -48,6 +553,249 @@
           ],
           "multiplicity": 44,
           "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": 131100,
+          "ranks": [
+            0,
+            131099
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 15952,
+          "ranks": [
+            0,
+            15952
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 7165,
+          "ranks": [
+            0,
+            7165
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 7165,
+          "ranks": [
+            0,
+            7165
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 7165,
+          "ranks": [
+            0,
+            7165
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            3,
+            2,
+            2
+          ],
+          "chain_dimension": 692,
+          "ranks": [
+            0,
+            692
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 175,
+          "ranks": [
+            0,
+            175
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            3
+          ],
+          "chain_dimension": 46,
+          "ranks": [
+            0,
+            46
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            2,
+            4
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "chain_dimension": 46,
+          "ranks": [
+            0,
+            46
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            3,
+            3
+          ],
+          "chain_dimension": 8,
+          "ranks": [
+            0,
+            8
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            3,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 46,
+          "ranks": [
+            0,
+            46
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            3,
+            4,
+            2,
+            3
+          ],
+          "chain_dimension": 8,
+          "ranks": [
+            0,
+            8
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            3,
+            4,
+            3,
+            2
+          ],
+          "chain_dimension": 8,
+          "ranks": [
+            0,
+            8
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            4,
+            4,
+            2,
+            2
+          ],
+          "chain_dimension": 4,
+          "ranks": [
+            0,
+            4
+          ],
+          "method": "modular equality at 1000003"
         }
       ]
     },
@@ -69,6 +817,92 @@
       ]
     },
     {
+      "row": 7,
+      "column": 2,
+      "dimension": 68,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 68,
+          "dimension": 1
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": null,
+          "ranks": null,
+          "method": "saved exact invariant"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 73,
+          "ranks": [
+            6,
+            67
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 16,
+          "ranks": [
+            1,
+            15
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 16,
+          "ranks": [
+            1,
+            15
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 16,
+          "ranks": [
+            1,
+            15
+          ],
+          "method": "modular equality at 1000003"
+        }
+      ]
+    },
+    {
       "row": 8,
       "column": 1,
       "dimension": 68,
@@ -82,6 +916,181 @@
           ],
           "multiplicity": 68,
           "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "dimension": 88,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 88,
+          "dimension": 1
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": null,
+          "ranks": null,
+          "method": "saved exact invariant"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 33,
+          "ranks": [
+            3,
+            30
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 6,
+          "ranks": [
+            0,
+            6
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 6,
+          "ranks": [
+            0,
+            6
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 6,
+          "ranks": [
+            0,
+            6
+          ],
+          "method": "modular equality at 1000003"
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "dimension": 72,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 72,
+          "dimension": 1
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": 6646,
+          "ranks": [
+            1957,
+            4617
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 255,
+          "ranks": [
+            27,
+            228
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 74,
+          "ranks": [
+            7,
+            67
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 74,
+          "ranks": [
+            7,
+            67
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 74,
+          "ranks": [
+            7,
+            67
+          ],
+          "method": "modular equality at 1000003"
         }
       ]
     },
@@ -126,6 +1135,105 @@
           ],
           "multiplicity": 6,
           "dimension": 28
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 3,
+      "dimension": 207,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 95,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "multiplicity": 4,
+          "dimension": 28
+        }
+      ],
+      "weight_space_trace": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "chain_dimension": 2391,
+          "ranks": [
+            718,
+            1578
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 66,
+          "ranks": [
+            9,
+            53
+          ],
+          "method": "integer"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "chain_dimension": 16,
+          "ranks": [
+            2,
+            14
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "chain_dimension": 16,
+          "ranks": [
+            2,
+            14
+          ],
+          "method": "modular equality at 1000003"
+        },
+        {
+          "weight": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "chain_dimension": 16,
+          "ranks": [
+            2,
+            14
+          ],
+          "method": "modular equality at 1000003"
         }
       ]
     },
