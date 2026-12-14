@@ -4291,11 +4291,11 @@
       "m": null,
       "block": "Principal",
       "parabolic_subset": [],
-      "dimension": null,
-      "known_dimension_subtotal": 2661,
-      "invariant_dimension": null,
+      "dimension": 2961,
+      "known_dimension_subtotal": 2961,
+      "invariant_dimension": 2401,
       "g_action": "Nontrivial",
-      "status": "Partial computation",
+      "status": "Completed computation",
       "source": "HV repository (partial table)",
       "source_url": "https://github.com/RikVoorhaar/bgg-cohomology/blob/685452dddd7665b171b0f4274f4fac01b9294df0/computations/tables/D4-s0-%5B%5D.tex",
       "source_commit": "685452dddd7665b171b0f4274f4fac01b9294df0",
@@ -4329,27 +4329,27 @@
           28,
           42,
           24,
-          null,
-          null,
+          11,
+          4,
           1
         ],
         [
           30,
           60,
           44,
-          null,
-          null,
-          null,
+          24,
+          11,
+          4,
           1
         ],
         [
           28,
           70,
           68,
-          null,
-          null,
-          null,
-          null,
+          44,
+          24,
+          11,
+          4,
           1
         ],
         [
@@ -4357,10 +4357,10 @@
           68,
           88,
           72,
-          null,
-          null,
-          null,
-          null,
+          45,
+          24,
+          11,
+          4,
           1
         ],
         [
@@ -4369,9 +4369,9 @@
           256,
           207,
           72,
-          null,
-          null,
-          null,
+          44,
+          24,
+          11,
           4,
           1
         ],
@@ -4421,7 +4421,7 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 2101,
+          "multiplicity": 2401,
           "dimension": 1
         },
         {
@@ -4430,7 +4430,7 @@
           "dimension": 28
         }
       ],
-      "local_verification": "75 of 91 exact entries. Pinned Hemelsoet\u2013Voorhaar partial table, Weyl length counts and BGG calculations with Lefschetz symmetry. The invariant-dimension lower bound uses affine Springer theory.",
+      "local_verification": "All 91 entries determined. BGG rank certificates, Lefschetz symmetry and the affine Springer invariant-dimension bound.",
       "assumptions": "Odd root order \u2113 > h, coprime to the determinant of the Cartan matrix, h and h+1, for the combined Hodge and affine Springer claims.",
       "table_file": "data/upstream/D4-s0-[].tex",
       "invariant_dimension_lower_bound": 2401,
@@ -4549,9 +4549,9 @@
       "block": "Principal",
       "parabolic_subset": [],
       "dimension": null,
-      "known_dimension_subtotal": 2363,
+      "known_dimension_subtotal": 3809,
       "invariant_dimension": null,
-      "g_action": "Unknown",
+      "g_action": "Nontrivial",
       "status": "Partial computation",
       "source": "Hodge cohomology, symplectic Lefschetz and exact BGG",
       "source_url": "https://arxiv.org/abs/2104.05113",
@@ -4786,7 +4786,7 @@
         ],
         [
           36,
-          null,
+          170,
           null,
           null,
           null,
@@ -4808,7 +4808,7 @@
         ],
         [
           25,
-          null,
+          84,
           null,
           null,
           null,
@@ -4831,8 +4831,8 @@
         ],
         [
           16,
-          null,
-          null,
+          55,
+          316,
           null,
           null,
           null,
@@ -4855,9 +4855,9 @@
         ],
         [
           9,
-          null,
-          null,
-          null,
+          32,
+          117,
+          316,
           null,
           null,
           null,
@@ -4880,11 +4880,11 @@
         ],
         [
           4,
-          null,
-          null,
-          null,
-          null,
-          null,
+          15,
+          32,
+          55,
+          84,
+          170,
           null,
           null,
           null,
@@ -4935,14 +4935,151 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 2363,
+          "multiplicity": 3237,
           "dimension": 1
+        },
+        {
+          "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+3\\alpha_{3}+2\\alpha_{4}\\right)",
+          "multiplicity": 22,
+          "dimension": 26
         }
       ],
       "invariant_dimension_lower_bound": 28561,
       "assumptions": "Odd root order \u2113 > h, coprime to the determinant of the Cartan matrix, h and h+1, for the combined Hodge and affine Springer claims.",
-      "local_verification": "57 of 325 exact entries. Weyl length counts and exact BGG calculations with Lefschetz symmetry. The invariant-dimension lower bound uses affine Springer theory.",
-      "dimension_lower_bound": 28561
+      "local_verification": "69 of 325 exact entries. Weyl length counts and BGG calculations with Lefschetz symmetry. The invariant-dimension lower bound uses affine Springer theory.",
+      "dimension_lower_bound": 37505,
+      "nontrivial_cells": [
+        {
+          "row": 19,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 118,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "multiplicity": 2,
+              "dimension": 26
+            }
+          ]
+        },
+        {
+          "row": 21,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 108,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "multiplicity": 8,
+              "dimension": 26
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 65,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "multiplicity": 2,
+              "dimension": 26
+            }
+          ]
+        },
+        {
+          "row": 22,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 108,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "multiplicity": 8,
+              "dimension": 26
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "column": 5,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 118,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "multiplicity": 2,
+              "dimension": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "g2-j1",

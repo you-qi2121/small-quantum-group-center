@@ -170,6 +170,91 @@ The evidence in the catalog records the exact ranks and modular
 equalities. The full Sage replay remains available independently of
 the compiled helper.
 
+## Completed D4 table
+
+All 91 D4 entries now follow from the rank certificates and Lefschetz symmetry.
+The five final local rank equalities and the last invariant multiplicity are
+listed below, with table coordinates $r=(i+j)/2$ and $c=(j-i)/2$.
+
+| $(r,c)$ | $(i,j)$ | Trivial multiplicity | Lower bound used |
+|---|---|---:|---|
+| $(5,4)$ | $(1,9)$ | 4 | Lefschetz injection |
+| $(6,4)$ | $(2,10)$ | 11 | Lefschetz injection |
+| $(6,5)$ | $(1,11)$ | 4 | Lefschetz injection |
+| $(7,4)$ | $(3,11)$ | 24 | Lefschetz injection |
+| $(7,5)$ | $(2,12)$ | 11 | Lefschetz injection |
+| $(8,4)$ | $(4,12)$ | 45 | Affine Springer bound on the sum |
+
+The last trivial-weight cochain space has dimension $21{,}198$, with exact
+incoming rank $6{,}442$ and modular outgoing rank $14{,}711$. Its cohomology
+therefore has dimension at most 45. All other cells contribute exactly
+$2{,}356$ invariants. The affine Springer invariant subalgebra has dimension
+$2{,}401$, so the upper bound of 45 is attained. The completed principal
+block is $mathbb C^{2401}oplusmathfrak{so}_8^{oplus20}$ of dimension $2{,}961$.
+
+The new rank calculations use sparse elimination and dense rank on a
+finite-field linear combination of the remaining rows. Such a row
+projection gives a certified lower bound on the rank of the original
+matrix. For the largest D4 cells, the calculation uses the diagram
+automorphism group $S_3$. The replay checks the group relations and exact
+equivariance of each integral differential. It then splits the reduced
+matrices over $mathbb F_{127}$ and counts the standard sector twice.
+The saved BGG receipt records both the total ranks and the sector ranks.
+The Python catalog verifier checks their arithmetic and independently
+computes the chain dimensions from the D4 root system.
+
+The scripts below can be replayed in a scratch copy with the patched BGG
+environment described above. The modular helper uses FFLAS-FFPACK, Givaro,
+GMP and OpenBLAS. Assemble the sparse matrices before running the symmetry
+split. Run the scripts from the atlas root.
+
+~~~sh
+d4_dir=data/verification/d4-f4
+c++ -std=c++17 -O3 "$d4_dir/sketch_rank.cpp"   -lopenblas -lgivaro -lgmpxx -lgmp -o /tmp/d4-sketch-rank
+sage -python "$d4_dir/compact_bgg.py" . --assemble-only 8,4 6,4 6,5 7,5
+sage -python "$d4_dir/triality_bgg.py" 8,4 6,4 6,5 7,5
+sage -python "$d4_dir/rank_sectors.py" . --binary /tmp/d4-sketch-rank   8,4 6,4 6,5 7,5
+~~~
+
+For an unsplit modular replay, `compact_bgg.py` takes the same binary
+via `--binary`. The completed catalog verifier combines the upper bound
+for $(4,12)$ with the lower bound on the total invariant dimension.
+
+## F4 little adjoint and adjoint constituents
+
+In F4 the dominant short and long roots have simple-root coordinates
+$(1,2,3,2)$ and $(2,3,4,2)$. Their representations have dimensions 26
+and 52. One complete cell at $(i,j)=(20,24)$ is
+$\mathbb C^{65}\oplus L(1,2,3,2)^{\oplus 2}$, of dimension 117.
+The little-adjoint BGG term has adjacent dimensions $(0,2,0)$.
+For the trivial weight the middle term has dimension 246, the
+incoming rank is 86, and the outgoing rank is 95 over $\mathbb Q$. The cell at $(19,23)$
+and its reflection at $(19,25)$ are both
+$\mathbb C^{108}\oplus L(1,2,3,2)^{\oplus 8}$.
+
+The [F4 weight receipt](f4-weight-ranks.json) includes exact
+multiplicities and lower bounds in additional cells. For example,
+the little adjoint has multiplicity two at $(18,20)$ and eight at
+$(17,19)$ and $(19,23)$. The adjoint has multiplicity at least two at
+$(16,20)$ and $(17,21)$ and at least eleven at $(17,23)$. In the last
+case the middle BGG term has dimension 98, the incoming rank is 51,
+and the next term has dimension 36, giving $98-51-36=11$.
+Lefschetz injection and reflection propagate these lower bounds on each
+fixed-$i$ chain. Highest-weight multiplicities for a partially checked
+cell give a lower bound on its dimension.
+
+For the full first cell, replay the quotient calculation after
+building the helper and patched Sage package above.
+
+~~~sh
+sage -python data/verification/d4-f4/replay_rank_four_weights.py F4 22,2 --check
+~~~
+
+The Python catalog verifier independently computes the F4 weight
+characters and BGG chain dimensions from the root system, checks rank
+arithmetic, and checks all candidate weights for each fully recorded
+cell. The exact differential rank computations are in the Sage replay.
+
 ## Affine Springer lower bounds
 
 The principal-block affine Springer subalgebra of the invariant center
@@ -179,9 +264,10 @@ These bounds use the affine Springer embedding and the regular-block
 case of the dimension computation. We use the hypotheses shared by the
 BGG and affine Springer references. The root order $\ell$ is odd, greater
 than $h$, and coprime to the Cartan determinant, $h$ and $h+1$.
-Equality with the full invariant center is the content of the affine
-Springer comparison conjecture. The full dimensions and the remaining
-bigraded constituents are undetermined in these records.
+The completed D4 computation attains the affine Springer bound, which
+identifies its principal-block invariant center with the embedded
+subalgebra as algebras under these hypotheses. The F4 record remains
+partial.
 
 ## Sources
 

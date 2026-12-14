@@ -26,11 +26,11 @@ receipt. It does not repeat the full numerical computation. The catalog
 records the completed G-invariance result and dimension 4,782,969 under the
 stated geometric and root-of-unity hypotheses.
 
-## D4 and F4 partial principal-block entries
+## D4 and F4 principal-block entries
 
 `python tools/verify_d4_f4_edges.py` regenerates the Weyl length distributions,
-exact Hodge and Lefschetz entries, adjoint chain dimensions, and lower-bound arithmetic. Catalog
-validation runs the same checks and compares the saved data against the
-two records and the saved BGG receipt. The original D4 entries are imported
-from the pinned source table. The rank-four BGG replay runs separately
-using the instructions in `data/verification/d4-f4/README.md`.
+exact Hodge and Lefschetz entries, and BGG chain dimensions. Catalog validation
+checks the completed 91-cell D4 table, the partial F4 table, and the saved
+modular rank and affine Springer bound arithmetic. Rank-four differential
+replay runs separately using the instructions in
+`data/verification/d4-f4/README.md`.

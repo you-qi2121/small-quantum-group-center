@@ -232,6 +232,34 @@ def d4_receipt_chains(row, column, *, from_degree_zero=False):
     return result
 
 
+def verify_triality(weight, item, observed, chains):
+    source = tuple(item['source_weight'])
+    assert source != weight and chains[source] == chains[weight]
+    assert source[1] == weight[1]
+    assert sorted(source[i] for i in (0,2,3)) == sorted(weight[i] for i in (0,2,3))
+    original = observed[source]
+    assert original['method'] == 'modular equality at 1000003'
+    assert item['ranks'] == original['ranks']
+    assert item['chain_dimension'] == original['chain_dimension']
+    assert sum(item['ranks']) == item['chain_dimension']
+
+
+def verify_d4_sector_ranks(sectors, dimensions, incoming, outgoing):
+    assert {entry['sector']:entry['mult'] for entry in sectors} == {
+        'standard':2,'trivial':1,'sign':1,
+    } and len(sectors) == 3
+    assert list(dimensions) == [
+        sum(entry['mult']*entry['chains'][j] for entry in sectors) for j in range(3)
+    ]
+    for sector in sectors:
+        previous,middle,following = sector['chains']
+        rank_in,rank_out = sector['incoming_mod'],sector['outgoing_mod']
+        assert 0 <= rank_in <= min(previous,middle)
+        assert 0 <= rank_out <= min(middle-rank_in,following)
+    assert sum(entry['mult']*entry['incoming_mod'] for entry in sectors) <= incoming
+    assert sum(entry['mult']*entry['outgoing_mod'] for entry in sectors) == outgoing
+
+
 def verify_d4_weight_traces(bgg_cells, invariants, table):
     invariant_by_cell = {(item['row'],item['column']): item['multiplicity']
                          for item in invariants}
@@ -239,6 +267,7 @@ def verify_d4_weight_traces(bgg_cells, invariants, table):
         tuple(rep['weight']): rep['multiplicity'] for rep in item['constituents']
     } for item in bgg_cells}
     zero = (0,)*4
+    global_equality = False
     for cell in bgg_cells:
         trace = cell.get('weight_space_trace')
         if trace is None:
@@ -261,9 +290,26 @@ def verify_d4_weight_traces(bgg_cells, invariants, table):
             assert 0 <= incoming <= min(middle,previous)
             assert 0 <= outgoing <= min(middle,following)
             assert middle-incoming-outgoing == mult
+            if item['method'] == 'D4 triality':
+                verify_triality(weight,item,observed,chains)
+                continue
             if item['method'] == 'integer':
                 continue
-            assert item['method'] == 'modular equality at 1000003'
+            assert item['method'] in ('modular equality at 1000003','modular equality at 127',
+                                      'affine Springer equality at 1000003','affine Springer equality at 127')
+            if 'triality_sectors' in item:
+                verify_d4_sector_ranks(item['triality_sectors'],(previous,middle,following),incoming,outgoing)
+            if item['method'] != 'modular equality at 1000003':
+                dimensions = d4_receipt_chains(row,column,from_degree_zero=True)[weight]
+                exact = 0
+                for degree_dimension in dimensions[:-2]:
+                    exact = degree_dimension-exact
+                    assert exact >= 0
+                assert incoming == exact
+            if item['method'].startswith('affine Springer equality'):
+                assert weight == zero
+                global_equality = True
+                continue
             lower = 0
             i = row-column
             for c in range(column):
@@ -275,6 +321,14 @@ def verify_d4_weight_traces(bgg_cells, invariants, table):
                 lower = max([lower]+[v for (a,b),v in invariant_by_cell.items()
                                      if a-b == i and b <= column])
             assert lower == mult, (row,column,weight,lower,mult)
+    if global_equality:
+        edges = compute('D4')
+        reconstructed, reps = catalog_data('D4',edges,bgg_cells)
+        assert reconstructed == table
+        assert all(v is not None for row in table for v in row)
+        assert sum(rep['multiplicity'] for rep in reps if rep['dimension']==1) == (
+            edges['affine_springer_invariant_lower_bound'])
+
 
 
 def verify_d4_nontrivial_vanishing(table):
@@ -298,7 +352,10 @@ def verify_d4_nontrivial_vanishing(table):
             assert 0 <= incoming <= min(previous,middle)
             assert 0 <= outgoing <= min(middle,following)
             assert incoming+outgoing == middle
-            assert item['method'] in ('integer','modular equality at 1000003')
+            if item['method'] == 'D4 triality':
+                verify_triality(weight,item,observed,chains)
+            else:
+                assert item['method'] in ('integer','modular equality at 1000003')
 
 
 def d4_incoming_rank_profile(table):
@@ -324,6 +381,161 @@ def d4_incoming_rank_profile(table):
 def verify_d4_incoming_rank_profile(table):
     receipt = BGG_RECEIPT.with_name('d4-incoming-ranks.json')
     assert json.loads(receipt.read_text(encoding='utf-8')) == d4_incoming_rank_profile(table)
+
+
+def verify_d4_invariant_bounds(table, bgg_cells):
+    path = BGG_RECEIPT.with_name('d4-invariant-bounds.json')
+    exact = {(cell['row'],cell['column']):sum(rep['multiplicity']
+                    for rep in cell['constituents'] if not any(rep['weight']))
+             for cell in bgg_cells}
+    seen = set()
+    for entry in json.loads(path.read_text(encoding='utf-8')):
+        row,column = entry['row'],entry['column']
+        assert (row,column) not in seen and table[row][column] is None
+        seen.add((row,column))
+        dimensions = d4_receipt_chains(row,column,from_degree_zero=True)[(0,)*4]
+        assert dimensions == entry['chain_dimensions']
+        incoming = 0
+        for term in dimensions[:-2]:
+            incoming = term-incoming
+        assert incoming == entry['incoming_rank']
+        assert entry['prime'] in (127,1000003)
+        outgoing = entry['outgoing_rank_mod_prime']
+        if 'triality_sectors' in entry:
+            verify_d4_sector_ranks(entry['triality_sectors'],dimensions[-3:],incoming,outgoing)
+        assert 0 <= outgoing <= min(dimensions[-2]-incoming,dimensions[-1])
+        assert entry['upper'] == dimensions[-2]-incoming-outgoing
+        i = row-column
+        lower = max(exact.get((i+c,c),table[i+c][c]) or 0 for c in range(column))
+        assert entry['lower'] == lower <= entry['upper']
+
+
+@cache
+def f4_weight_data():
+    cartan = CARTAN['F4']
+    lengths = weyl_lengths(cartan)
+    roots = sorted({root for element in lengths for root in element if min(root) >= 0})
+    assert len(roots) == 24
+    rho = tuple(sum(root[i] for root in roots) // 2 for i in range(4))
+    assert tuple(sum(a*b for a,b in zip(row,rho)) for row in cartan) == (1,)*4
+    return roots, rho, lengths
+
+
+@cache
+def f4_exterior_characters():
+    roots, _, _ = f4_weight_data()
+    characters = [Counter({0: 1})] + [Counter() for _ in roots]
+    for used, root in enumerate(roots, start=1):
+        shift = sum(a*256**i for i,a in enumerate(root))
+        for d in range(used, 0, -1):
+            characters[d].update({weight+shift: count for weight,count in characters[d-1].items()})
+    return characters
+
+
+@cache
+def f4_horizontal_character(column, h):
+    roots, _, _ = f4_weight_data()
+    encoded = [sum(a*256**i for i,a in enumerate(root)) for root in roots]
+    symmetric = Counter(map(sum, combinations_with_replacement(encoded,column-h)))
+    horizontal = f4_exterior_characters()[h]
+    factors = Counter()
+    for a, da in symmetric.items():
+        for b, db in horizontal.items():
+            factors[a+b] += da*db
+    return factors
+
+
+def f4_chain_dimensions(row, column, weight):
+    _, rho, lengths = f4_weight_data()
+    shifted = tuple(a+b for a,b in zip(weight,rho))
+    exterior = f4_exterior_characters()
+    i, j = row-column, row+column
+    dimensions = [0]*(i+2)
+    for element,degree in lengths.items():
+        if degree > i+1:
+            continue
+        coordinates = [sum(element[b][a]*shifted[b] for b in range(4))-rho[a]
+                       for a in range(4)]
+        number = sum(a*256**u for u,a in enumerate(coordinates))
+        for h in range(column+1):
+            vertical = exterior[j-h]
+            dimensions[degree] += sum(count*vertical[shift-number]
+                                      for shift,count in f4_horizontal_character(column,h).items())
+    return dimensions
+
+
+def f4_candidates(row, column):
+    _, rho, _ = f4_weight_data()
+    cartan = CARTAN['F4']
+    exterior = f4_exterior_characters()
+    support = {a-b for h in range(column+1) for a in f4_horizontal_character(column,h)
+               for b in exterior[row+column-h]}
+    candidates = set()
+    for number in support:
+        shifted = []
+        for shift in rho:
+            number, digit = divmod(number+128,256)
+            shifted.append(digit-128+shift)
+        assert number == 0
+        length = 0
+        while True:
+            labels = [sum(a*b for a,b in zip(line,shifted)) for line in cartan]
+            negative = next((i for i,label in enumerate(labels) if label<0),None)
+            if negative is None:
+                if length == row-column and all(labels):
+                    candidates.add(tuple(a-b for a,b in zip(shifted,rho)))
+                break
+            shifted[negative] -= labels[negative]
+            length += 1
+    return candidates
+
+
+def verify_f4_weight_ranks(cells):
+    saved = json.loads(BGG_RECEIPT.with_name('f4-weight-ranks.json').read_text(encoding='utf-8'))
+    computed = {(cell['row'],cell['column']): cell['constituents'] for cell in cells}
+    checked = set()
+    lower = {}
+    for record in saved:
+        row,column = record['row'],record['column']
+        assert 0 < column <= row and row+column <= 24
+        weights = {}
+        for item in record['weights']:
+            weight = tuple(item['weight'])
+            assert (row,column,weight) not in checked
+            checked.add((row,column,weight))
+            dimensions = f4_chain_dimensions(row,column,weight)
+            assert dimensions == item['chain_dimensions']
+            incoming = 0
+            for term in dimensions[:-2]:
+                incoming = term-incoming
+                assert incoming >= 0
+            assert incoming == item['incoming_rank'] <= dimensions[-2]
+            middle, following = dimensions[-2:]
+            outgoing = item.get('outgoing_rank')
+            if outgoing is None:
+                assert item['lower'] == max(0,middle-incoming-following)
+            else:
+                assert 0 <= outgoing <= min(middle-incoming,following)
+                assert item['lower'] == item['upper'] == middle-incoming-outgoing
+                assert item['method'] in ('integer','chain dimensions','surjective modulo 1000003')
+                if item['method'] == 'surjective modulo 1000003':
+                    assert outgoing == min(middle-incoming,following)
+                if item['method'] == 'chain dimensions':
+                    assert min(middle-incoming,following) == 0
+                weights[weight] = item['upper']
+            if any(weight):
+                # Along a fixed-i Lefschetz chain, injection gives the same
+                # lower bound as far as the middle, and reflection gives the rest.
+                for r in range(row,24-column+1):
+                    key = (r,r-row+column,weight)
+                    lower[key] = max(lower.get(key,0),item['lower'])
+        if record['complete']:
+            assert weights.keys() == f4_candidates(row,column)
+            assert {weight:value for weight,value in weights.items() if value} == {
+                tuple(rep['weight']):rep['multiplicity'] for rep in computed[row,column]
+            }
+    return sum(value*representation_dimension('F4',weight)
+               for (_,_,weight),value in lower.items())
 
 
 def catalog_data(lie_type, edges, bgg_cells):
@@ -387,6 +599,7 @@ def main():
     verify_d4_weight_traces(bgg['D4'], invariants['D4'], table)
     verify_d4_nontrivial_vanishing(table)
     verify_d4_incoming_rank_profile(table)
+    verify_d4_invariant_bounds(table,bgg['D4'])
     for lie_type, data in result.items():
         table, _ = catalog_data(lie_type, data, bgg[lie_type])
         known = [value for row in table for value in row if value is not None]

@@ -15,19 +15,17 @@ each block with nontrivial constituents. Each entry records the zero-based
 row and column and the full G-module decomposition of that cell. Each
 constituent carries its simple-root weight vector, multiplicity, and
 irreducible dimension. The zero vector denotes the trivial module.
-Published entries come from the pinned TeX representation tables. D4
+Published entries come from the pinned TeX representation tables. D4 and F4
 entries come from the BGG receipt and its Lefschetz reflections. Run
 tools/annotate_nontrivial_cells.py to regenerate these annotations; the
 atlas validator checks each cell dimension and each aggregate multiplicity.
 
-The D4 and F4 records contain partial principal-block tables. For D4 the
-original pinned table covers 38 entries of subtotal 644, and Hodge and
-Lefschetz calculations add nine. F4 starts with 49 Hodge and Lefschetz
-entries. Both tables include new BGG entries and their Lefschetz reflections.
-The representation lists for these two records cover the exact
-cells only. The full dimensions are null. The JSON field
-`invariant_dimension_lower_bound` records the affine Springer bound.
-The `dimension_lower_bound` field adds the known nontrivial constituents.
+The D4 principal-block table is complete. Its center has dimension 2,961
+and its invariant center has dimension 2,401. The F4 record is partial.
+Its representation list covers the exact cells, and its full dimensions
+are null. The JSON field `invariant_dimension_lower_bound` records the
+affine Springer bound. The `dimension_lower_bound` field also includes
+certified nontrivial constituents.
 See [the D4/F4 calculation](verification/d4-f4/README.md) for the proof and scope.
 SL6/SL7 flag-induction certificates are recovered and rerun. Their full-center
 dimensions remain conditional on the manuscript's invariant dimension theorem.

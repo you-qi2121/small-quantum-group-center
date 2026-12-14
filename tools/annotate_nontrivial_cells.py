@@ -55,9 +55,9 @@ def published_cells(record, rank, dimensions):
             yield {'row': int(r) // 2, 'column': c, 'constituents': constituents}
 
 
-def d4_cells(table, receipt):
+def rank_four_cells(lie_type, table, receipt):
     n = len(table) - 1
-    for cell in receipt['D4']:
+    for cell in receipt[lie_type]:
         constituents = cell['constituents']
         if any(any(rep['weight']) for rep in constituents):
             r, c = cell['row'], cell['column']
@@ -74,8 +74,8 @@ def annotations(record, receipt):
                for rep in record['representations']}
     dimensions = {weight: rep['dimension'] for weight, rep in modules.items()}
     table = record['table']
-    if record['lie_type'] == 'D4':
-        cells = d4_cells(table, receipt)
+    if record['lie_type'] in receipt:
+        cells = rank_four_cells(record['lie_type'], table, receipt)
     else:
         cells = published_cells(record, rank, dimensions)
     cells = sorted(cells, key=lambda cell: (cell['row'], cell['column']))

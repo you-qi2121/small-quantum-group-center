@@ -1,5 +1,5 @@
 from annotate_nontrivial_cells import annotations
-from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint, verify_d4_incoming_rank_profile, verify_d4_nontrivial_vanishing, verify_d4_weight_traces
+from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint, verify_d4_incoming_rank_profile, verify_d4_invariant_bounds, verify_d4_nontrivial_vanishing, verify_d4_weight_traces, verify_f4_weight_ranks
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
@@ -22,6 +22,7 @@ assert bgg.keys() == rank_four.keys()
 for record in records:
     assert record.get('nontrivial_cells', []) == annotations(record, bgg), record['id']
 verify_d4_adjoint(bgg["D4"])
+f4_nontrivial_lower_bound = verify_f4_weight_ranks(bgg["F4"])
 for lie_type, evidence in rank_four.items():
     record = next(r for r in records if r['id'] == f'{lie_type.lower()}-principal')
     table, representations = catalog_data(lie_type, evidence, bgg[lie_type])
@@ -29,17 +30,27 @@ for lie_type, evidence in rank_four.items():
     assert record['table'] == table
     assert record['known_dimension_subtotal'] == subtotal
     assert record['invariant_dimension_lower_bound'] == evidence['affine_springer_invariant_lower_bound']
-    assert record['dimension'] is record['invariant_dimension'] is None
+    if all(v is not None for row in table for v in row):
+        assert record['status'] == 'Completed computation'
+        assert record['dimension'] == subtotal
+        assert record['invariant_dimension'] == sum(t['multiplicity'] for t in representations
+                                                    if t['dimension'] == 1)
+    else:
+        assert record['status'] == 'Partial computation'
+        assert record['dimension'] is record['invariant_dimension'] is None
     assert record['g_action'] == ('Nontrivial' if len(representations) > 1 else 'Unknown')
     assert record['representations'] == representations
     known_nontrivial = sum(rep['multiplicity'] * rep['dimension']
                            for rep in representations if rep['dimension'] > 1)
-    assert record['dimension_lower_bound'] == record['invariant_dimension_lower_bound'] + known_nontrivial
+    nontrivial_lower_bound = f4_nontrivial_lower_bound if lie_type == 'F4' else known_nontrivial
+    assert nontrivial_lower_bound >= known_nontrivial
+    assert record['dimension_lower_bound'] == record['invariant_dimension_lower_bound'] + nontrivial_lower_bound
 rank_four_invariants = json.loads(BGG_RECEIPT.with_name('bgg-invariants.json').read_text(encoding='utf-8'))
 d4_table, _ = catalog_data('D4', rank_four['D4'], bgg['D4'])
 verify_d4_weight_traces(bgg['D4'], rank_four_invariants['D4'], d4_table)
 verify_d4_nontrivial_vanishing(d4_table)
 verify_d4_incoming_rank_profile(d4_table)
+verify_d4_invariant_bounds(d4_table, bgg["D4"])
 for lie_type, cells in rank_four_invariants.items():
     evidence = rank_four[lie_type]
     n = evidence['positive_roots']
