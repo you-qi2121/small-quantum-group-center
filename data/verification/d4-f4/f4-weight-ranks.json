@@ -1,5 +1,701 @@
 [
   {
+    "row": 1,
+    "column": 1,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          92,
+          246
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 91,
+        "lower": 1,
+        "upper": 1,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          6,
+          22
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 6,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 2,
+    "column": 1,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          188,
+          666,
+          1025
+        ],
+        "incoming_rank": 188,
+        "outgoing_rank": 474,
+        "lower": 4,
+        "upper": 4,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          4,
+          22,
+          54
+        ],
+        "incoming_rank": 4,
+        "outgoing_rank": 18,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 2,
+    "column": 2,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          13054,
+          43284
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 13053,
+        "lower": 1,
+        "upper": 1,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          2028,
+          7444
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 2028,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "chain_dimensions": [
+          565,
+          2237
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 565,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          98,
+          429
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 98,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          28,
+          147
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 28,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          2,
+          18
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 2,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 3,
+    "column": 1,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          252,
+          1013,
+          2078,
+          2639
+        ],
+        "incoming_rank": 761,
+        "outgoing_rank": 1308,
+        "lower": 9,
+        "upper": 9,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          1,
+          9,
+          42,
+          98
+        ],
+        "incoming_rank": 8,
+        "outgoing_rank": 34,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 3,
+    "column": 2,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          23764,
+          86924,
+          160283
+        ],
+        "incoming_rank": 23764,
+        "outgoing_rank": 63156,
+        "lower": 4,
+        "upper": 4,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          2183,
+          9010,
+          19859
+        ],
+        "incoming_rank": 2183,
+        "outgoing_rank": 6827,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "chain_dimensions": [
+          488,
+          2177,
+          5334
+        ],
+        "incoming_rank": 488,
+        "outgoing_rank": 1689,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          53,
+          276,
+          857
+        ],
+        "incoming_rank": 53,
+        "outgoing_rank": 223,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          9,
+          70,
+          274
+        ],
+        "incoming_rank": 9,
+        "outgoing_rank": 61,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          3,
+          30
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 3,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 3,
+    "column": 3,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          188164,
+          719213
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 188164,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "chain_dimensions": [
+          68304,
+          270653
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 68304,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          19120,
+          80083
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 19120,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          11164,
+          47549
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 11164,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          2749,
+          12755
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 2749,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          6,
+          8,
+          4
+        ],
+        "chain_dimensions": [
+          893,
+          4286
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 893,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          6,
+          9,
+          5
+        ],
+        "chain_dimensions": [
+          262,
+          1388
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 262,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          6,
+          9,
+          6
+        ],
+        "chain_dimensions": [
+          39,
+          291
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 39,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          4,
+          6,
+          8,
+          4
+        ],
+        "chain_dimensions": [
+          352,
+          1802
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 352,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          4,
+          7,
+          10,
+          5
+        ],
+        "chain_dimensions": [
+          18,
+          134
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 18,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          4,
+          7,
+          10,
+          6
+        ],
+        "chain_dimensions": [
+          1,
+          22
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 1,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 4,
+    "column": 1,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          215,
+          952,
+          2384,
+          4259,
+          5039
+        ],
+        "incoming_rank": 1647,
+        "outgoing_rank": 2596,
+        "lower": 16,
+        "upper": 16,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          0,
+          1,
+          13,
+          64,
+          148
+        ],
+        "incoming_rank": 12,
+        "outgoing_rank": 52,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 4,
+    "column": 2,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          1561,
+          7141,
+          18791,
+          36315
+        ],
+        "incoming_rank": 5580,
+        "outgoing_rank": 13211,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "chain_dimensions": [
+          263,
+          1337,
+          4015,
+          9007
+        ],
+        "incoming_rank": 1074,
+        "outgoing_rank": 2941,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          14,
+          94,
+          418,
+          1312
+        ],
+        "incoming_rank": 80,
+        "outgoing_rank": 338,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          1,
+          15,
+          104,
+          399
+        ],
+        "incoming_rank": 14,
+        "outgoing_rank": 90,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          4,
+          42
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 4,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
     "row": 5,
     "column": 1,
     "complete": true,
@@ -42,6 +738,113 @@
         ],
         "incoming_rank": 15,
         "outgoing_rank": 74,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 5,
+    "column": 2,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          713,
+          3634,
+          11395,
+          27903,
+          53534
+        ],
+        "incoming_rank": 8474,
+        "outgoing_rank": 19429,
+        "lower": 0,
+        "upper": 0,
+        "method": "surjective modulo 127"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "chain_dimensions": [
+          79,
+          477,
+          1835,
+          5488,
+          12756
+        ],
+        "incoming_rank": 1437,
+        "outgoing_rank": 4051,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          1,
+          13,
+          97,
+          522,
+          1818
+        ],
+        "incoming_rank": 85,
+        "outgoing_rank": 437,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          1,
+          17,
+          127,
+          536
+        ],
+        "incoming_rank": 16,
+        "outgoing_rank": 111,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          5,
+          60
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 5,
         "lower": 0,
         "upper": 0,
         "method": "integer"
@@ -100,10 +903,154 @@
     ]
   },
   {
-    "row": 16,
+    "row": 6,
+    "column": 2,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          81
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 8,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 7,
+    "column": 1,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          2,
+          19,
+          115,
+          561,
+          2237,
+          6363,
+          12311,
+          15022
+        ],
+        "incoming_rank": 4589,
+        "outgoing_rank": 7664,
+        "lower": 58,
+        "upper": 58,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          28,
+          150,
+          338
+        ],
+        "incoming_rank": 26,
+        "outgoing_rank": 124,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 8,
     "column": 1,
     "complete": false,
     "weights": [
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          32,
+          176,
+          380
+        ],
+        "incoming_rank": 30,
+        "outgoing_rank": 146,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 16,
+    "column": 1,
+    "complete": true,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24,
+          309,
+          1564,
+          3516,
+          3358
+        ],
+        "incoming_rank": 1279,
+        "outgoing_rank": 2033,
+        "lower": 204,
+        "upper": 204,
+        "method": "integer"
+      },
       {
         "weight": [
           1,
@@ -131,15 +1078,89 @@
           38
         ],
         "incoming_rank": 13,
-        "lower": 8
+        "outgoing_rank": 18,
+        "lower": 28,
+        "upper": 28,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 16,
+    "column": 2,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          31,
+          58
+        ],
+        "incoming_rank": 2,
+        "outgoing_rank": 29,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
       }
     ]
   },
   {
     "row": 17,
     "column": 1,
-    "complete": false,
+    "complete": true,
     "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          192,
+          950,
+          2160,
+          1941
+        ],
+        "incoming_rank": 776,
+        "outgoing_rank": 1202,
+        "lower": 182,
+        "upper": 182,
+        "method": "integer"
+      },
       {
         "weight": [
           1,
@@ -171,6 +1192,44 @@
         "outgoing_rank": 4,
         "lower": 18,
         "upper": 18,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 17,
+    "column": 3,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          3,
+          6,
+          9,
+          5
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          27
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 3,
+        "lower": 0,
+        "upper": 0,
         "method": "integer"
       }
     ]
@@ -258,6 +1317,39 @@
     "weights": [
       {
         "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          33,
+          253,
+          724,
+          662
+        ],
+        "incoming_rank": 223,
+        "outgoing_rank": 436,
+        "lower": 65,
+        "upper": 65,
+        "method": "integer"
+      },
+      {
+        "weight": [
           2,
           3,
           4,
@@ -284,7 +1376,147 @@
           44
         ],
         "incoming_rank": 44,
-        "lower": 2
+        "outgoing_rank": 38,
+        "lower": 8,
+        "upper": 8,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          12
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 4,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 2,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 18,
+    "column": 3,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          6,
+          25,
+          31
+        ],
+        "incoming_rank": 5,
+        "outgoing_rank": 20,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          6,
+          8,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          8
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 4,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
       }
     ]
   },
@@ -370,8 +1602,42 @@
   {
     "row": 19,
     "column": 2,
-    "complete": false,
+    "complete": true,
     "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          123,
+          945,
+          3883,
+          8064,
+          8206
+        ],
+        "incoming_rank": 3059,
+        "outgoing_rank": 4789,
+        "lower": 216,
+        "upper": 216,
+        "method": "integer"
+      },
       {
         "weight": [
           1,
@@ -438,6 +1704,145 @@
         "outgoing_rank": 4,
         "lower": 2,
         "upper": 2,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 19,
+    "column": 3,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          100,
+          349,
+          623,
+          424
+        ],
+        "incoming_rank": 261,
+        "outgoing_rank": 330,
+        "lower": 32,
+        "upper": 32,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          16,
+          61,
+          83
+        ],
+        "incoming_rank": 14,
+        "outgoing_rank": 47,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          38,
+          47
+        ],
+        "incoming_rank": 4,
+        "outgoing_rank": 34,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        "incoming_rank": 0,
+        "outgoing_rank": 4,
+        "lower": 0,
+        "upper": 0,
         "method": "integer"
       }
     ]
@@ -601,8 +2006,42 @@
   {
     "row": 20,
     "column": 3,
-    "complete": false,
+    "complete": true,
     "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          357,
+          2495,
+          9475,
+          19322,
+          20882
+        ],
+        "incoming_rank": 7326,
+        "outgoing_rank": 11752,
+        "lower": 244,
+        "upper": 244,
+        "method": "integer"
+      },
       {
         "weight": [
           1,
@@ -735,6 +2174,178 @@
         ],
         "incoming_rank": 0,
         "outgoing_rank": 4,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      }
+    ]
+  },
+  {
+    "row": 20,
+    "column": 4,
+    "complete": false,
+    "weights": [
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          415,
+          2206,
+          5503,
+          5912
+        ],
+        "incoming_rank": 1823,
+        "outgoing_rank": 3549,
+        "lower": 131,
+        "upper": 131,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          25,
+          180,
+          605,
+          1095,
+          811
+        ],
+        "incoming_rank": 450,
+        "outgoing_rank": 593,
+        "lower": 52,
+        "upper": 52,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          37,
+          130,
+          152
+        ],
+        "incoming_rank": 33,
+        "outgoing_rank": 96,
+        "lower": 1,
+        "upper": 1,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          9,
+          79,
+          111
+        ],
+        "incoming_rank": 7,
+        "outgoing_rank": 72,
+        "lower": 0,
+        "upper": 0,
+        "method": "integer"
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "chain_dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          10,
+          8
+        ],
+        "incoming_rank": 2,
+        "outgoing_rank": 8,
         "lower": 0,
         "upper": 0,
         "method": "integer"

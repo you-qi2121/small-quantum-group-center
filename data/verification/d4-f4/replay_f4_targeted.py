@@ -7,6 +7,8 @@ from time import monotonic
 
 import d4_weight_bgg as wb
 from d4_native_bgg import native_rank
+from f4_pbw import PBW, Polynomial, divide
+from f4_vector_action import VectorWeightQuotient
 from replay_rank_four_weights import RankFourCalculation
 from verify_d4_f4_edges import CARTAN, f4_chain_dimensions, f4_weight_data, f4_candidates
 
@@ -62,7 +64,32 @@ class PlannedMaps(wb.ExactMapSolver):
         return self.maps
 
 
-def run(calculation, r, c, highest, modular_only):
+class FastPlannedMaps(PlannedMaps):
+    def __init__(self, bgg, weight_set, highest):
+        super().__init__(bgg, weight_set, highest)
+        if not hasattr(bgg, "_fast_pbw"):
+            bgg._fast_pbw = PBW(bgg, self.root_order)
+            bgg._fast_pbw_maps = {}
+        self.pbw = bgg._fast_pbw
+        if highest not in bgg._fast_pbw_maps:
+            bgg._fast_pbw_maps[highest] = {
+                edge: Polynomial(self.pbw, {
+                    bytes(self.pbw.index[root] for root in monomial.to_word_list()): int(a)
+                    for monomial, a in polynomial.monomial_coefficients().items()
+                }) for edge, polynomial in self.maps.items()
+            }
+        self.maps = bgg._fast_pbw_maps[highest]
+
+    def _solve_problem(self, problem):
+        self.maps[problem["edge"]] = divide(self.pbw, problem)
+
+
+class VectorCalculation(RankFourCalculation):
+    differential = wb.BGGCalculation.differential
+
+
+def run(calculation, r, c, highest, modular_only, maps_class=PlannedMaps,
+        quotient_class=wb.WeightQuotient):
     i,j=r-c,r+c
     start=monotonic()
     dims=f4_chain_dimensions(r,c,highest)
@@ -70,14 +97,14 @@ def run(calculation, r, c, highest, modular_only):
     for value in dims[:-2]:
         exact_in=value-exact_in
         assert exact_in>=0
-    q=wb.WeightQuotient(calculation.bgg,j,-2*r)
+    q=quotient_class(calculation.bgg,j,-2*r)
     orbit={w:wb.encode(x) for w,x in calculation.weights.get_vertex_weights(highest).items()}
     dimensions={w:q.character[weight] for w,weight in orbit.items()}
     assert dims == [sum(dimensions[w] for w in calculation.bgg.column[t]) for t in range(i+2)]
     edges=calculation.signed_edges(i,dimensions)
     print('PLANNING',r,c,highest,'edges',len(edges),'dims',dims[-3:],flush=True)
     if edges:
-        solver=PlannedMaps(calculation.bgg,calculation.weights,highest)
+        solver=maps_class(calculation.bgg,calculation.weights,highest)
         maps=solver.needed(i,set(edges))
         operators={edge:[(tuple(int(q.factory.root_to_index[root]) for root in word.to_word_list()[::-1]),
                           int(coeff)*calculation.bgg.signs[edge]) for word,coeff in
@@ -101,14 +128,21 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('cells',nargs='+')
     p.add_argument('--modular-only',action='store_true')
+    p.add_argument('--fast-pbw', action='store_true',
+                   help='Use cached exact PBW normal ordering for the BGG maps.')
+    p.add_argument('--weight-vectors', action='store_true',
+                   help='Evaluate BGG maps on sparse weight vectors.')
     args=p.parse_args()
     wb.CARTAN=CARTAN['F4']
     wb.RHO=f4_weight_data()[1]
-    calc=RankFourCalculation('F4',0)
+    calculation_class = VectorCalculation if args.weight_vectors else RankFourCalculation
+    quotient_class = VectorWeightQuotient if args.weight_vectors else wb.WeightQuotient
+    calc = calculation_class('F4', 0)
+    maps_class = FastPlannedMaps if args.fast_pbw else PlannedMaps
     for coord in args.cells:
         r,c,*w=map(int,coord.split(','))
         for highest in ([tuple(w)] if w else sorted(f4_candidates(r,c),key=lambda w:(not any(w),w))):
-            run(calc,r,c,highest,args.modular_only)
+            run(calc,r,c,highest,args.modular_only,maps_class,quotient_class)
 
 
 if __name__=='__main__':

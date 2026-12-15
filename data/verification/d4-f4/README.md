@@ -235,8 +235,8 @@ $\mathbb C^{108}\oplus L(1,2,3,2)^{\oplus 8}$.
 The [F4 weight receipt](f4-weight-ranks.json) includes exact
 multiplicities and lower bounds in additional cells. For example,
 the little adjoint has multiplicity two at $(18,20)$ and eight at
-$(17,19)$ and $(19,23)$. The adjoint has multiplicity at least two at
-$(16,20)$ and $(17,21)$ and exactly seventeen at $(17,23)$. In the last case the middle BGG term
+$(17,19)$ and $(19,23)$. The adjoint has multiplicities eight at $(16,20)$, two at $(17,21)$,
+and seventeen at $(17,23)$. In the last case the middle BGG term
 has dimension 98, the incoming rank is 51, and the outgoing rank over
 $\mathbb Q$ is 30.
 Lefschetz injection and reflection propagate these lower bounds on each
@@ -263,10 +263,90 @@ $\mathbb C^{174}\oplus S^{\oplus34}\oplus A^{\oplus4}$, of dimension
 $1266$. The adjoint term follows from chain dimensions and the other
 two multiplicities follow from the outgoing ranks 2809 and 36.
 The cell $Z_{18,22}$ and its reflection are
-$\mathbb C^{160}\oplus S^{\oplus20}$. At $(17,21)$ the nontrivial part
-is $S^{\oplus40}\oplus A^{\oplus2}$. In $(17,23)$ the nontrivial part is $S^{\oplus72}\oplus A^{\oplus17}$.
-The two additional
-candidate highest weights, $(2,4,6,3)$ and $(2,4,6,4)$, vanish.
+$\mathbb C^{160}\oplus S^{\oplus20}$. The cell $(17,21)$ and its
+reflection $(17,27)$ are $\mathbb C^{216}\oplus S^{\oplus40}\oplus A^{\oplus2}$.
+The trivial-weight BGG ranks at $(17,21)$ are 3059 and 4789 in a
+middle term of dimension 8064. At $(16,20)$ the candidate weights
+$(2,4,6,3)$ and $(2,4,6,4)$ vanish by outgoing ranks 4 and 2,
+respectively. The cells $(17,23)$ and $(17,25)$ have dimension $3000$ and
+decomposition $\mathbb C^{244}\oplus S^{\oplus72}\oplus A^{\oplus17}$.
+The trivial-weight term at $(17,23)$ has dimension $19{,}322$, with
+incoming rank $7{,}326$ and outgoing rational rank $11{,}752$.
+The two additional candidate highest weights, $(2,4,6,3)$ and
+$(2,4,6,4)$, vanish. All entries with $i\ge17$ are now determined.
+
+The cells $(0,4)$ and $(1,5)$ have trivial multiplicities one and four,
+respectively, with all nontrivial candidates vanishing. Their Lefschetz
+reflections are $(0,44)$ and $(1,43)$. The outgoing trivial-weight rank
+at $(1,5)$ is $63{,}156$, with middle dimension $86{,}924$ and incoming
+rank $23{,}764$. The nontrivial candidates at $(0,6)$ and $(2,6)$
+vanish. Their trivial multiplicities are open.
+
+The cells $(0,2)$, $(1,3)$, $(2,4)$ and $(3,5)$ have trivial
+multiplicities $1$, $4$, $9$ and $16$ respectively. The outgoing
+trivial-weight ranks are $91$, $474$, $1{,}308$ and $2{,}596$.
+In each case the little adjoint is the sole nontrivial candidate
+and its multiplicity is zero. This gives the same decompositions
+at $(0,46)$, $(1,45)$, $(2,44)$ and $(3,43)$ by reflection.
+
+The cells $(6,8)$ and $(6,40)$ are $\mathbb C^{58}$. At $(6,8)$
+the middle trivial-weight term has dimension $12{,}311$, with incoming
+rank $4{,}589$ and outgoing rational rank $7{,}664$. The little-adjoint
+multiplicity is zero by the rank calculation $150-26-124=0$.
+
+At $(3,7)$ the adjoint and the candidates $(2,4,6,3)$, $(2,4,6,4)$
+and $(3,5,7,4)$ vanish. The outgoing rational ranks are $4{,}051$,
+$437$, $111$ and $5$, respectively. For the little adjoint the
+middle term has dimension $27{,}903$ and incoming rank
+$8{,}474$. The outgoing rank modulo $127$ is $19{,}429$,
+which attains the upper bound given by the chain. The outgoing rational
+rank is therefore $19{,}429$. Thus $(3,7)$ and $(3,41)$ are entirely
+trivial as F4 representations, with their common dimension still open.
+
+The little-adjoint rank can be replayed from the saved sparse matrix
+using the modular helper compiled above.
+
+~~~sh
+gzip -dc f4-outgoing-53534-27903.txt.gz | BGG_MODULAR_TARGET=19429 /tmp/d4-sketch-rank 127
+~~~
+
+The candidate $(3,6,9,5)$ at $(14,20)$ vanishes by outgoing rank
+$3$. The candidates $(3,6,8,4)$ at $(15,21)$ and $(3,5,7,4)$ at
+$(16,22)$ both vanish by outgoing rank $4$. Each has zero incoming
+rank. At $(16,22)$ the candidates $(2,4,6,3)$ and $(2,4,6,4)$ also
+vanish. Their outgoing ranks are $47$ and $34$, respectively.
+
+At $(16,18)$ and $(16,30)$ the decomposition is
+$\mathbb C^{182}\oplus S^{\oplus18}$, of dimension $650$.
+For the trivial representation the middle BGG term has dimension
+$2{,}160$, with incoming rank $776$ and outgoing rational rank
+$1{,}202$. At $(4,8)$ the candidate $(3,5,7,4)$ vanishes by outgoing
+rank $8$ and zero incoming rank.
+
+At $(15,17)$ and $(15,31)$ the decomposition is
+$\mathbb C^{204}\oplus S^{\oplus28}$, of dimension $932$.
+The trivial and little-adjoint multiplicities are $3{,}516-1{,}279-2{,}033$
+and $59-13-18$, respectively. At $(16,20)$ and $(16,28)$ the
+nontrivial part is $S^{\oplus65}\oplus A^{\oplus8}$, from
+$724-223-436$ and $90-44-38$. Their trivial multiplicity is open.
+At $(7,9)$ the little adjoint vanishes by outgoing rank $146$
+and incoming rank $30$. At $(14,18)$ the candidate $(2,4,6,4)$ vanishes
+by outgoing rank $29$ and incoming rank $2$.
+
+At $(16,22)$ and $(16,26)$ the adjoint has multiplicity $32$,
+from $623-261-330$. At $(15,21)$ the candidate $(3,5,7,4)$ vanishes
+by outgoing rank $20$ and incoming rank $5$.
+
+The midpoint $(16,24)$ contains one copy of the $273$-dimensional
+representation $L(2,4,6,3)$, with Dynkin labels $(0,0,1,0)$. Its
+middle term has dimension $130$, with incoming rank $33$ and
+outgoing rational rank $96$. The adjoint has multiplicity $52$,
+from $1{,}095-450-593$. The little adjoint has multiplicity $131$,
+from $5{,}503-1{,}823-3{,}549$. The candidates $(3,5,7,4)$ and
+$(2,4,6,4)$ vanish by outgoing ranks $8$ and $72$, respectively.
+Thus the nontrivial part at the midpoint is
+$S^{\oplus131}\oplus A^{\oplus52}\oplus L(2,4,6,3)$.
+Only its trivial multiplicity remains open.
 
 The targeted replay uses the Euler calculation in negative Hochschild
 degrees to get the exact incoming rank. It reconstructs only the
@@ -276,14 +356,30 @@ With the same patched Sage environment and compiled helper as above:
 
 ~~~sh
 sage -python data/verification/d4-f4/replay_f4_targeted.py \
-  5,1 18,1 19,2 20,2 21,3
+  1,1 2,1 3,1 4,1 5,1 7,1 18,1 19,2 20,2 21,3
 sage -python data/verification/d4-f4/replay_f4_targeted.py \
   20,3,2,3,4,2 20,3,2,4,6,3 20,3,2,4,6,4
+sage -python data/verification/d4-f4/replay_f4_targeted.py \
+  5,2,2,3,4,2 5,2,2,4,6,3 5,2,2,4,6,4 5,2,3,5,7,4
+sage -python data/verification/d4-f4/replay_f4_targeted.py \
+  17,3,3,6,9,5 18,3,3,6,8,4 19,3,3,5,7,4 19,3,2,4,6,3 19,3,2,4,6,4
 ~~~
 
 Each argument uses table coordinates. Append a four-coordinate highest
-weight to replay just that weight. As with the earlier computations,
-the saved rank receipt is distinct from a fresh numerical replay.
+weight to replay just that weight. The optional `--fast-pbw` flag
+computes the same maps using cached exact PBW normal ordering and checks
+that the remainder in each Bruhat-diamond division is zero. The
+`--weight-vectors` flag evaluates those maps on sparse weight vectors,
+reusing the symmetric and exterior factor actions.
+
+~~~sh
+sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-vectors \
+  17,1,0,0,0,0 6,2,3,5,7,4 16,1,1,2,3,2 18,2,1,2,3,2 \
+  8,1,1,2,3,2 16,2,2,4,6,4 20,4,3,5,7,4 20,4,2,4,6,4 20,4,2,4,6,3 \
+  19,3,2,3,4,2 18,3,3,5,7,4 20,4,2,3,4,2 20,4,1,2,3,2 16,1,0,0,0,0
+~~~
+
+The saved rank receipt is distinct from a fresh numerical replay.
 
 ## Affine Springer lower bounds
 

@@ -517,8 +517,9 @@ def verify_f4_weight_ranks(cells):
             else:
                 assert 0 <= outgoing <= min(middle-incoming,following)
                 assert item['lower'] == item['upper'] == middle-incoming-outgoing
-                assert item['method'] in ('integer','chain dimensions','surjective modulo 1000003')
-                if item['method'] == 'surjective modulo 1000003':
+                modular_methods = ('surjective modulo 127', 'surjective modulo 1000003')
+                assert item['method'] in ('integer', 'chain dimensions', *modular_methods)
+                if item['method'] in modular_methods:
                     assert outgoing == min(middle-incoming,following)
                 if item['method'] == 'chain dimensions':
                     assert min(middle-incoming,following) == 0

@@ -33,8 +33,23 @@ def table(r):
     width = max(map(len, rows))
     marked = {(cell['row'], cell['column']): cell['constituents']
               for cell in r.get('nontrivial_cells', [])}
+    partial = {}
+    if r['lie_type'] == 'F4' and r['block'] == 'Principal':
+        receipts = json.loads((ROOT/'data/verification/d4-f4/f4-weight-ranks.json').read_text(encoding='utf-8'))
+        for receipt in receipts:
+            row, column = receipt['row'], receipt['column']
+            known = [
+                {'weight': item['weight'], 'multiplicity': item['upper']}
+                for item in receipt['weights']
+                if any(item['weight']) and item['lower'] == item.get('upper', 0) > 0
+            ]
+            if known:
+                for position in {(row, column), (width - 1 - column, width - 1 - row)}:
+                    a, b = position
+                    if rows[a][b] is None:
+                        partial[position] = known
     legend = (' <span class="hodge-key">* Nontrivial <i>G</i>-constituents. See decompositions below.</span>'
-              if marked else '')
+              if marked or partial else '')
     cells = []
     decompositions = []
     for row_index, row in enumerate(rows):
@@ -42,12 +57,14 @@ def table(r):
         for column_index, value in enumerate(row):
             coordinates = f'i={row_index-column_index}, j={row_index+column_index}'
             displayed = fmt(value) if value is not None else '?'
-            constituents = marked.get((row_index, column_index))
+            position = row_index, column_index
+            constituents = marked.get(position) or partial.get(position)
             if constituents:
                 displayed += '<sup class="hodge-marker">*</sup>'
                 bidegree = f'({row_index-column_index}, {row_index+column_index})'
+                qualifier = ' <span class="muted">(known summands)</span>' if position in partial else ''
                 decompositions.append(
-                    f'<li><strong>{bidegree}</strong> <span>{cell_module(constituents)}</span></li>'
+                    f'<li><strong>{bidegree}</strong> <span>{cell_module(constituents)}</span>{qualifier}</li>'
                 )
             level = min(value or 0,60)/60
             cells.append(f'<td style="--level:{level}" title="{coordinates}">{displayed}</td>')
