@@ -348,6 +348,59 @@ Thus the nontrivial part at the midpoint is
 $S^{\oplus131}\oplus A^{\oplus52}\oplus L(2,4,6,3)$.
 Only its trivial multiplicity remains open.
 
+The weight $(2,4,6,3)$ is the third fundamental weight $\omega_3$.
+There is a natural realization
+\[
+\Lambda^2 S \cong A\oplus L(\omega_3).
+\]
+Indeed, $S=L(\omega_4)$ has the invariant quadratic form on the
+traceless Albert algebra, so its exterior square is $\mathfrak{so}(S)$
+and contains the image of $\mathfrak f_4$. If $v$ is a highest-weight
+vector of $S$, then $v\wedge f_4v$ generates the summand of highest
+weight $2\omega_4-\alpha_4=\omega_3$. The dimensions $52$ and $273$
+sum to $\binom{26}{2}$.
+
+The symplectic $\mathfrak{sl}_2$ acts separately on each fixed-$i$
+chain, with Cartan weight $j-24$. If $m_{i,j}$ is the multiplicity
+of $L(\omega_3)$, the number of irreducible Lefschetz strings
+starting at $j\le24$ is $m_{i,j}-m_{i,j-2}$, with an out-of-range
+multiplicity interpreted as zero. Such strings run from $j$ to $48-j$
+in steps of two. At $i=16$, the vanishing at $j=22$ and the single
+copy at $j=24$ give a one-dimensional Lefschetz string supported
+only at the midpoint.
+
+At $(16,22)$ and $(16,26)$ the little adjoint has multiplicity
+$113$, from $3{,}399-1{,}113-2{,}173$. This completes the nontrivial
+part of the fixed-$i=16$ chain. Write $V_d$ for the irreducible
+Lefschetz $\mathfrak{sl}_2$-module of highest weight $d$. The three
+multiplicity spaces along this chain are
+
+| $F_4$ module | Lefschetz multiplicity space |
+| --- | --- |
+| $S$ | $V_6^{\oplus18}\oplus V_4^{\oplus47}\oplus V_2^{\oplus48}\oplus V_0^{\oplus18}$ |
+| $A$ | $V_4^{\oplus8}\oplus V_2^{\oplus24}\oplus V_0^{\oplus20}$ |
+| $L(\omega_3)$ | $V_0$ |
+
+At $i=15$, the $273$ vanishes at $j=19$ and $j=21$, by outgoing
+ranks $22$ and $276$. At $j=23$ its multiplicity is four, from
+$1{,}163-328-831$. The full multiplicity space on this chain is
+therefore $V_1^{\oplus4}$, supported at $j=23,25$. Along with the
+midpoint at $i=16$, these strings account for nine copies of the
+$273$. The five other candidates at $(15,23)$ beyond the little
+adjoint, adjoint, and $273$ vanish. Their weights and outgoing
+ranks are $(4,6,8,4)$ with rank $2$, $(3,6,9,5)$ with rank $2$,
+$(3,6,8,4)$ with rank $10$, $(3,5,7,4)$ with rank $79$, and
+$(2,4,6,4)$ with rank $546$.
+
+At $(15,19)$ and $(15,29)$ the nontrivial part is
+$S^{\oplus88}\oplus A^{\oplus9}$. The little-adjoint multiplicity is
+$1{,}959-609-1{,}262$ and the adjoint multiplicity is $275-112-154$.
+Compared with $(15,17)$, this adds $60$ little-adjoint strings and
+nine adjoint strings of type $V_5$, supported at $j=19,21,23,25,27,29$
+for $i=15$. The trivial multiplicity at $(15,19)$ is open.
+At $(13,17)$ the $273$ vanishes by outgoing rank $171$ and incoming
+rank $23$.
+
 The targeted replay uses the Euler calculation in negative Hochschild
 degrees to get the exact incoming rank. It reconstructs only the
 required outgoing BGG operators, choosing Bruhat diamonds with smaller
@@ -379,6 +432,16 @@ sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-v
   19,3,2,3,4,2 18,3,3,5,7,4 20,4,2,3,4,2 20,4,1,2,3,2 16,1,0,0,0,0
 ~~~
 
+For the new Lefschetz strings, replay these weights in table coordinates.
+
+~~~sh
+sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-vectors \
+  17,2,2,4,6,3 18,3,2,4,6,3 19,4,2,4,6,3 19,3,1,2,3,2 17,2,2,3,4,2 \
+  17,2,1,2,3,2 15,2,2,4,6,3
+sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-vectors \
+  19,4,4,6,8,4 19,4,3,6,9,5 19,4,3,6,8,4 19,4,3,5,7,4 19,4,2,4,6,4
+~~~
+
 The saved rank receipt is distinct from a fresh numerical replay.
 
 ## Affine Springer lower bounds
@@ -399,6 +462,10 @@ partial.
 
 - [Hemelsoet–Voorhaar, §§2.1 and 2.3](https://arxiv.org/abs/2104.05113),
   for the comparison, Lefschetz symmetry and the coefficient modules.
+- [Lachowska–Qi, Theorem 4.3 and Corollary 4.4](https://users.math.yale.edu/~yq64/sl3center.pdf#page=34),
+  for the Lefschetz \(\mathfrak{sl}_2\) action.
+- [Slansky, Tables 44 and 45](https://web2.ph.utexas.edu/~vadim/Classes/2004f/Slansky.pdf#page=107),
+  for the fundamental \(F_4\) dimensions and the tensor square of the 26.
 - [Pinned D4 table](https://github.com/RikVoorhaar/bgg-cohomology/blob/685452dddd7665b171b0f4274f4fac01b9294df0/computations/tables/D4-s0-%5B%5D.tex).
 - [Bezrukavnikov–Boixeda Alvarez–Shan–Vasserot](https://arxiv.org/abs/2205.05951)
   and [Hemelsoet–Kivinen–Lachowska, Theorem 1.2 and §3](https://arxiv.org/html/2205.09700v3),

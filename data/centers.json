@@ -4952,7 +4952,7 @@
       "invariant_dimension_lower_bound": 28561,
       "assumptions": "Odd root order \u2113 > h, coprime to the determinant of the Cartan matrix, h and h+1, for the combined Hodge and affine Springer claims.",
       "local_verification": "92 of 325 exact entries. Weyl length counts and BGG calculations with Lefschetz symmetry. The invariant-dimension lower bound uses affine Springer theory.",
-      "dimension_lower_bound": 63544,
+      "dimension_lower_bound": 87880,
       "nontrivial_cells": [
         {
           "row": 16,

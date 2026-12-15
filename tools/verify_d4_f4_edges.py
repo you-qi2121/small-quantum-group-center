@@ -492,9 +492,15 @@ def f4_candidates(row, column):
 
 def verify_f4_weight_ranks(cells):
     saved = json.loads(BGG_RECEIPT.with_name('f4-weight-ranks.json').read_text(encoding='utf-8'))
-    computed = {(cell['row'],cell['column']): cell['constituents'] for cell in cells}
+    computed = {
+        (cell['row'], cell['column']): {
+            tuple(rep['weight']): rep['multiplicity'] for rep in cell['constituents']
+        }
+        for cell in cells
+    }
     checked = set()
     lower = {}
+    upper = {}
     for record in saved:
         row,column = record['row'],record['column']
         assert 0 < column <= row and row+column <= 24
@@ -524,6 +530,7 @@ def verify_f4_weight_ranks(cells):
                 if item['method'] == 'chain dimensions':
                     assert min(middle-incoming,following) == 0
                 weights[weight] = item['upper']
+                upper[row, column, weight] = item['upper']
             if any(weight):
                 # Along a fixed-i Lefschetz chain, injection gives the same
                 # lower bound as far as the middle, and reflection gives the rest.
@@ -532,9 +539,14 @@ def verify_f4_weight_ranks(cells):
                     lower[key] = max(lower.get(key,0),item['lower'])
         if record['complete']:
             assert weights.keys() == f4_candidates(row,column)
-            assert {weight:value for weight,value in weights.items() if value} == {
-                tuple(rep['weight']):rep['multiplicity'] for rep in computed[row,column]
-            }
+            assert {weight:value for weight,value in weights.items() if value} == computed[row,column]
+    for (row, column, weight), bound in lower.items():
+        key = row, column, weight
+        if key in upper:
+            assert bound <= upper[key], (key, bound, upper[key])
+        if (row, column) in computed:
+            exact = computed[row, column].get(weight, 0)
+            assert bound <= exact, (key, bound, exact)
     return sum(value*representation_dimension('F4',weight)
                for (_,_,weight),value in lower.items())
 
