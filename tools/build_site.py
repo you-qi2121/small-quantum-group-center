@@ -59,9 +59,7 @@ def table(r):
     for a, row in enumerate(rows):
         cells.append(f'<tr><th scope="row">{a}</th>')
         for b, value in enumerate(row):
-            manuscript_degree = f'({a}, {b})'
-            cohomology_degree = f'({a-b}, {a+b})'
-            coordinates = f'(a, b) = {manuscript_degree} · (i, j) = {cohomology_degree}'
+            coordinates = f'({a}, {b})'
             displayed = fmt(value) if value is not None else '?'
             position = a, b
             constituents = marked.get(position) or partial.get(position)
@@ -75,9 +73,9 @@ def table(r):
                     decompositions[key] = (number, cell_module(constituents), [])
                 number, _, degrees = decompositions[key]
                 note_id = f"{r['id']}-module-{number}"
-                degrees.append(f'<span>{manuscript_degree} ↔ {cohomology_degree}</span>')
+                degrees.append(f'<span>{coordinates}</span>')
                 displayed += (f'<sup class="hodge-marker"><a href="#{note_id}" '
-                              f'aria-label="G-module note {number} for {coordinates}">{number}</a></sup>')
+                              f'aria-label="G-module note {number} for cell {coordinates}">{number}</a></sup>')
             level = min(value or 0,60)/60
             cells.append(f'<td style="--level:{level}" title="{coordinates}">{displayed}</td>')
         cells.extend(['<td class="empty"></td>']*(width-len(row)))
@@ -95,13 +93,11 @@ def table(r):
             )
         notes = (
             '<div class="cell-decompositions"><h3><i>G</i>-module decompositions</h3>'
-            '<p class="muted">Cell coordinates are shown as (<i>a</i>, <i>b</i>) ↔ (<i>i</i>, <i>j</i>). '
+            '<p class="muted">'
             'Highest weights use simple-root coordinates. Known summands give lower bounds on multiplicities.</p>'
             f'<ol>{"".join(items)}</ol></div>'
         )
-    return (f'<div class="table-scroll"><table class="hodge"><caption>Bigraded dimensions in manuscript coordinates '
-            f'(<i>a</i>, <i>b</i>) · rows <i>a</i> = (<i>i</i> + <i>j</i>)/2, '
-            f'columns <i>b</i> = (<i>j</i> − <i>i</i>)/2{legend}</caption>'
+    return (f'<div class="table-scroll"><table class="hodge"><caption>Bigraded dimensions{legend}</caption>'
             f'<thead><tr><th scope="col"><i>a</i> / <i>b</i></th>{headers}</tr></thead>'
             f'<tbody>{"".join(cells)}</tbody></table></div>{notes}')
 def representation(r):
@@ -179,7 +175,16 @@ def refs():return '''<section class="references" id="references"><h2>Bibliograph
 <a href="https://arxiv.org/abs/1912.08783">Lachowska–Qi <span>Derived center and the g-action ↗</span></a>
 <a id="ref-hv-center" href="https://arxiv.org/abs/2104.05113">Hemelsoet–Voorhaar <span>BGG computations and Hochschild cohomology ↗</span></a>
 <a href="https://arxiv.org/abs/2205.09700">Hemelsoet–Kivinen–Lachowska <span>Affine Springer fibers and invariant centers ↗</span></a></section>'''
+grading_note = (
+    '<p class="notice"><strong>Bigrading.</strong> The indices (<i>i</i>, <i>j</i>) denote the degrees in '
+    '<span class="math">H<sup>i</sup>(X, ∧<sup>j</sup>T<sub>X</sub>)<sub>−i−j</sub></span>, '
+    'where X is the cotangent bundle of the relevant flag variety. '
+    'The tables use row <i>a</i> = (<i>i</i> + <i>j</i>)/2 and column <i>b</i> = (<i>j</i> − <i>i</i>)/2 '
+    'as in <a href="https://arxiv.org/html/2612.22500v1#S1">equation (1.1) of the manuscript</a>.</p>'
+)
+
 def shell(file,title,desc,body):
+    body = body.replace('</section>', '</section>' + grading_note, 1)
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'><span>{n}</span>{name}</a>' for f,n,name in NAV)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc,quote=True)}"><title>{esc(title)} · Small Quantum Group Center Atlas</title><link rel="stylesheet" href="assets/style.css?v=numbered-cells"><script src="assets/app.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><img class="brand-logo" src="assets/atlas-logo.jpeg" width="80" height="80" alt="Small Quantum Group Center Atlas logo"><span>SMALL QUANTUM GROUP<br><b>CENTER ATLAS</b></span></a><span class="header-note">A computational research database</span><a class="repo" href="https://github.com/you-qi2121/small-quantum-group-center">Code &amp; data ↗</a></header>
