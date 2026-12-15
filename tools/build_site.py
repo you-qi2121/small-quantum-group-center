@@ -52,40 +52,58 @@ def table(r):
                        for weight, multiplicity in sorted(known.items())]
             for position, known in partial.items()
         }
-    legend = (' <span class="hodge-key">* Nontrivial <i>G</i>-constituents. See decompositions below.</span>'
+    legend = (' <span class="hodge-key">Numbered superscripts link to the <i>G</i>-module notes below.</span>'
               if marked or partial else '')
     cells = []
-    decompositions = []
-    for row_index, row in enumerate(rows):
-        cells.append(f'<tr><th scope="row">{2*row_index}</th>')
-        for column_index, value in enumerate(row):
-            coordinates = f'i={row_index-column_index}, j={row_index+column_index}'
+    decompositions = {}
+    for a, row in enumerate(rows):
+        cells.append(f'<tr><th scope="row">{a}</th>')
+        for b, value in enumerate(row):
+            manuscript_degree = f'({a}, {b})'
+            cohomology_degree = f'({a-b}, {a+b})'
+            coordinates = f'(a, b) = {manuscript_degree} · (i, j) = {cohomology_degree}'
             displayed = fmt(value) if value is not None else '?'
-            position = row_index, column_index
+            position = a, b
             constituents = marked.get(position) or partial.get(position)
             if constituents:
-                displayed += '<sup class="hodge-marker">*</sup>'
-                bidegree = f'({row_index-column_index}, {row_index+column_index})'
-                qualifier = ' <span class="muted">(known summands)</span>' if position in partial else ''
-                decompositions.append(
-                    f'<li><strong>{bidegree}</strong> <span>{cell_module(constituents)}</span>{qualifier}</li>'
-                )
+                incomplete = position in partial
+                signature = tuple(sorted((tuple(rep['weight']), rep['multiplicity'])
+                                         for rep in constituents))
+                key = incomplete, signature
+                if key not in decompositions:
+                    number = len(decompositions) + 1
+                    decompositions[key] = (number, cell_module(constituents), [])
+                number, _, degrees = decompositions[key]
+                note_id = f"{r['id']}-module-{number}"
+                degrees.append(f'<span>{manuscript_degree} ↔ {cohomology_degree}</span>')
+                displayed += (f'<sup class="hodge-marker"><a href="#{note_id}" '
+                              f'aria-label="G-module note {number} for {coordinates}">{number}</a></sup>')
             level = min(value or 0,60)/60
             cells.append(f'<td style="--level:{level}" title="{coordinates}">{displayed}</td>')
         cells.extend(['<td class="empty"></td>']*(width-len(row)))
         cells.append('</tr>')
-    headers = ''.join(f'<th scope="col">{2*j}</th>' for j in range(width))
+    headers = ''.join(f'<th scope="col">{b}</th>' for b in range(width))
     notes = ''
     if decompositions:
+        items = []
+        for (incomplete, _), (number, formula, degrees) in decompositions.items():
+            note_id = f"{r['id']}-module-{number}"
+            qualifier = ' <span class="muted">(known summands)</span>' if incomplete else ''
+            items.append(
+                f'<li id="{note_id}" tabindex="-1"><div>{formula}{qualifier}'
+                f'<div class="decomposition-degrees muted">{"".join(degrees)}</div></div></li>'
+            )
         notes = (
-            '<div class="cell-decompositions"><h3><i>G</i>-module decompositions of starred entries</h3>'
-            '<p class="muted">Entries are listed by bidegree (<i>i</i>, <i>j</i>). '
-            'Highest weights in <i>L</i>(a,b,…) use simple-root coordinates.</p>'
-            f"<ul>{''.join(decompositions)}</ul></div>"
+            '<div class="cell-decompositions"><h3><i>G</i>-module decompositions</h3>'
+            '<p class="muted">Cell coordinates are shown as (<i>a</i>, <i>b</i>) ↔ (<i>i</i>, <i>j</i>). '
+            'Highest weights use simple-root coordinates. Known summands give lower bounds on multiplicities.</p>'
+            f'<ol>{"".join(items)}</ol></div>'
         )
-    return (f'<div class="table-scroll"><table class="hodge"><caption>Bigraded dimensions · rows i+j, '
-            f'columns j−i{legend}</caption><thead><tr><th scope="col">i+j / j−i</th>{headers}</tr></thead>'
-            f"<tbody>{''.join(cells)}</tbody></table></div>{notes}")
+    return (f'<div class="table-scroll"><table class="hodge"><caption>Bigraded dimensions in manuscript coordinates '
+            f'(<i>a</i>, <i>b</i>) · rows <i>a</i> = (<i>i</i> + <i>j</i>)/2, '
+            f'columns <i>b</i> = (<i>j</i> − <i>i</i>)/2{legend}</caption>'
+            f'<thead><tr><th scope="col"><i>a</i> / <i>b</i></th>{headers}</tr></thead>'
+            f'<tbody>{"".join(cells)}</tbody></table></div>{notes}')
 def representation(r):
     def clean(s):
         return s.replace('\\mathbb{C}','ℂ').replace('\\left(','(').replace('\\right)',')').replace('\\alpha','α').replace('\\,',' ').replace('_{','').replace('}','')
@@ -163,7 +181,7 @@ def refs():return '''<section class="references" id="references"><h2>Bibliograph
 <a href="https://arxiv.org/abs/2205.09700">Hemelsoet–Kivinen–Lachowska <span>Affine Springer fibers and invariant centers ↗</span></a></section>'''
 def shell(file,title,desc,body):
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'><span>{n}</span>{name}</a>' for f,n,name in NAV)
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc,quote=True)}"><title>{esc(title)} · Small Quantum Group Center Atlas</title><link rel="stylesheet" href="assets/style.css?v=starred-cells"><script src="assets/app.js" defer></script></head>
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{esc(desc,quote=True)}"><title>{esc(title)} · Small Quantum Group Center Atlas</title><link rel="stylesheet" href="assets/style.css?v=numbered-cells"><script src="assets/app.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><img class="brand-logo" src="assets/atlas-logo.jpeg" width="80" height="80" alt="Small Quantum Group Center Atlas logo"><span>SMALL QUANTUM GROUP<br><b>CENTER ATLAS</b></span></a><span class="header-note">A computational research database</span><a class="repo" href="https://github.com/you-qi2121/small-quantum-group-center">Code &amp; data ↗</a></header>
 <div class="layout"><aside><nav aria-label="Main navigation">{nav}</nav><div class="aside-note"><span class="dot"></span> Research snapshot<br><strong>{snapshot_date}</strong><p>Repository data and code.<br>Explicit verification scope.</p></div></aside><main id="main">{body}</main></div>
 <footer><span>Small Quantum Group Center Atlas<br>Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi using Codex.</span><span><a href="references.html">References &amp; methods</a> · <a href="index.html#acknowledgments">Acknowledgments</a> · <a href="PROVENANCE.md">Attribution</a> · <a href="data/README.md">Data conventions</a> · <a href="README.md">Reproduction guide</a></span></footer></body></html>'''

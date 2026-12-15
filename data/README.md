@@ -3,7 +3,9 @@
 `centers.json` is the canonical catalog. SQLite and CSV are generated exports.
 Every row identifies a block, not the entire center of the whole quantum group.
 Type A rank is m-1. Parabolic subset J uses the source's simple-root numbering.
-Table row r has i+j=2r; column c has j-i=2c, hence (i,j)=(r-c,r+c).
+Table row r and column c are the manuscript coordinates (a,b)=(r,c).
+The cohomology degrees are (i,j)=(a-b,a+b). The atlas uses numbered
+superscripts to link cells with known nontrivial constituents to their notes.
 The internal fiber degree is -i-j. Null denotes an unknown entry or total.
 Missing cells outside the triangular table are not extra computed entries.
 Highest weights in the upstream tables are expressed in simple-root coordinates;
