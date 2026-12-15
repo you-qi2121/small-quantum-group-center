@@ -38,16 +38,20 @@ def table(r):
         receipts = json.loads((ROOT/'data/verification/d4-f4/f4-weight-ranks.json').read_text(encoding='utf-8'))
         for receipt in receipts:
             row, column = receipt['row'], receipt['column']
-            known = [
-                {'weight': item['weight'], 'multiplicity': item['upper']}
-                for item in receipt['weights']
-                if any(item['weight']) and item['lower'] == item.get('upper', 0) > 0
-            ]
-            if known:
-                for position in {(row, column), (width - 1 - column, width - 1 - row)}:
-                    a, b = position
-                    if rows[a][b] is None:
-                        partial[position] = known
+            for a in range(row, width - column):
+                b = a - row + column
+                if rows[a][b] is not None:
+                    continue
+                for item in receipt['weights']:
+                    if any(item['weight']) and item['lower'] > 0:
+                        weight = tuple(item['weight'])
+                        known = partial.setdefault((a, b), {})
+                        known[weight] = max(known.get(weight, 0), item['lower'])
+        partial = {
+            position: [{'weight': weight, 'multiplicity': multiplicity}
+                       for weight, multiplicity in sorted(known.items())]
+            for position, known in partial.items()
+        }
     legend = (' <span class="hodge-key">* Nontrivial <i>G</i>-constituents. See decompositions below.</span>'
               if marked or partial else '')
     cells = []

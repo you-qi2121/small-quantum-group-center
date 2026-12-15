@@ -450,6 +450,8 @@ def f4_chain_dimensions(row, column, weight):
     shifted = tuple(a+b for a,b in zip(weight,rho))
     exterior = f4_exterior_characters()
     i, j = row-column, row+column
+    factors = [(f4_horizontal_character(column, h), exterior[j-h])
+               for h in range(column+1)]
     dimensions = [0]*(i+2)
     for element,degree in lengths.items():
         if degree > i+1:
@@ -457,10 +459,13 @@ def f4_chain_dimensions(row, column, weight):
         coordinates = [sum(element[b][a]*shifted[b] for b in range(4))-rho[a]
                        for a in range(4)]
         number = sum(a*256**u for u,a in enumerate(coordinates))
-        for h in range(column+1):
-            vertical = exterior[j-h]
-            dimensions[degree] += sum(count*vertical[shift-number]
-                                      for shift,count in f4_horizontal_character(column,h).items())
+        for horizontal, vertical in factors:
+            if len(horizontal) <= len(vertical):
+                dimensions[degree] += sum(count * vertical[shift-number]
+                                          for shift, count in horizontal.items())
+            else:
+                dimensions[degree] += sum(count * horizontal[shift+number]
+                                          for shift, count in vertical.items())
     return dimensions
 
 
@@ -523,10 +528,15 @@ def verify_f4_weight_ranks(cells):
             else:
                 assert 0 <= outgoing <= min(middle-incoming,following)
                 assert item['lower'] == item['upper'] == middle-incoming-outgoing
-                modular_methods = ('surjective modulo 127', 'surjective modulo 1000003')
+                modular_methods = ('surjective modulo 127', 'surjective modulo 1000003',
+                                   'submatrix ranks modulo 1000003')
                 assert item['method'] in ('integer', 'chain dimensions', *modular_methods)
                 if item['method'] in modular_methods:
                     assert outgoing == min(middle-incoming,following)
+                if item['method'] == 'submatrix ranks modulo 1000003':
+                    rows, columns, intersection = item['submatrix_ranks']
+                    assert 0 <= intersection <= min(rows, columns)
+                    assert rows + columns - intersection == outgoing
                 if item['method'] == 'chain dimensions':
                     assert min(middle-incoming,following) == 0
                 weights[weight] = item['upper']

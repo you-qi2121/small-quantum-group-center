@@ -4549,7 +4549,7 @@
       "block": "Principal",
       "parabolic_subset": [],
       "dimension": null,
-      "known_dimension_subtotal": 19297,
+      "known_dimension_subtotal": 21391,
       "invariant_dimension": null,
       "g_action": "Nontrivial",
       "status": "Partial computation",
@@ -4708,7 +4708,7 @@
         ],
         [
           80,
-          null,
+          1047,
           null,
           null,
           null,
@@ -4888,7 +4888,7 @@
           360,
           650,
           932,
-          null,
+          1047,
           null,
           null,
           null,
@@ -4935,12 +4935,12 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 5985,
+          "multiplicity": 6415,
           "dimension": 1
         },
         {
           "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+3\\alpha_{3}+2\\alpha_{4}\\right)",
-          "multiplicity": 428,
+          "multiplicity": 492,
           "dimension": 26
         },
         {
@@ -4951,9 +4951,35 @@
       ],
       "invariant_dimension_lower_bound": 28561,
       "assumptions": "Odd root order \u2113 > h, coprime to the determinant of the Cartan matrix, h and h+1, for the combined Hodge and affine Springer claims.",
-      "local_verification": "92 of 325 exact entries. Weyl length counts and BGG calculations with Lefschetz symmetry. The invariant-dimension lower bound uses affine Springer theory.",
-      "dimension_lower_bound": 87880,
+      "local_verification": "94 of 325 exact entries. Weyl length counts and BGG calculations with Lefschetz symmetry. The invariant-dimension lower bound uses affine Springer theory.",
+      "dimension_lower_bound": 96980,
       "nontrivial_cells": [
+        {
+          "row": 15,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 215,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "multiplicity": 32,
+              "dimension": 26
+            }
+          ]
+        },
         {
           "row": 16,
           "column": 1,
@@ -5468,6 +5494,32 @@
                 2
               ],
               "multiplicity": 28,
+              "dimension": 26
+            }
+          ]
+        },
+        {
+          "row": 23,
+          "column": 9,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 215,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "multiplicity": 32,
               "dimension": 26
             }
           ]

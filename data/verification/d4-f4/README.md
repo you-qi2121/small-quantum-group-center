@@ -401,6 +401,90 @@ for $i=15$. The trivial multiplicity at $(15,19)$ is open.
 At $(13,17)$ the $273$ vanishes by outgoing rank $171$ and incoming
 rank $23$.
 
+At $(15,21)$ the remaining higher candidate $L(2,4,6,4)$
+vanishes by outgoing rank $173$ and incoming rank $41$. Thus the
+only possible nontrivial summands at $(15,21)$ and $(15,27)$ are
+the little adjoint and adjoint.
+
+At $(14,20)$ the candidates $L(3,6,8,4)$ and $L(3,5,7,4)$ vanish
+by outgoing ranks $27$ and $88$. Together with the earlier vanishing
+of $L(3,6,9,5)$, this excludes all candidates above dimension $324$
+at this cell and, by Lefschetz, at $j\le20$ and $j\ge28$ for $i=14$.
+
+The following outgoing ranks exhaust the available ranks for the
+indicated weights.
+
+| Bidegree | Highest weights in simple-root coordinates | Outgoing ranks in the same order |
+| --- | --- | --- |
+| $(14,22)$ | $(4,7,10,6)$, $(4,7,10,5)$, $(4,6,8,4)$, $(3,6,9,6)$, $(3,6,9,5)$ | $1,2,29,15,50$ |
+| $(14,24)$ | $(4,7,10,6)$, $(4,7,10,5)$, $(3,6,9,6)$, $(4,6,8,4)$, $(3,6,9,5)$, $(3,6,8,4)$ | $3,5,38,69,94,268$ |
+
+The midpoint vanishing excludes its six weights from the
+entire fixed-$i=14$ chain.
+
+The next lower chain has these exact vanishing checks.
+
+| Bidegree | Highest weights in simple-root coordinates | Outgoing ranks in the same order |
+| --- | --- | --- |
+| $(13,17)$ | $(2,4,6,4)$ | $60$ |
+| $(13,19)$ | $(4,6,8,4)$, $(3,6,9,6)$, $(3,6,9,5)$, $(3,6,8,4)$ | $2,3,13,106$ |
+| $(13,21)$ | $(4,8,11,6)$, $(4,7,10,6)$, $(4,7,10,5)$ | $3,5,29$ |
+| $(13,23)$ | $(4,8,11,6)$ | $14$ |
+
+The $324$ and $273$ vanish at $(13,17)$, leaving the adjoint and
+little adjoint as its only possible nontrivial summands.
+Here $j=23,25$ are the two central degrees. The vanishing of the
+$19{,}278$-dimensional $L(4,8,11,6)$ at $(13,23)$ excludes it
+from the entire $i=13$ chain by Lefschetz.
+
+At $(12,14)$ the little adjoint has multiplicity $18$, from
+$179-34-127$. The only remaining multiplicity at this cell and its
+reflection $(12,34)$ is the trivial one. The $i=12$ diagonal
+has trivial $F_4$ action, so the $18$ little-adjoint copies at
+$j=14$ start exactly $18$ Lefschetz strings of type $V_{10}$.
+They contribute $18$ copies at each of $j=14,16,\ldots,34$.
+At $(11,13)$ the little adjoint has multiplicity $8$, from
+$200-35-157$. These give eight strings of type $V_{11}$, with
+eight copies at each of $j=13,15,\ldots,35$ for $i=11$.
+The trivial multiplicity at $(11,13)$ and its reflection $(11,35)$
+is open.
+
+The cells $(14,16)$ and $(14,32)$ are fully determined:
+\[
+Z_{14,16}\cong Z_{14,32}\cong\mathbb C^{215}\oplus S^{\oplus32}.
+\]
+Their common dimension is $1{,}047$. The trivial term has middle
+dimension $5{,}392$, incoming rank $1{,}936$, and outgoing rational
+rank $3{,}241$. A second computation used the projection of the
+incoming image onto the last unresolved $32$-dimensional source
+summand. That projection has rank $29$, so the outgoing image is
+spanned by the other source summands and a $3$-dimensional
+complement. The matrix on that smaller domain gives the same rank.
+
+The $273$-dimensional $L(2,4,6,3)$ vanishes at $(14,20)$ and
+$(14,28)$. Its middle term has dimension $1{,}578$ and its incoming
+rank is $356$, so its outgoing rank is at most $1{,}222$. For the
+outgoing matrix $D$ over $\mathbb F_{1000003}$, omit the rows
+in the targets of the unassembled blocks to obtain $I$, and omit
+the columns in their sources to obtain $J$. The three ranks are
+\[
+ \operatorname{rank}D_{I,*}=1{,}207,\qquad
+ \operatorname{rank}D_{*,J}=1{,}220,\qquad
+ \operatorname{rank}D_{I,J}=1{,}205.
+\]
+The image of $D_{*,J}$ meets the kernel of projection to $I$ in
+dimension $1{,}220-1{,}205$. Thus the full modular rank is at least
+$1{,}207+1{,}220-1{,}205=1{,}222$, and the rational rank is exactly
+$1{,}222$. This also excludes the $273$ at $j\le 20$ and $j\ge 28$
+for $i=14$. The same cells $(14,20)$ and $(14,28)$ also have zero
+multiplicity of the $324$-dimensional $L(2,4,6,4)$, from
+$876-169-707=0$. Thus the nontrivial constituents there can only
+be the little adjoint and adjoint.
+
+At $(13,23)$ the $10{,}829$-dimensional $L(4,7,10,6)$ vanishes
+by outgoing rank $47$ and incoming rank $8$. Lefschetz excludes
+this weight from the entire $i=13$ chain.
+
 The targeted replay uses the Euler calculation in negative Hochschild
 degrees to get the exact incoming rank. It reconstructs only the
 required outgoing BGG operators, choosing Bruhat diamonds with smaller
@@ -423,7 +507,10 @@ weight to replay just that weight. The optional `--fast-pbw` flag
 computes the same maps using cached exact PBW normal ordering and checks
 that the remainder in each Bruhat-diamond division is zero. The
 `--weight-vectors` flag evaluates those maps on sparse weight vectors,
-reusing the symmetric and exterior factor actions.
+reusing the symmetric and exterior factor actions. The optional
+`--partition-plan` flag uses Kostant partition counts to estimate
+the size of the PBW products when selecting Bruhat diamonds.
+This flag uses the same exact division as `--fast-pbw`.
 
 ~~~sh
 sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-vectors \
@@ -441,6 +528,46 @@ sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-v
 sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-vectors \
   19,4,4,6,8,4 19,4,3,6,9,5 19,4,3,6,8,4 19,4,3,5,7,4 19,4,2,4,6,4
 ~~~
+
+For the $i=14$ and $i=15$ exclusions, run
+
+~~~sh
+sage -python data/verification/d4-f4/replay_f4_targeted.py --fast-pbw --weight-vectors \
+  18,3,2,4,6,4 17,3,3,6,8,4 17,3,3,5,7,4 \
+  18,4,4,7,10,6 18,4,4,7,10,5 18,4,4,6,8,4 18,4,3,6,9,6 18,4,3,6,9,5 \
+  19,5,4,7,10,6 19,5,4,7,10,5 19,5,3,6,9,6 19,5,4,6,8,4 19,5,3,6,9,5 19,5,3,6,8,4
+~~~
+
+For the $i=13$ exclusions, run
+
+~~~sh
+sage -python data/verification/d4-f4/replay_f4_targeted.py --partition-plan --weight-vectors \
+  15,2,2,4,6,4 16,3,4,6,8,4 16,3,3,6,9,6 16,3,3,6,9,5 16,3,3,6,8,4 \
+  17,4,4,8,11,6 17,4,4,7,10,6 17,4,4,7,10,5 18,5,4,8,11,6
+~~~
+
+To replay the little-adjoint multiplicities at $(11,13)$ and $(12,14)$, run
+
+~~~sh
+sage -python data/verification/d4-f4/replay_f4_targeted.py --partition-plan --weight-vectors 12,1,1,2,3,2 13,1,1,2,3,2
+~~~
+
+For the three exclusions and the trivial multiplicity at $(14,16)$,
+replay the entire outgoing differentials.
+
+~~~sh
+sage -python data/verification/d4-f4/replay_f4_targeted.py --partition-plan --weight-vectors \
+  17,3,2,4,6,3 17,3,2,4,6,4 18,5,4,7,10,6 15,1,0,0,0,0
+~~~
+
+At $(14,18)$, the adjoint $L(2,3,4,2)$ has multiplicity four.
+The middle BGG term has dimension $657$. The incoming rank is $220$
+and the outgoing matrix has rank $433$ over $\mathbb Q$. Reduction
+of the outgoing matrix modulo $1{,}000{,}003$ also has rank $433$.
+Lefschetz reflection gives multiplicity four at $(14,30)$, and
+injectivity gives at least four adjoint copies in every intervening
+even $j$. This adds $7\cdot4\cdot52=1{,}456$ to the lower bound
+for the dimension of the principal-block center.
 
 The saved rank receipt is distinct from a fresh numerical replay.
 

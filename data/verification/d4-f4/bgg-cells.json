@@ -2660,6 +2660,33 @@
       ]
     },
     {
+      "row": 15,
+      "column": 1,
+      "dimension": 1047,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 215,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "multiplicity": 32,
+          "dimension": 26
+        }
+      ]
+    },
+    {
       "row": 16,
       "column": 1,
       "dimension": 932,
