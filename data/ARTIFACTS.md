@@ -38,3 +38,10 @@ All 68 obligations are verified; the principal-block center is G-invariant
 and has dimension 4,782,969 under the stated premises. Publication checks the
 complete saved evidence. The full numerical replay is separate; see
 [reproduction instructions](../packages/sl8/README.md).
+
+## SL9–SL11 verification
+
+[Support calculation and BGG scripts](https://github.com/you-qi2121/small-quantum-group-center/tree/main/verification/sl9-sl11)
+cover the principal-block argument in sizes 9–11. The guide lists the
+inputs, expected outputs and commands for running the 79 new BGG checks
+independently of the publication workflow.

@@ -9,7 +9,7 @@ http://localhost:8000. The website needs no build step or external service.
 ## Pages
 
 0. Introduction: `index.html`
-1. Type A principal blocks (sl_m, m=2,...,8): `type-a.html`
+1. Type A principal blocks (records for m=2,…,8 and verification through m=11): `type-a.html`
 2. Type A singular blocks: `singular.html`
 3. Other Lie types: `other-types.html`
 4. References and computation methods: `references.html`
@@ -55,6 +55,15 @@ premises. The totals 16807 and 262144 additionally use the manuscript
 invariant-center formula. Full bigraded tables are not bundled.
 On Windows the runner disables only unavailable peak-memory telemetry;
 GitHub Actions runs the original verifier with native Linux resource telemetry.
+
+## SL9–SL11 verification
+
+Under the stated hypotheses, the G-action on each principal-block center
+is trivial. Flag and Grassmannian projections reduce the last possible
+nonzero weight in size eleven to 56 BGG checks in size five and 23 in
+size six. The [verification scripts and instructions](https://github.com/you-qi2121/small-quantum-group-center/tree/main/verification/sl9-sl11)
+list the earlier results used as inputs. Run the three Node.js scripts
+separately from the publication workflow.
 
 ## Data
 
