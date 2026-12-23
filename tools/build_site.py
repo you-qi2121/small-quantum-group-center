@@ -208,10 +208,14 @@ pages=[('type-a.html','01','Type A principal blocks','Principal-block records fo
 ('singular.html','02','Type A singular blocks','Centers indexed by parabolic stabilizers J.','Beyond the principal block.',[r for r in records if r['m'] and r['block']=='Singular'],'''<div class="notice">J lists simple reflections generating the stabilizer in the source convention. Equivalent blocks may appear under several subsets; these are source records, not a count of distinct block classes. Published projective-space computations extend beyond sl₅.</div>'''),
 ('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃, C₃, D₄ and F₄ have computed nontrivial G-constituents. The D₄ principal-block table is complete. The F₄ record includes exact Hodge and BGG entries, their Lefschetz reflections, and affine Springer lower bounds.</div>''')]
 for file,no,title,desc,sub,rows,note in pages:
-    body=f'<section class="page-heading"><p class="eyebrow">{no} / COMPUTED RECORDS</p><h1>{title}</h1><p class="lead">{sub}</p><p>{desc}</p></section>'+note
+    body=f'<section class="page-heading"><p class="eyebrow">{no} / COMPUTED RECORDS</p><h1>{title}</h1><p class="lead">{sub}</p><p>{desc}</p></section>'
+    if file != 'type-a.html':
+        body += note
     body+='<div class="filters"><label>Find a record<input id="search" type="search" placeholder="Search type, block, author, status…"></label><label>Evidence<select id="status"><option value="">All records</option>'+''.join(f'<option>{esc(s)}</option>' for s in sorted(set(r['status'] for r in rows)))+'</select></label><span id="count" aria-live="polite">'+str(len(rows))+' records</span></div>'
     body+='<div class="records">'+''.join(card(r) for r in rows)+'</div><p id="empty" hidden>No matching records. Try another type or clear the filters.</p>'
-    if file=='type-a.html':body+='''<section class="two-col"><div><p class="eyebrow">REPRODUCE</p><h2>One interface per size.</h2></div><div><pre><code>python -m packages.sl6 verify-flag --output run-sl6-flag
+    if file == 'type-a.html':
+        body += note
+        body += '''<section class="two-col"><div><p class="eyebrow">REPRODUCE</p><h2>One interface per size.</h2></div><div><pre><code>python -m packages.sl6 verify-flag --output run-sl6-flag
 python -m packages.sl7 verify-flag --output run-sl7-flag
 python -m packages.sl8 verify-certificate</code></pre><p>These commands replay the recovered flag-induction certificates in fresh output directories. The sl₈ command checks the saved completed certificate, its 68 case records, rank arithmetic, support receipt and source hashes. It does not rerun the full numerical computation. The sl₈ download includes the original verification source and case witnesses; the reproduction guide identifies the additional original matrix data. See the reproduction guide for mathematical premises and verification limits.</p><a href="https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/ARTIFACTS.md">Browse data, code and certificates ↗</a></div></section>'''
     (ROOT/file).write_text(shell(file,title,desc,body),encoding='utf-8')
