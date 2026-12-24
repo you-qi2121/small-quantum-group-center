@@ -1,0 +1,237 @@
+"""Integral BGG operators for B4 and exact cohomology by rational elimination."""
+from collections import Counter, defaultdict
+from functools import cache, lru_cache
+from math import gcd
+import hashlib
+import json
+import sys
+import verify_b4 as b
+import b4_differentials as d
+
+# Index elements by w(2 rho). Record a reduced word in application order.
+def reflect(i, x):
+    y = list(x)
+    if i == 3:
+        y[i] *= -1
+    else:
+        y[i], y[i+1] = y[i+1], y[i]
+    return tuple(y)
+
+def transform(word, x):
+    for i in word:
+        x = reflect(i, x)
+    return x
+
+words = {b.RHO2: ()}
+levels = [[b.RHO2]]
+for length in range(1, 17):
+    layer = []
+    for x in levels[-1]:
+        for i in range(4):
+            y = reflect(i, x)
+            if y not in words:
+                words[y] = words[x] + (i,)
+                layer.append(y)
+    levels.append(layer)
+assert {b.act(w, b.RHO2): l for w,l in b.signed_weyl()} == {w:len(v) for w,v in words.items()}
+
+parents = {}
+signs = {}
+for v,word in words.items():
+    # Subword criterion. Each diamond imposes one relation between edge signs.
+    subs = [transform(word[:i]+word[i+1:], b.RHO2) for i in range(len(word))]
+    parents[v] = sorted({u for u in subs if len(words[u]) == len(word)-1})
+    diamonds = defaultdict(list)
+    for u in parents[v]:
+        for x in parents[u]:
+            diamonds[x].append(u)
+    if word:
+        signs[parents[v][0],v] = 1
+    for _ in parents[v]:
+        for x,(u,t) in diamonds.items():
+            if (t,v) in signs:
+                u,t = t,u
+            if (u,v) in signs:
+                value = -signs[u,v]*signs[x,u]*signs[x,t]
+                assert signs.setdefault((t,v), value) == value
+    assert all((u,v) in signs for u in parents[v])
+
+@cache
+def dot(v, weight):
+    shifted = tuple(2*a+r for a,r in zip(b.euclidean(weight), b.RHO2))
+    return b.simple(tuple((a-r)//2 for a,r in zip(transform(words[v], shifted), b.RHO2)))
+
+@lru_cache(maxsize=60000)
+def ordered(last, word):
+    """PBW order, with the divisor on the right. XY = YX + [X,Y]."""
+    for k,(x,y) in enumerate(zip(word,word[1:])):
+        if x == y or y == last or (x != last and x < y):
+            continue
+        out = Counter()
+        for pair,c in [((y,x),1)] + [((z,),m) for z,m in d.lie(x,y)]:
+            for w,n in ordered(last, word[:k]+pair+word[k+2:]):
+                out[w] += c*n
+        return tuple((w,n) for w,n in out.items() if n)
+    return ((word,1),)
+
+@cache
+def operator(u,v,weight):
+    """Monic Verma inclusion on a Bruhat cover by exact PBW right division."""
+    assert u in parents[v]
+    i = words[v][-1]
+    f = d.SIMPLES[i]
+    t = reflect(i,v)
+    n = dot(t,weight)[i] - dot(v,weight)[i]
+    assert n > 0
+    if t == u:
+        return (((f,)*n,1),)
+    x = reflect(i,u)
+    m = dot(x,weight)[i] - dot(u,weight)[i]
+    assert x in parents[t] and m > 0
+    numerator = Counter()
+    for word,c in operator(x,t,weight):
+        for monomial,a in ordered(f, (f,)*n + word):
+            numerator[monomial] += a*c
+    out = []
+    for word,c in numerator.items():
+        if c:
+            assert word[-m:] == (f,)*m
+            out.append((word[:-m],c))
+    difference = tuple(a-z for a,z in zip(dot(u,weight),dot(v,weight)))
+    assert [(len(w),c) for w,c in out if len(w)>=sum(difference)] == [(sum(difference),1)]
+    return tuple(out)
+
+def blocks(row,col,weight,degree,ch):
+    spaces = {}
+    for v in levels[degree]:
+        wt = dot(v,weight)
+        size = ch[b.euclidean(wt)]
+        if size:
+            basis = d.basis(row,col,wt)
+            assert len(basis) == size
+            spaces[v] = basis
+    return spaces
+
+def matrix(source,target,weight):
+    indices = {(v,t):k for k,(v,t) in enumerate((v,t) for v in target for t in target[v])}
+    columns = []
+    for u,terms in source.items():
+        edges = [(v,signs[u,v],operator(u,v,weight)) for v in target if u in parents[v]]
+        for t in terms:
+            image = Counter()
+            for v,sign,op in edges:
+                for word,c in op:
+                    vector = {t:c*sign}
+                    for f in reversed(word):
+                        vector = d.apply(f,vector)
+                        if not vector:
+                            break
+                    for s,a in vector.items():
+                        image[indices[v,s]] += a
+            columns.append({k:c for k,c in image.items() if c})
+    return columns
+
+def rank(columns):
+    """Eliminate sparse columns over Q, cancelling content after each pivot."""
+    cols = [dict(c) for c in columns]
+    rows = defaultdict(set)
+    buckets = defaultdict(set)
+    for j,c in enumerate(cols):
+        if c:
+            buckets[len(c)].add(j)
+            for i in c:
+                rows[i].add(j)
+    result = 0
+    while buckets:
+        size = min(buckets)
+        if not buckets[size]:
+            del buckets[size]
+            continue
+        j = buckets[size].pop()
+        w = cols[j]
+        i = min(w,key=lambda k:(len(rows[k]),abs(w[k]),k))
+        for k in w:
+            rows[k].remove(j)
+        for l in tuple(rows[i]):
+            v = cols[l]
+            buckets[len(v)].remove(l)
+            g = gcd(v[i],w[i])
+            a, z = w[i]//g, v[i]//g
+            if a != 1:
+                v = {k:a*c for k,c in v.items()}
+            for k,c in w.items():
+                old = v.get(k,0)
+                new = old-z*c
+                if new:
+                    v[k] = new
+                    if not old:
+                        rows[k].add(l)
+                else:
+                    del v[k]
+                    rows[k].remove(l)
+            if v:
+                content = gcd(*v.values())
+                if content > 1:
+                    v = {k:c//content for k,c in v.items()}
+                buckets[len(v)].add(l)
+            cols[l] = v
+        cols[j] = None
+        result += 1
+    return result
+
+def certify(row,col,weight,ch):
+    degree = row-col
+    spaces = [blocks(row,col,weight,i,ch) for i in range(degree-1,degree+2)]
+    dims = [sum(map(len,s.values())) for s in spaces]
+    assert dims == b.chain_dimensions(ch,row,col,weight)
+    incoming,outgoing = [matrix(a,z,weight) for a,z in zip(spaces,spaces[1:])]
+    for vector in incoming:
+        composition = Counter()
+        for k,c in vector.items():
+            for j,a in outgoing[k].items():
+                composition[j] += c*a
+        assert not any(composition.values())
+    d.root_action.cache_clear()
+    ranks = list(map(rank,(incoming,outgoing)))
+    multiplicity = dims[1]-sum(ranks)
+    assert multiplicity >= 0
+    def digest(cols):
+        h = hashlib.sha256()
+        for v in cols:
+            h.update((repr(sorted(v.items()))+'\n').encode())
+        return h.hexdigest()
+    return dict(weight=list(weight),dimension=b.dimension(weight),chain_dimensions=dims,
+                ranks=ranks,multiplicity=multiplicity,matrix_sha256=list(map(digest,(incoming,outgoing))))
+
+def cell(row,col,partial=False):
+    ch = b.character(row,col)
+    weights = sorted({b.dominant(w)[0] for w in ch if b.dominant(w)[1]==row-col})
+    if partial:
+        weights.remove(b.ZERO)
+    records = [certify(row,col,w,ch) for w in weights]
+    dim = sum(r['multiplicity']*r['dimension'] for r in records)
+    print('B4',row,col,dim,[(r['weight'],r['ranks'],r['multiplicity']) for r in records],flush=True)
+    return dict(row=row,column=col,dimension=None if partial else dim,weights=records)
+
+
+FILE = b.RECEIPT.with_name('higher-bgg.json')
+
+def targets():
+    # (2,1) is an independent overlap with the low-degree verifier.
+    return ([(r,1,False) for r in range(2,16)] +
+            [(r,2,r<10) for r in range(4,15)])
+
+def verify():
+    saved = json.loads(FILE.read_text(encoding='utf-8'))
+    assert len(saved) == len(targets())
+    for entry,params in zip(saved,targets()):
+        assert cell(*params) == entry
+    print('PASS B4 higher BGG matrices, integral compositions and rational ranks.')
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--write']:
+        cells = [cell(*params) for params in targets()]
+        FILE.write_text(json.dumps(cells,indent=2)+'\n',encoding='utf-8',newline='\n')
+    else:
+        assert not sys.argv[1:]
+        verify()

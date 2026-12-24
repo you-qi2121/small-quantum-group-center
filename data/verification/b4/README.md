@@ -1,10 +1,13 @@
 # B4 principal block: computations and certificates
 
-The current atlas has **43 of 153 exact full cell dimensions**, with subtotal
-789. The [differential continuation](differential-certification.md) adds ten
-full cells to the original 33 edges, with complete rank certificates and an
-integer-composition check. [Combined computation](certified-computation.json).
-The full-center lower bound remains 4,243; 110 full cell dimensions remain unknown.
+The B₄ principal block has 77 exact cells out of 153, including the full first interior column. The full center has dimension at least 11,971, with at least 6,265 invariant and 5,706 nontrivial dimensions.
+The 77 exact cells have combined dimension 6,731. The remaining 76 totals are unknown.
+
+The [higher BGG computation](higher-bgg.md) adds 34 full entries to the
+[low-degree computation](differential-certification.md), including reflections.
+See the [combined results](certified-computation.json) and [rational ranks](higher-bgg.json).
+The catalog lists representations in the exact cells. The propagated bounds
+also include evidence in unresolved cells.
 
 ## Initial batch (preserved evidence)
 
@@ -20,7 +23,7 @@ python tools/verify_b4.py
 ```
 
 The [combined verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py) recomputes the
-[initial receipt](initial-computation.json), replays the differential continuation, and checks the current catalog entry.
+[initial receipt](initial-computation.json), replays both differential calculations, and checks the current catalog entry.
 It runs during atlas validation together with the subsequent differential replay. The initial batch below does not itself claim differential ranks or full interior cell dimensions.
 
 ## Conventions and mathematical inputs
@@ -125,7 +128,4 @@ The propagated nontrivial bounds give at least **55 copies of V** and
 Thus the full principal-block center has dimension **at least 4,243**.
 This is a lower bound, not a proposed full dimension.
 
-The current representation list in the catalog covers only the 43 exact cells.
-The additional constituents in unknown cells are stored separately in
-`propagated_multiplicity_bounds`; the webpage labels them as known summands.
-The full dimension and full invariant dimension remain null in the catalog.
+The [higher-degree calculation](higher-bgg.md) strengthens these initial bounds.

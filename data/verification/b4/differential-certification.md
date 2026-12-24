@@ -2,9 +2,7 @@
 
 This continuation adds ten exact full cell dimensions, including Lefschetz
 reflections, to the original 33 edge entries. All ten cells contain only
-trivial G-modules. The atlas now has **43 of 153 exact entries**, with exact-cell
-subtotal **789**. The full center dimension remains unknown, with the previous
-lower bound of 4,243 unchanged.
+trivial G-modules. This stage brought the atlas to 43 exact entries. See the [higher BGG computation](higher-bgg.md) for the subsequent results.
 
 | Atlas coordinates (a,b) | Sheaf coordinates (i,j) | Dimension | Reflected atlas cell |
 |---|---|---:|---|
@@ -96,4 +94,4 @@ a prime.
 
 Borel–Weil–Bott screening exhausts the possible highest weights in each tested
 degree. The G-equivariant Lefschetz isomorphism then gives the reflected full
-cells. No full dimension is filled in for any other interior cell.
+cells. This stage only treats the five pairs listed above.

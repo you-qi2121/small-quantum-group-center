@@ -1,4 +1,4 @@
-"""Exact B4 Hodge edges and rank-free BGG multiplicity bounds (standard library)."""
+"""Certified B4 principal-block entries and propagated multiplicity bounds (standard library)."""
 from collections import Counter, deque
 from fractions import Fraction
 from functools import cache
@@ -247,28 +247,100 @@ def compute():
     result['known_cells'],result['known_dimension_subtotal'] = len(known),sum(known)
     result['differential_certificate'] = 'differential-certificate.json'
     result['exact_interior_cells'] = expected_cells
-    result['scope'] = '33 exact Hodge/Lefschetz edge cells plus 10 certified interior cells, including reflections. Degree-zero and degree-one integral BGG matrices and modular rank bounds are replayed by the verifier. The initial 28 chain-space calculations and propagated nontrivial bounds remain valid; other full dimensions are unknown.'
-    assert result['known_cells'] == 43 and result['known_dimension_subtotal'] == 789
+    from b4_bgg import FILE, targets
+    cells = json.loads(FILE.read_text(encoding='utf-8'))
+    assert [(c['row'],c['column'],c['dimension'] is None) for c in cells] == targets()
+    initial = {(c['row'],c['column']):c['weights'] for c in result['bgg_chain_bounds']}
+    lower = {(e['row'],e['column'],tuple(e['weight'])):e['multiplicity_lower_bound']
+             for e in result['propagated_multiplicity_bounds']}
+    for cell in cells:
+        a,c = cell['row'],cell['column']
+        partial = cell['dimension'] is None
+        candidates = [x for x in initial[a,c] if not partial or any(x['weight'])]
+        assert [w['weight'] for w in cell['weights']] == [x['weight'] for x in candidates]
+        constituents = []
+        for rec, expected in zip(cell['weights'],candidates):
+            w = tuple(rec['weight'])
+            assert rec['dimension'] == expected['dimension'] == dimension(w)
+            assert rec['chain_dimensions'] == expected['chain_dimensions']
+            left,middle,right = rec['chain_dimensions']
+            incoming,outgoing = rec['ranks']
+            assert 0 <= incoming <= min(left,middle) and 0 <= outgoing <= min(middle,right)
+            mult = rec['multiplicity']
+            assert mult == middle-incoming-outgoing and mult >= expected['lower']
+            for r in range(a,N-c+1):
+                key = r,r-a+c,w
+                lower[key] = max(lower.get(key,0),mult)
+            if mult:
+                constituents.append(dict(weight=list(w),multiplicity=mult,dimension=dimension(w)))
+        if not partial:
+            value = sum(x['multiplicity']*x['dimension'] for x in constituents)
+            assert value == cell['dimension']
+            for pos in {(a,c),(N-c,N-a)}:
+                r,k = pos
+                if result['table'][r][k] is not None:
+                    assert (a,c)==(2,1) and result['table'][r][k]==value==4
+                    continue
+                result['table'][r][k] = value
+            if (a,c) != (2,1):
+                result['exact_interior_cells'].append(dict(row=a,column=c,dimension=value,constituents=constituents))
+
+    # Compare every available exact multiplicity with propagated bounds.
+    for a,row in enumerate(result['table']):
+        for c,value in enumerate(row):
+            if value is not None:
+                assert sum(dimension(w)*m for (r,k,w),m in lower.items() if (r,k)==(a,c)) == value
+    for cell in cells:
+        for rec in cell['weights']:
+            assert lower[cell['row'],cell['column'],tuple(rec['weight'])] == rec['multiplicity']
+    result['propagated_multiplicity_bounds'] = [
+        dict(row=a,column=c,weight=list(w),multiplicity_lower_bound=m,dimension=dimension(w))
+        for (a,c,w),m in sorted(lower.items()) if m]
+    inv = sum(m for (a,c,w),m in lower.items() if not any(w))
+    nontriv = sum(m*dimension(w) for (a,c,w),m in lower.items() if any(w))
+    known = [n for row in result['table'] for n in row if n is not None]
+    result.update(known_cells=len(known),known_dimension_subtotal=sum(known),
+                  invariant_dimension_lower_bound=inv,nontrivial_dimension_lower_bound=nontriv,
+                  dimension_lower_bound=inv+nontriv,higher_certificate=FILE.name)
+    result['scope'] = 'Hodge edges, low-degree certificates and higher BGG ranks over Q. Bounds use Lefschetz injection and reflection. A null cell has unknown total dimension.'
     return result
 
 def catalog_record(result):
+    totals = Counter()
+    for rec in result['propagated_multiplicity_bounds']:
+        if result['table'][rec['row']][rec['column']] is not None:
+            totals[tuple(rec['weight'])] += rec['multiplicity_lower_bound']
+    assert sum(dimension(w)*m for w,m in totals.items()) == result['known_dimension_subtotal']
+    labels = {ZERO:r'\mathbb{C}', VECTOR:r'L\left(\alpha_{1}+\alpha_{2}+\alpha_{3}+\alpha_{4}\right)',
+              ADJOINT:r'L\left(\alpha_{1}+2\alpha_{2}+2\alpha_{3}+2\alpha_{4}\right)'}
+    nontrivial = []
+    for cell in result['exact_interior_cells']:
+        if any(any(t['weight']) for t in cell['constituents']):
+            a,c = cell['row'],cell['column']
+            for r,k in sorted({(a,c),(N-c,N-a)}):
+                nontrivial.append(dict(row=r,column=k,constituents=cell['constituents']))
+    nontrivial.sort(key=lambda x:(x['row'],x['column']))
     return {'id':'b4-principal','lie_type':'B4','m':None,'block':'Principal','parabolic_subset':[],
             'dimension':None,'invariant_dimension':None,'g_action':'Nontrivial',
             'status':'Partial computation','source':'Hodge–Lefschetz, BGG chain bounds and certified differential ranks',
             'source_url':'https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/b4/README.md',
-            'table':result['table'],'representations':[{'highest_weight_latex':r'\mathbb{C}',
-                  'multiplicity':result['known_dimension_subtotal'],'dimension':1}],
+            'table':result['table'],'representations':[
+                dict(highest_weight_latex=labels[w],multiplicity=m,dimension=dimension(w))
+                for w,m in sorted(totals.items())],
+            'nontrivial_cells':nontrivial,
             'known_dimension_subtotal':result['known_dimension_subtotal'],
             'invariant_dimension_lower_bound':result['invariant_dimension_lower_bound'],
             'nontrivial_dimension_lower_bound':result['nontrivial_dimension_lower_bound'],
             'dimension_lower_bound':result['dimension_lower_bound'],
-            'local_verification':'43 exact cells: 33 Hodge/Lefschetz edge cells and 10 interior cells from certified BGG differential ranks and reflection. Integral matrices, d1*d0=0, modular ranks, exhaustive candidate weights and geometric lower bounds are checked by the replay. The 9-dimensional module still has multiplicity exactly 3 at (i,j)=(12,14); other full interior dimensions remain unknown.',
+            'local_verification':f"{result['known_cells']} exact cells. The entire first interior column is certified. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
             'assumptions':'Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used.'}
 
 def verify():
     assert json.loads(INITIAL_RECEIPT.read_text(encoding='utf-8')) == compute_initial()
     from b4_differentials import verify as verify_differentials
     verify_differentials()
+    from b4_bgg import verify as verify_higher
+    verify_higher()
     result = compute()
     assert json.loads(RECEIPT.read_text(encoding='utf-8')) == result
     catalog = json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))

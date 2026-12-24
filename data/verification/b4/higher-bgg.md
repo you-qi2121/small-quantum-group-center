@@ -1,0 +1,87 @@
+# Higher BGG calculations for the B₄ principal block
+
+The B₄ principal block has 77 exact cells out of 153, including the full first interior column. The full center has dimension at least 11,971, with at least 6,265 invariant and 5,706 nontrivial dimensions. The exact entries sum to 6,731.
+
+## Multiplicities
+
+V is the 9-dimensional vector representation and A is the 36-dimensional adjoint representation.
+Their highest weights in simple-root coordinates are (1,1,1,1) and (1,2,2,2).
+The table lists multiplicities. All other nontrivial multiplicities vanish in the displayed cells.
+A question mark leaves the invariant multiplicity and total open. Reflection sends (a,b) to
+(16−b,16−a) and preserves the decomposition. Each midpoint is counted once.
+
+| Atlas (a,b) | Sheaf (i,j) | Trivial | V | A | Dimension |
+|---|---|---:|---:|---:|---:|
+| (2,1) | (1,3) | 4 | 0 | 0 | 4 |
+| (3,1) | (2,4) | 10 | 0 | 0 | 10 |
+| (4,1) | (3,5) | 20 | 0 | 0 | 20 |
+| (5,1) | (4,6) | 34 | 0 | 0 | 34 |
+| (6,1) | (5,7) | 52 | 0 | 0 | 52 |
+| (7,1) | (6,8) | 73 | 1 | 0 | 82 |
+| (8,1) | (7,9) | 92 | 4 | 0 | 128 |
+| (9,1) | (8,10) | 103 | 9 | 0 | 184 |
+| (10,1) | (9,11) | 104 | 12 | 0 | 212 |
+| (11,1) | (10,12) | 94 | 11 | 0 | 193 |
+| (12,1) | (11,13) | 76 | 8 | 0 | 148 |
+| (13,1) | (12,14) | 54 | 3 | 0 | 81 |
+| (14,1) | (13,15) | 32 | 0 | 0 | 32 |
+| (15,1) | (14,16) | 15 | 0 | 0 | 15 |
+| (4,2) | (2,6) | ? | 0 | 0 | ? |
+| (5,2) | (3,7) | ? | 0 | 0 | ? |
+| (6,2) | (4,8) | ? | 0 | 0 | ? |
+| (7,2) | (5,9) | ? | 0 | 0 | ? |
+| (8,2) | (6,10) | ? | 1 | 0 | ? |
+| (9,2) | (7,11) | ? | 8 | 0 | ? |
+| (10,2) | (8,12) | 128 | 22 | 0 | 326 |
+| (11,2) | (9,13) | 136 | 32 | 3 | 532 |
+| (12,2) | (10,14) | 127 | 32 | 4 | 559 |
+| (13,2) | (11,15) | 100 | 20 | 1 | 316 |
+| (14,2) | (12,16) | 64 | 5 | 0 | 109 |
+
+The overlap at (2,1) agrees with the [degree-one calculation](differential-certification.md).
+For instance, at (12,2) the trivial multiplicity is 1,982 − 652 − 1,203 = 127.
+The corresponding vector and adjoint multiplicities are 32 and 4.
+Thus the dimension is 127 + 32 × 9 + 4 × 36 = 559.
+
+## Reconstruction and exactness
+
+Run `python tools/b4_bgg.py` for these matrices or `python tools/verify_b4.py` for all B₄ checks.
+The [source](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/b4_bgg.py)
+reconstructs every matrix and compares the two ranks and matrix digests for each candidate with
+[the saved data](higher-bgg.json). The [combined computation](certified-computation.json)
+uses the original character enumeration to check candidate completeness and all three chain dimensions.
+
+We use the [integral coefficient module](differential-certification.md) and the BGG multiplicity
+complex of [Hemelsoet and Voorhaar, §2](https://arxiv.org/abs/2104.05113).
+Index Weyl elements by their images of twice rho. Deleting letters in a reduced word and retaining
+length drops of one gives all Bruhat covers. Choose edge signs so that the two paths in every
+length-two interval have opposite signs. The verifier checks these relations throughout the graph.
+
+For a cover u < v, normalize the Verma inclusion to have leading coefficient one in the PBW
+filtration. For v = sᵢu the operator is fᵢ raised to the power given by the i-th simple-root
+coordinate of u·λ − v·λ. Otherwise choose a left descent i of v from the stored reduced expression.
+Write t = sᵢv and x = sᵢu. Then x < t is a cover. If Y is the already constructed operator
+from x to t, and the powers on x to u and t to v are m and n, the desired X satisfies
+
+```text
+X fᵢ^m = fᵢ^n Y.
+```
+
+Indeed, the two nonzero composite Verma maps are proportional by uniqueness, and their leading
+PBW symbols agree under monic normalization. Ordering the PBW basis with fᵢ last makes the right
+division exact term by term after collecting coefficients. The program checks divisibility and
+the monic top term. Uniqueness follows from the absence of zero divisors in the enveloping algebra.
+
+Each signed operator acts on the corresponding weight space. The two resulting integer matrices
+compose to zero on every source basis vector. For each pivot, the elimination multiplies another
+column by a nonzero integer and subtracts an integer multiple of the pivot column, then divides
+out common content. These operations preserve rank over the rationals. Subtracting both ranks
+from the middle chain dimension gives the exact characteristic-zero multiplicity.
+
+## Bounds on the full center
+
+Apply Lefschetz injection and reflection to each computed multiplicity, taking the maximum
+for each cell and highest weight before summing. This gives at least 6,265 trivial copies,
+530 vector copies and 26 adjoint copies, hence at least 11,971 dimensions.
+The combined verifier checks these bounds against the known entries and keeps unresolved
+total dimensions null.

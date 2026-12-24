@@ -110,6 +110,6 @@ We gratefully acknowledge the support of the Simons Collab-JHU Researcher Worksp
 
 Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi using Codex.
 
-## B4 initial computation
+## B4 principal block
 
-The [B4 calculation](data/verification/b4/README.md) verifies 43 exact cells: 33 Hodge/Lefschetz edge cells and 10 certified interior cells, including reflections. It also retains the initial BGG multiplicity bounds in 28 interior cells. The G-action is nontrivial: the 9-dimensional module has multiplicity exactly three at (i,j)=(12,14). The full dimension is at least 4,243, including at least 3,460 invariants and 783 nontrivial dimensions. The remaining 110 full cell dimensions remain unknown. See the [differential certification](data/verification/b4/differential-certification.md). Run `python tools/verify_b4.py` to recompute the evidence; this check is included in atlas validation.
+The B₄ principal block has 77 exact cells out of 153, including the full first interior column. The full center has dimension at least 11,971, with at least 6,265 invariant and 5,706 nontrivial dimensions. See the [calculation](data/verification/b4/README.md) and [higher BGG certificates](data/verification/b4/higher-bgg.md). Run `python tools/verify_b4.py` to reproduce the B₄ results with the Python standard library.

@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[1]
 out=ROOT/'downloads';out.mkdir(exist_ok=True)
 for m in range(2,9):
     with zipfile.ZipFile(out/f'sl{m}.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
-        files=[ROOT/'README.md',ROOT/'requirements.txt',ROOT/'PROVENANCE.md',ROOT/'packages/__init__.py',ROOT/'assets/papers/G_invariance_of_center.pdf',ROOT/'tools/verify_b4.py',ROOT/'tools/b4_differentials.py']
+        files=[ROOT/'README.md',ROOT/'requirements.txt',ROOT/'PROVENANCE.md',ROOT/'packages/__init__.py',ROOT/'assets/papers/G_invariance_of_center.pdf',ROOT/'tools/verify_b4.py',ROOT/'tools/b4_differentials.py',ROOT/'tools/b4_bgg.py']
         folders=[f'packages/sl{m}','packages/common','packages/legacy','data']
         if m in (6,7,8):folders.append('packages/flag_induction')
         for folder in folders:

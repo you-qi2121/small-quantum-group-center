@@ -34,12 +34,22 @@ def table(r):
     marked = {(cell['row'], cell['column']): cell['constituents']
               for cell in r.get('nontrivial_cells', [])}
     partial = {}
+    exact_nontrivial = set()
     if r['lie_type'] == 'B4' and r['block'] == 'Principal':
         evidence = json.loads((ROOT/'data/verification/b4/certified-computation.json').read_text(encoding='utf-8'))
+        higher = json.loads((ROOT/'data/verification/b4'/evidence['higher_certificate']).read_text(encoding='utf-8'))
+        for entry in higher:
+            if entry['dimension'] is None:
+                a, b = entry['row'], entry['column']
+                for position in {(a,b),(16-b,16-a)}:
+                    assert rows[position[0]][position[1]] is None
+                    exact_nontrivial.add(position)
+                    partial[position] = [w for w in entry['weights'] if w['multiplicity']]
         for item in evidence['propagated_multiplicity_bounds']:
             if any(item['weight']):
                 position = item['row'], item['column']
-                assert rows[position[0]][position[1]] is None
+                if position in exact_nontrivial or rows[position[0]][position[1]] is not None:
+                    continue
                 partial.setdefault(position, []).append({
                     'weight': item['weight'], 'multiplicity': item['multiplicity_lower_bound']})
     if r['lie_type'] == 'F4' and r['block'] == 'Principal':
@@ -71,11 +81,11 @@ def table(r):
             displayed = fmt(value) if value is not None else '?'
             position = a, b
             constituents = marked.get(position) or partial.get(position)
-            if constituents:
+            if constituents or position in exact_nontrivial:
                 incomplete = position in partial
                 signature = tuple(sorted((tuple(rep['weight']), rep['multiplicity'])
                                          for rep in constituents))
-                key = incomplete, signature
+                key = incomplete, position in exact_nontrivial, signature
                 if key not in decompositions:
                     number = len(decompositions) + 1
                     decompositions[key] = (number, cell_module(constituents), [])
@@ -92,9 +102,14 @@ def table(r):
     notes = ''
     if decompositions:
         items = []
-        for (incomplete, _), (number, formula, degrees) in decompositions.items():
+        for (incomplete, exact_part, _), (number, formula, degrees) in decompositions.items():
             note_id = f"{r['id']}-module-{number}"
             qualifier = ' <span class="muted">(known summands)</span>' if incomplete else ''
+            if exact_part:
+                has_nontrivial = bool(formula)
+                formula = formula or 'Only trivial representations occur'
+                qualifier = (' <span class="muted">(all nontrivial summands shown, invariant multiplicity unknown)</span>'
+                             if has_nontrivial else ' <span class="muted">(multiplicity unknown)</span>')
             items.append(
                 f'<li id="{note_id}" tabindex="-1"><div>{formula}{qualifier}'
                 f'<div class="decomposition-degrees muted">{"".join(degrees)}</div></div></li>'
@@ -154,6 +169,8 @@ def card(r):
             links.extend([repo_link('data/verification/b4/README.md', 'Calculation and sources'),
                           repo_link('data/verification/b4/certified-computation.json', 'Combined computation and bounds'),
                           repo_link('data/verification/b4/differential-certificate.json', 'Differential rank certificates'),
+                          repo_link('data/verification/b4/higher-bgg.md', 'Higher BGG calculations'),
+                          repo_link('data/verification/b4/higher-bgg.json', 'Exact rational ranks'),
                           repo_link('tools/verify_b4.py', 'Python verifier')])
         else:
             links.extend([repo_link('data/verification/d4-f4/README.md', 'Calculation and sources'),
@@ -235,7 +252,7 @@ sl9_11_note = (
 )
 pages=[('type-a.html','01','Type A principal blocks','The theorem in every rank, with principal-block records for sl₂–sl₈ and verification code for SL₉–SL₁₁.','G-invariance and diagonal harmonics in every rank.',[r for r in records if r['m'] in range(2,9) and r['block']=='Principal'],sl9_11_note+'''<div class="notice">The recovered sl₆ and sl₇ flag-induction verifiers pass: two matrix inputs for sl₆ and thirteen for sl₇, together with exhaustive support. Code, matrices and rerun certificates are in the repository and the rank downloads. The completed sl₈ certificate verifies all 68 required obligations and proves G-invariance under the stated hypotheses. Each publication build reruns the sl₆/sl₇ verifiers and checks the saved complete sl₈ evidence; the full sl₈ numerical computation is a separate reproduction step.</div>'''),
 ('singular.html','02','Type A singular blocks','The theorem for every parabolic type, with computed records indexed by stabilizers J.','G-invariance and parabolic diagonal harmonics.',[r for r in records if r['m'] and r['block']=='Singular'],'''<div class="notice">J lists simple reflections generating the stabilizer in the source convention. Equivalent blocks may appear under several subsets; these are source records, not a count of distinct block classes. Published projective-space computations extend beyond sl₅.</div>'''),
-('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃, B₄, C₃, D₄ and F₄ have verified nontrivial G-constituents. The D₄ principal-block table is complete. The B₄ record contains 43 exact cells, including 10 newly certified interior entries, together with BGG multiplicity bounds: the 9-dimensional module occurs exactly three times in bidegree (i,j) = (12,14). Its full center dimension is at least 4,243; unknown full cell dimensions remain “?”. The F₄ record includes exact Hodge and BGG entries, their Lefschetz reflections, and affine Springer lower bounds.</div>''')]
+('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃, B₄, C₃, D₄ and F₄ have verified nontrivial G-constituents. The D₄ principal-block table is complete. The B₄ principal block has 77 exact cells out of 153, including the full first interior column. The full center has dimension at least 11,971, with at least 6,265 invariant and 5,706 nontrivial dimensions. At (i,j) = (12,14), the 81-dimensional entry consists of 54 trivial and three vector copies. A question mark denotes an unresolved total. The F₄ record includes exact Hodge and BGG entries, their Lefschetz reflections, and affine Springer lower bounds.</div>''')]
 for file,no,title,desc,sub,rows,note in pages:
     body=f'<section class="page-heading"><p class="eyebrow">{no} / COMPUTED RECORDS</p><h1>{title}</h1><p class="lead">{sub}</p><p>{desc}</p></section>'
     if file in ('type-a.html', 'singular.html'):

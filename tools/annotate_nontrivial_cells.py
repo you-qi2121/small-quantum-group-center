@@ -66,11 +66,6 @@ def rank_four_cells(lie_type, table, receipt):
 
 
 def annotations(record, receipt):
-    if record['id'] == 'b4-principal':
-        # B4 nontrivial constituents are bounds in unknown cells, not complete decompositions.
-        assert record['dimension'] is None
-        assert all(rep['dimension'] == 1 for rep in record['representations'])
-        return []
     if record['g_action'] != 'Nontrivial':
         assert not any(rep['dimension'] > 1 for rep in record['representations'])
         return []
@@ -79,7 +74,10 @@ def annotations(record, receipt):
                for rep in record['representations']}
     dimensions = {weight: rep['dimension'] for weight, rep in modules.items()}
     table = record['table']
-    if record['lie_type'] in receipt:
+    if record['id'] == 'b4-principal':
+        evidence = json.loads((ROOT/'data/verification/b4/certified-computation.json').read_text(encoding='utf-8'))
+        cells = rank_four_cells('B4',table,{'B4':evidence['exact_interior_cells']})
+    elif record['lie_type'] in receipt:
         cells = rank_four_cells(record['lie_type'], table, receipt)
     else:
         cells = published_cells(record, rank, dimensions)

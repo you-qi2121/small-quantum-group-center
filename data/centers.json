@@ -4312,20 +4312,20 @@
         ],
         [
           16,
-          null,
+          10,
           4,
           1
         ],
         [
           24,
-          null,
+          20,
           null,
           null,
           null
         ],
         [
           32,
-          null,
+          34,
           null,
           null,
           null,
@@ -4333,7 +4333,7 @@
         ],
         [
           39,
-          null,
+          52,
           null,
           null,
           null,
@@ -4342,7 +4342,7 @@
         ],
         [
           44,
-          null,
+          82,
           null,
           null,
           null,
@@ -4352,7 +4352,7 @@
         ],
         [
           46,
-          null,
+          128,
           null,
           null,
           null,
@@ -4363,7 +4363,7 @@
         ],
         [
           44,
-          null,
+          184,
           null,
           null,
           null,
@@ -4375,8 +4375,8 @@
         ],
         [
           39,
-          null,
-          null,
+          212,
+          326,
           null,
           null,
           null,
@@ -4388,8 +4388,8 @@
         ],
         [
           32,
-          null,
-          null,
+          193,
+          532,
           null,
           null,
           null,
@@ -4402,8 +4402,8 @@
         ],
         [
           24,
-          null,
-          null,
+          148,
+          559,
           null,
           null,
           null,
@@ -4417,8 +4417,8 @@
         ],
         [
           16,
-          null,
-          null,
+          81,
+          316,
           null,
           null,
           null,
@@ -4433,12 +4433,12 @@
         ],
         [
           9,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          32,
+          109,
+          316,
+          559,
+          532,
+          326,
           null,
           null,
           null,
@@ -4450,19 +4450,19 @@
         ],
         [
           4,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          15,
+          32,
+          81,
+          148,
+          193,
+          212,
+          184,
+          128,
+          82,
+          52,
+          34,
+          20,
+          10,
           4,
           1
         ],
@@ -4489,15 +4489,685 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 789,
+          "multiplicity": 3338,
           "dimension": 1
+        },
+        {
+          "highest_weight_latex": "L\\left(\\alpha_{1}+\\alpha_{2}+\\alpha_{3}+\\alpha_{4}\\right)",
+          "multiplicity": 313,
+          "dimension": 9
+        },
+        {
+          "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+2\\alpha_{3}+2\\alpha_{4}\\right)",
+          "multiplicity": 16,
+          "dimension": 36
         }
       ],
-      "known_dimension_subtotal": 789,
-      "invariant_dimension_lower_bound": 3460,
-      "nontrivial_dimension_lower_bound": 783,
-      "dimension_lower_bound": 4243,
-      "local_verification": "43 exact cells: 33 Hodge/Lefschetz edge cells and 10 interior cells from certified BGG differential ranks and reflection. Integral matrices, d1*d0=0, modular ranks, exhaustive candidate weights and geometric lower bounds are checked by the replay. The 9-dimensional module still has multiplicity exactly 3 at (i,j)=(12,14); other full interior dimensions remain unknown.",
+      "nontrivial_cells": [
+        {
+          "row": 7,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 73,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 92,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 4,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 9,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 103,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 9,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 104,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 12,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 128,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 22,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 94,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 11,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 136,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 32,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 3,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 76,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 8,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 127,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 32,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 4,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 54,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 3,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 100,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 20,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 1,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 64,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 5,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 100,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 20,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 1,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 127,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 32,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 4,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "column": 5,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 136,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 32,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 3,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 14,
+          "column": 6,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 128,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 22,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 54,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 3,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 76,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 8,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "column": 5,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 94,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 11,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "column": 6,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 104,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 12,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "column": 7,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 103,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 9,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "column": 8,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 92,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 4,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 15,
+          "column": 9,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 73,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 9
+            }
+          ]
+        }
+      ],
+      "known_dimension_subtotal": 6731,
+      "invariant_dimension_lower_bound": 6265,
+      "nontrivial_dimension_lower_bound": 5706,
+      "dimension_lower_bound": 11971,
+      "local_verification": "77 exact cells. The entire first interior column is certified. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
       "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
     },
     {
