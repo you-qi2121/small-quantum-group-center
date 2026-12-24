@@ -9,7 +9,8 @@ import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-RECEIPT = ROOT / 'data/verification/b4/initial-computation.json'
+INITIAL_RECEIPT = ROOT / 'data/verification/b4/initial-computation.json'
+RECEIPT = ROOT / 'data/verification/b4/certified-computation.json'
 RANK, N = 4, 16
 # A[i][j] = <alpha_j, alpha_i^vee>; alpha_4 is short.
 CARTAN = ((2,-1,0,0),(-1,2,-1,0),(0,-1,2,-1),(0,0,-2,2))
@@ -140,7 +141,7 @@ def brute_character(row,column):
             for root in roots(): result[add(root,vertical)] += 1
     return result
 
-def compute():
+def compute_initial():
     weyl = signed_weyl()
     counts = Counter(length for _,length in weyl)
     distribution = [counts[k] for k in range(N+1)]
@@ -203,10 +204,57 @@ def compute():
             'dimension_lower_bound':invariant+nontrivial,
             'scope':'Exact Hodge edges and reflected edges; BGG chain dimensions in columns 1 and 2, with rank-free multiplicity bounds and Lefschetz propagation. No differential ranks computed; interior full dimensions remain unknown.'}
 
+def compute():
+    result = compute_initial()
+    certificate = json.loads((RECEIPT.parent/'differential-certificate.json').read_text(encoding='utf-8'))
+    assert certificate['prime'] == 1000003
+    expected_cells = []
+    for col in (1,2,3):
+        ch = character(col,col)
+        candidates = {dominant(w)[0] for w in ch if dominant(w)[1] == 0}
+        records = [r for r in certificate['degree_zero'] if r['column'] == col]
+        assert {tuple(r['weight']) for r in records} == candidates
+        assert len(records) == len(candidates)
+        for record in records:
+            weight = tuple(record['weight'])
+            size = ch[euclidean(weight)]
+            assert record['source_dimension'] == size
+            assert size-record['rank_mod_prime'] == record['kernel_upper_bound'] == (1 if weight == ZERO else 0)
+        expected_cells.append({'row':col,'column':col,'dimension':1,'constituents':[{'weight':[0,0,0,0],'multiplicity':1,'dimension':1}]})
+    for col in (1,2):
+        row = col+1
+        ch = character(row,col)
+        candidates = {dominant(w)[0] for w in ch if dominant(w)[1] == 1}
+        records = [r for r in certificate['degree_one'] if (r['row'],r['column']) == (row,col)]
+        assert {tuple(r['weight']) for r in records} == candidates
+        assert len(records) == len(candidates)
+        for record in records:
+            weight = tuple(record['weight'])
+            previous,middle,following = chain_dimensions(ch,row,col,weight)
+            a,b = record['incoming'],record['outgoing']
+            assert a['source_dimension'] == previous and b['source_dimension'] == middle
+            assert 0 <= a['rank_mod_prime'] <= min(previous,middle)
+            assert 0 <= b['rank_mod_prime'] <= min(middle,following)
+            assert middle-a['rank_mod_prime']-b['rank_mod_prime'] == record['upper'] == (4 if weight == ZERO else 0)
+        expected_cells.append({'row':row,'column':col,'dimension':4,'constituents':[{'weight':[0,0,0,0],'multiplicity':4,'dimension':1}]})
+    assert certificate['exact_cells'] == expected_cells
+    for cell in expected_cells:
+        a,b = cell['row'],cell['column']
+        for row,col in {(a,b),(N-b,N-a)}:
+            assert result['table'][row][col] is None
+            result['table'][row][col] = cell['dimension']
+    known = [v for row in result['table'] for v in row if v is not None]
+    result['known_cells'],result['known_dimension_subtotal'] = len(known),sum(known)
+    result['differential_certificate'] = 'differential-certificate.json'
+    result['exact_interior_cells'] = expected_cells
+    result['scope'] = '33 exact Hodge/Lefschetz edge cells plus 10 certified interior cells, including reflections. Degree-zero and degree-one integral BGG matrices and modular rank bounds are replayed by the verifier. The initial 28 chain-space calculations and propagated nontrivial bounds remain valid; other full dimensions are unknown.'
+    assert result['known_cells'] == 43 and result['known_dimension_subtotal'] == 789
+    return result
+
 def catalog_record(result):
     return {'id':'b4-principal','lie_type':'B4','m':None,'block':'Principal','parabolic_subset':[],
             'dimension':None,'invariant_dimension':None,'g_action':'Nontrivial',
-            'status':'Partial computation','source':'Hodge–Lefschetz and BGG chain dimensions',
+            'status':'Partial computation','source':'Hodge–Lefschetz, BGG chain bounds and certified differential ranks',
             'source_url':'https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/b4/README.md',
             'table':result['table'],'representations':[{'highest_weight_latex':r'\mathbb{C}',
                   'multiplicity':result['known_dimension_subtotal'],'dimension':1}],
@@ -214,10 +262,13 @@ def catalog_record(result):
             'invariant_dimension_lower_bound':result['invariant_dimension_lower_bound'],
             'nontrivial_dimension_lower_bound':result['nontrivial_dimension_lower_bound'],
             'dimension_lower_bound':result['dimension_lower_bound'],
-            'local_verification':'Recomputed using signed permutations and simple reflections; checked the Weyl length polynomial, quotient characters and BGG chain dimensions. Independent monomial enumeration checks the column-one witnesses. The 9-dimensional module has multiplicity exactly 3 at (i,j)=(12,14). Interior full dimensions and differential ranks are not computed.',
+            'local_verification':'43 exact cells: 33 Hodge/Lefschetz edge cells and 10 interior cells from certified BGG differential ranks and reflection. Integral matrices, d1*d0=0, modular ranks, exhaustive candidate weights and geometric lower bounds are checked by the replay. The 9-dimensional module still has multiplicity exactly 3 at (i,j)=(12,14); other full interior dimensions remain unknown.',
             'assumptions':'Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used.'}
 
 def verify():
+    assert json.loads(INITIAL_RECEIPT.read_text(encoding='utf-8')) == compute_initial()
+    from b4_differentials import verify as verify_differentials
+    verify_differentials()
     result = compute()
     assert json.loads(RECEIPT.read_text(encoding='utf-8')) == result
     catalog = json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))

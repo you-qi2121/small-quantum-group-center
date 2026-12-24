@@ -4295,7 +4295,7 @@
       "invariant_dimension": null,
       "g_action": "Nontrivial",
       "status": "Partial computation",
-      "source": "Hodge\u2013Lefschetz and BGG chain dimensions",
+      "source": "Hodge\u2013Lefschetz, BGG chain bounds and certified differential ranks",
       "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/b4/README.md",
       "table": [
         [
@@ -4303,18 +4303,18 @@
         ],
         [
           4,
-          null
+          1
         ],
         [
           9,
-          null,
-          null
+          4,
+          1
         ],
         [
           16,
           null,
-          null,
-          null
+          4,
+          1
         ],
         [
           24,
@@ -4429,7 +4429,7 @@
           null,
           null,
           null,
-          null
+          1
         ],
         [
           9,
@@ -4445,8 +4445,8 @@
           null,
           null,
           null,
-          null,
-          null
+          4,
+          1
         ],
         [
           4,
@@ -4463,8 +4463,8 @@
           null,
           null,
           null,
-          null,
-          null
+          4,
+          1
         ],
         [
           1,
@@ -4489,15 +4489,15 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 767,
+          "multiplicity": 789,
           "dimension": 1
         }
       ],
-      "known_dimension_subtotal": 767,
+      "known_dimension_subtotal": 789,
       "invariant_dimension_lower_bound": 3460,
       "nontrivial_dimension_lower_bound": 783,
       "dimension_lower_bound": 4243,
-      "local_verification": "Recomputed using signed permutations and simple reflections; checked the Weyl length polynomial, quotient characters and BGG chain dimensions. Independent monomial enumeration checks the column-one witnesses. The 9-dimensional module has multiplicity exactly 3 at (i,j)=(12,14). Interior full dimensions and differential ranks are not computed.",
+      "local_verification": "43 exact cells: 33 Hodge/Lefschetz edge cells and 10 interior cells from certified BGG differential ranks and reflection. Integral matrices, d1*d0=0, modular ranks, exhaustive candidate weights and geometric lower bounds are checked by the replay. The 9-dimensional module still has multiplicity exactly 3 at (i,j)=(12,14); other full interior dimensions remain unknown.",
       "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
     },
     {

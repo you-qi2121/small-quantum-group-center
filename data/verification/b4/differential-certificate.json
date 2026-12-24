@@ -1,0 +1,668 @@
+{
+  "method": "Explicit integral so(9) quotient action, degree-zero and degree-one BGG maps; modular rank lower bounds; geometric multiplicity lower bounds; integral d1*d0 checks.",
+  "prime": 1000003,
+  "degree_zero": [
+    {
+      "source_dimension": 44,
+      "rank_mod_prime": 43,
+      "prime": 1000003,
+      "nonzero_entries": 204,
+      "matrix_sha256": "6c0f066d4193121dd60c74f2c4f846990ebf720d96dd25464cd622dd4fe77529",
+      "kernel_upper_bound": 1,
+      "column": 1,
+      "weight": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source_dimension": 6,
+      "rank_mod_prime": 6,
+      "prime": 1000003,
+      "nonzero_entries": 18,
+      "matrix_sha256": "0515457da7c5322ce5e9056d093ba4ea4143c65b921d2f0ce94eecbaf404ddf2",
+      "kernel_upper_bound": 0,
+      "column": 1,
+      "weight": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source_dimension": 2055,
+      "rank_mod_prime": 2054,
+      "prime": 1000003,
+      "nonzero_entries": 16444,
+      "matrix_sha256": "938ef7fc8603c159b1e19c22683536f7829bd9cc6e935225830a169a54dbe031",
+      "kernel_upper_bound": 1,
+      "column": 2,
+      "weight": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source_dimension": 499,
+      "rank_mod_prime": 499,
+      "prime": 1000003,
+      "nonzero_entries": 3456,
+      "matrix_sha256": "49c62c1e2b57d8e85f1b23ff50342fe8a34123489391fea1a0efb11ec7017d4d",
+      "kernel_upper_bound": 0,
+      "column": 2,
+      "weight": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source_dimension": 102,
+      "rank_mod_prime": 102,
+      "prime": 1000003,
+      "nonzero_entries": 620,
+      "matrix_sha256": "b532e141fcbeea1bd2320a6392e2090f50cc08f2b3e75426f4f94266c3aea1fd",
+      "kernel_upper_bound": 0,
+      "column": 2,
+      "weight": [
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "source_dimension": 28,
+      "rank_mod_prime": 28,
+      "prime": 1000003,
+      "nonzero_entries": 158,
+      "matrix_sha256": "5b7c097ece030f0e84b102fd912ca556644b81330f985619011bc485284cddcf",
+      "kernel_upper_bound": 0,
+      "column": 2,
+      "weight": [
+        1,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "source_dimension": 8,
+      "rank_mod_prime": 8,
+      "prime": 1000003,
+      "nonzero_entries": 42,
+      "matrix_sha256": "35a1124b7ea8ab68e9688f567edebb9bc7216ba57469033b2a977fcf3ccedfbd",
+      "kernel_upper_bound": 0,
+      "column": 2,
+      "weight": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "source_dimension": 28,
+      "rank_mod_prime": 28,
+      "prime": 1000003,
+      "nonzero_entries": 136,
+      "matrix_sha256": "9ed182ce0c79cce46c78bbbee52dfb1a669f8afe885cd3e3adde469caf30c48a",
+      "kernel_upper_bound": 0,
+      "column": 2,
+      "weight": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "source_dimension": 2,
+      "rank_mod_prime": 2,
+      "prime": 1000003,
+      "nonzero_entries": 9,
+      "matrix_sha256": "cba16c6dd8b96e9973adee28261a262c91650cd7d86a73324a137f90f768b776",
+      "kernel_upper_bound": 0,
+      "column": 2,
+      "weight": [
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "source_dimension": 47561,
+      "rank_mod_prime": 47560,
+      "prime": 1000003,
+      "nonzero_entries": 522886,
+      "matrix_sha256": "1e438d614f0c493f4cd1795bdcb5bd7261b848cd278b81f9407c31b94321962c",
+      "kernel_upper_bound": 1,
+      "column": 3,
+      "weight": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source_dimension": 13860,
+      "rank_mod_prime": 13860,
+      "prime": 1000003,
+      "nonzero_entries": 152205,
+      "matrix_sha256": "8350683dbd85f85dcfb9867ac4f960e7d65cd6f724004b93c55a55442ab9a397",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source_dimension": 3974,
+      "rank_mod_prime": 3974,
+      "prime": 1000003,
+      "nonzero_entries": 41001,
+      "matrix_sha256": "24f7e63039d037fc104786f156c4caee89d37238bb032f9ff3bd4260794c4d6e",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "source_dimension": 1454,
+      "rank_mod_prime": 1454,
+      "prime": 1000003,
+      "nonzero_entries": 13678,
+      "matrix_sha256": "db20feda5f95245f514d2e33d151f820bdbd665b37e23a12f4b3ced6c600cdc0",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        1,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "source_dimension": 802,
+      "rank_mod_prime": 802,
+      "prime": 1000003,
+      "nonzero_entries": 7818,
+      "matrix_sha256": "39a39cc81f2e8bd19eb0778d23683b71345aefe36ea9e40ab687f8393d74aa3f",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "source_dimension": 1588,
+      "rank_mod_prime": 1588,
+      "prime": 1000003,
+      "nonzero_entries": 13630,
+      "matrix_sha256": "e57d7ecac46c2220e797028527450d561bf20cd6412d7c0833250bc797068e6e",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "source_dimension": 276,
+      "rank_mod_prime": 276,
+      "prime": 1000003,
+      "nonzero_entries": 2483,
+      "matrix_sha256": "d63633c7ee40b2bf857654e1e529a93184b31d09fb041dd23d25b92cecba1e56",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "source_dimension": 54,
+      "rank_mod_prime": 54,
+      "prime": 1000003,
+      "nonzero_entries": 420,
+      "matrix_sha256": "c878e8dde54dddae9caa1d231ef830f11cc0ba854823a262853483d6f0b1e20d",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        2,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "source_dimension": 24,
+      "rank_mod_prime": 24,
+      "prime": 1000003,
+      "nonzero_entries": 190,
+      "matrix_sha256": "0720c8d0def20efc1832b60a6ca41c873afc83444c9ce7b98dc8c81317a22d91",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "source_dimension": 16,
+      "rank_mod_prime": 16,
+      "prime": 1000003,
+      "nonzero_entries": 134,
+      "matrix_sha256": "e1ec64dabc6224d12f00d89a6daaf59c9a0bd0bf498fe8f865178574eeffdd6f",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        2,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "source_dimension": 1,
+      "rank_mod_prime": 1,
+      "prime": 1000003,
+      "nonzero_entries": 9,
+      "matrix_sha256": "13389a06eb903c09b8a25e6c8cda9df31c0cbb6aad9916d6272d5571653a7246",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        2,
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "source_dimension": 39,
+      "rank_mod_prime": 39,
+      "prime": 1000003,
+      "nonzero_entries": 232,
+      "matrix_sha256": "7aac66df607530613ef5b46a670ad603c443f5f69c831145b36f2ea531cf42e7",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "source_dimension": 1,
+      "rank_mod_prime": 1,
+      "prime": 1000003,
+      "nonzero_entries": 6,
+      "matrix_sha256": "b92a9ee48d7869dee879bef1046da90735677b280a8acc6adcb5158dff780412",
+      "kernel_upper_bound": 0,
+      "column": 3,
+      "weight": [
+        3,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "degree_one": [
+    {
+      "row": 2,
+      "column": 1,
+      "weight": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "incoming": {
+        "source_dimension": 56,
+        "rank_mod_prime": 56,
+        "prime": 1000003,
+        "nonzero_entries": 289,
+        "matrix_sha256": "45c95fab26d9bab9fed663e90d4a514540314deee91d3366b0f80a9b7dbb9737",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 232,
+        "rank_mod_prime": 172,
+        "prime": 1000003,
+        "nonzero_entries": 1649,
+        "matrix_sha256": "119cc85a4568f17be7bb182746318d55d486b0f66cc26f3278e5b9f52ef10c87",
+        "kernel_upper_bound": 60
+      },
+      "upper": 4
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "weight": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "incoming": {
+        "source_dimension": 4,
+        "rank_mod_prime": 4,
+        "prime": 1000003,
+        "nonzero_entries": 16,
+        "matrix_sha256": "3a72b2d53cf87134d5e776dc8d1357b99624de94c2e5bb37b9501130cf176980",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 22,
+        "rank_mod_prime": 18,
+        "prime": 1000003,
+        "nonzero_entries": 87,
+        "matrix_sha256": "df30b23277f6b435bd3f009e8df38a839d16a9c7b7b89680a35c86d30cfbf66f",
+        "kernel_upper_bound": 4
+      },
+      "upper": 0
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "weight": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "incoming": {
+        "source_dimension": 2389,
+        "rank_mod_prime": 2389,
+        "prime": 1000003,
+        "nonzero_entries": 20685,
+        "matrix_sha256": "9c66c9d5fed5878767cebc29294ec658a04d312aebc32017435ab4ddfca3e180",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 9542,
+        "rank_mod_prime": 7149,
+        "prime": 1000003,
+        "nonzero_entries": 153446,
+        "matrix_sha256": "b46eddc8b0f3edb6cab2cc0e08e51bc223b659f2f0276ca08edbc27b4d7ff302",
+        "kernel_upper_bound": 2393
+      },
+      "upper": 4
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "weight": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "incoming": {
+        "source_dimension": 367,
+        "rank_mod_prime": 367,
+        "prime": 1000003,
+        "nonzero_entries": 2780,
+        "matrix_sha256": "a6dcdf32719840664b5cf87619fbc7a118bbca14697f2088d8a761abe48dac51",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 1693,
+        "rank_mod_prime": 1326,
+        "prime": 1000003,
+        "nonzero_entries": 22180,
+        "matrix_sha256": "5281353f3a011aee7c3a61e2f0e9c055aaa07ee1c5266de2b854c6bf47d340f8",
+        "kernel_upper_bound": 367
+      },
+      "upper": 0
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "weight": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "incoming": {
+        "source_dimension": 49,
+        "rank_mod_prime": 49,
+        "prime": 1000003,
+        "nonzero_entries": 361,
+        "matrix_sha256": "ccc83db1929993e093af87c65cc25b2c8788100bd7bcc1f0b002b47ea4613c2c",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 281,
+        "rank_mod_prime": 232,
+        "prime": 1000003,
+        "nonzero_entries": 2972,
+        "matrix_sha256": "a63ba3724d48c9d956b250d019e23ce07178dc21b81940f11fccdd44fd9d555b",
+        "kernel_upper_bound": 49
+      },
+      "upper": 0
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "weight": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "incoming": {
+        "source_dimension": 9,
+        "rank_mod_prime": 9,
+        "prime": 1000003,
+        "nonzero_entries": 61,
+        "matrix_sha256": "0b475fa16ae6d2574107de02fca87c390995c2a959bbaef9ec4f2afec2e0a762",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 60,
+        "rank_mod_prime": 51,
+        "prime": 1000003,
+        "nonzero_entries": 560,
+        "matrix_sha256": "f2573b8009363c3dc26a1c8732a875acc81d65bfe26b32350c18e1face081148",
+        "kernel_upper_bound": 9
+      },
+      "upper": 0
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "weight": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "incoming": {
+        "source_dimension": 1,
+        "rank_mod_prime": 1,
+        "prime": 1000003,
+        "nonzero_entries": 6,
+        "matrix_sha256": "f36bcb521f03ed6201a6e9b1a5dc84dedac0c3227e3fc3a73309decd54e80de4",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 16,
+        "rank_mod_prime": 15,
+        "prime": 1000003,
+        "nonzero_entries": 102,
+        "matrix_sha256": "fe20ffd97a56b150f84a48eff7a584d3da2cc0569bc40874cfc65896280b4293",
+        "kernel_upper_bound": 1
+      },
+      "upper": 0
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "weight": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "incoming": {
+        "source_dimension": 9,
+        "rank_mod_prime": 9,
+        "prime": 1000003,
+        "nonzero_entries": 49,
+        "matrix_sha256": "062fff26c142d561abf55188060ec131deb91e312a5ece3ebfbfbc940037c7f9",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 70,
+        "rank_mod_prime": 61,
+        "prime": 1000003,
+        "nonzero_entries": 477,
+        "matrix_sha256": "f6449db7c08c0665604ab18e6150a4d03be3f16de65a35868c3d6434915aeb3f",
+        "kernel_upper_bound": 9
+      },
+      "upper": 0
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "weight": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "incoming": {
+        "source_dimension": 0,
+        "rank_mod_prime": 0,
+        "prime": 1000003,
+        "nonzero_entries": 0,
+        "matrix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kernel_upper_bound": 0
+      },
+      "outgoing": {
+        "source_dimension": 3,
+        "rank_mod_prime": 3,
+        "prime": 1000003,
+        "nonzero_entries": 12,
+        "matrix_sha256": "2902e9f356397128ce1864d0836eeb9baee41f55c79a0f166b1ea8b248fd66f7",
+        "kernel_upper_bound": 0
+      },
+      "upper": 0
+    }
+  ],
+  "exact_cells": [
+    {
+      "row": 1,
+      "column": 1,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "dimension": 1
+        }
+      ]
+    }
+  ]
+}

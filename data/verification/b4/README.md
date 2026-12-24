@@ -1,8 +1,16 @@
-# B4 principal block: initial verified computation
+# B4 principal block: computations and certificates
+
+The current atlas has **43 of 153 exact full cell dimensions**, with subtotal
+789. The [differential continuation](differential-certification.md) adds ten
+full cells to the original 33 edges, with complete rank certificates and an
+integer-composition check. [Combined computation](certified-computation.json).
+The full-center lower bound remains 4,243; 110 full cell dimensions remain unknown.
+
+## Initial batch (preserved evidence)
 
 The first batch determines **33 of 153 full cell dimensions**, with subtotal
 767, and proves that the G-action is **nontrivial**. The remaining 120 full
-dimensions are unknown. In addition, BGG chain dimensions in 28 interior cells
+dimensions were initially unknown. In addition, BGG chain dimensions in 28 interior cells
 give multiplicity bounds, including one exact nontrivial multiplicity.
 
 Run from the atlas root, using Python 3.10 or later and no external packages:
@@ -11,10 +19,9 @@ Run from the atlas root, using Python 3.10 or later and no external packages:
 python tools/verify_b4.py
 ```
 
-The [verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py) recomputes the
-[complete receipt](initial-computation.json) and checks its catalog entry.
-It runs during atlas validation. No BGG differential ranks or full interior
-cell dimensions are claimed by this batch.
+The [combined verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py) recomputes the
+[initial receipt](initial-computation.json), replays the differential continuation, and checks the current catalog entry.
+It runs during atlas validation together with the subsequent differential replay. The initial batch below does not itself claim differential ranks or full interior cell dimensions.
 
 ## Conventions and mathematical inputs
 
@@ -118,7 +125,7 @@ The propagated nontrivial bounds give at least **55 copies of V** and
 Thus the full principal-block center has dimension **at least 4,243**.
 This is a lower bound, not a proposed full dimension.
 
-The representation list in the catalog covers only the 33 exact cells.
+The current representation list in the catalog covers only the 43 exact cells.
 The additional constituents in unknown cells are stored separately in
 `propagated_multiplicity_bounds`; the webpage labels them as known summands.
 The full dimension and full invariant dimension remain null in the catalog.

@@ -46,6 +46,6 @@ cover the principal-block argument in sizes 9–11. The guide lists the
 inputs, expected outputs and commands for running the 79 new BGG checks
 independently of the publication workflow.
 
-## B4 initial computation
+## B4 computation and differential certificates
 
-[Proof and scope](verification/b4/README.md), [recomputed receipt](verification/b4/initial-computation.json), and [standard-library verifier](../tools/verify_b4.py). The 33 exact Hodge/Lefschetz cells and 28 interior BGG chain-space calculations are recomputed on each publication build. No differential ranks are claimed. The exact nontrivial multiplicity and propagated lower bounds are distinguished from full cell dimensions.
+[Proof and scope](verification/b4/README.md), [combined receipt](verification/b4/certified-computation.json), [differential certificates](verification/b4/differential-certificate.json), and [standard-library verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py). Publication replays the initial Hodge/chain-space computations and the degree-zero/one differential calculations. There are 43 exact full cells; other interior dimensions remain unknown. See the [certification details](verification/b4/differential-certification.md).
