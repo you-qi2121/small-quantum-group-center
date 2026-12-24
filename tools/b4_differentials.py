@@ -6,7 +6,7 @@ All matrix entries and composition checks are integral; ranks are computed
 modulo 1000003 and combined with geometric lower bounds over characteristic zero.
 """
 from collections import Counter, defaultdict
-from functools import cache
+from functools import cache, lru_cache
 from itertools import combinations, combinations_with_replacement
 from math import comb
 from pathlib import Path
@@ -70,7 +70,7 @@ def insert(values,value,exterior):
     pos=sum(v<value for v in values)
     return values[:pos]+(value,)+values[pos:],pos
 
-@cache
+@lru_cache(maxsize=100000)
 def root_action(f,term):
     result=Counter()
     for segment,values in enumerate(term):

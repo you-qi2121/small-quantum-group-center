@@ -4334,7 +4334,7 @@
         [
           39,
           52,
-          null,
+          35,
           null,
           null,
           null,
@@ -4343,7 +4343,7 @@
         [
           44,
           82,
-          null,
+          56,
           null,
           null,
           null,
@@ -4353,7 +4353,7 @@
         [
           46,
           128,
-          null,
+          91,
           null,
           null,
           null,
@@ -4404,7 +4404,7 @@
           24,
           148,
           559,
-          null,
+          692,
           null,
           null,
           null,
@@ -4419,8 +4419,8 @@
           16,
           81,
           316,
-          null,
-          null,
+          680,
+          692,
           null,
           null,
           null,
@@ -4440,9 +4440,9 @@
           532,
           326,
           180,
-          null,
-          null,
-          null,
+          91,
+          56,
+          35,
           20,
           10,
           4,
@@ -4489,17 +4489,17 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 3614,
+          "multiplicity": 4404,
           "dimension": 1
         },
         {
           "highest_weight_latex": "L\\left(\\alpha_{1}+\\alpha_{2}+\\alpha_{3}+\\alpha_{4}\\right)",
-          "multiplicity": 329,
+          "multiplicity": 471,
           "dimension": 9
         },
         {
           "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+2\\alpha_{3}+2\\alpha_{4}\\right)",
-          "multiplicity": 16,
+          "multiplicity": 26,
           "dimension": 36
         }
       ],
@@ -4552,6 +4552,32 @@
                 1
               ],
               "multiplicity": 4,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 82,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 1,
               "dimension": 9
             }
           ]
@@ -4785,6 +4811,42 @@
           ]
         },
         {
+          "row": 12,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 152,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 48,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 3,
+              "dimension": 36
+            }
+          ]
+        },
+        {
           "row": 13,
           "column": 1,
           "constituents": [
@@ -4842,6 +4904,78 @@
                 2
               ],
               "multiplicity": 1,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 140,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 44,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 4,
+              "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 152,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 48,
+              "dimension": 9
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "multiplicity": 3,
               "dimension": 36
             }
           ]
@@ -5033,6 +5167,32 @@
           ]
         },
         {
+          "row": 14,
+          "column": 8,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 82,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 9
+            }
+          ]
+        },
+        {
           "row": 15,
           "column": 3,
           "constituents": [
@@ -5215,11 +5375,11 @@
           ]
         }
       ],
-      "known_dimension_subtotal": 7151,
-      "invariant_dimension_lower_bound": 6361,
-      "nontrivial_dimension_lower_bound": 5706,
-      "dimension_lower_bound": 12067,
-      "local_verification": "83 exact cells. The entire first interior column is certified. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+      "known_dimension_subtotal": 9579,
+      "invariant_dimension_lower_bound": 6510,
+      "nontrivial_dimension_lower_bound": 6489,
+      "dimension_lower_bound": 12999,
+      "local_verification": "92 exact cells. The first two interior columns are complete. In column three the entries at (12,3) and (13,3) have dimensions 692 and 680. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
       "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
     },
     {

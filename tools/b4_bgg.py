@@ -76,10 +76,28 @@ def ordered(last, word):
     return ((word,1),)
 
 @cache
+def division_path(u,v,weight):
+    """Minimize intermediate PBW heights among valid left descents."""
+    def height(a,z):
+        return sum(dot(a,weight)) - sum(dot(z,weight))
+    choices = []
+    for i in range(4):
+        t = reflect(i,v)
+        if len(words[t]) >= len(words[v]):
+            continue
+        if t == u:
+            return height(u,v),0,i
+        x = reflect(i,u)
+        assert x in parents[t]
+        peak,work,_ = division_path(x,t,weight)
+        choices.append((max(peak,height(u,v)),work+height(x,t),i))
+    return min(choices)
+
+@cache
 def operator(u,v,weight):
     """Monic Verma inclusion on a Bruhat cover by exact PBW right division."""
     assert u in parents[v]
-    i = words[v][-1]
+    _,_,i = division_path(u,v,weight)
     f = d.SIMPLES[i]
     t = reflect(i,v)
     n = dot(t,weight)[i] - dot(v,weight)[i]
@@ -89,10 +107,19 @@ def operator(u,v,weight):
     x = reflect(i,u)
     m = dot(x,weight)[i] - dot(u,weight)[i]
     assert x in parents[t] and m > 0
+    # Normalize the preceding operator first. Multiplication one generator
+    # at a time combines equal PBW words before further commutators expand.
     numerator = Counter()
     for word,c in operator(x,t,weight):
-        for monomial,a in ordered(f, (f,)*n + word):
+        for monomial,a in ordered(f, word):
             numerator[monomial] += a*c
+    for _ in range(n):
+        product = Counter()
+        for word,c in numerator.items():
+            if c:
+                for monomial,a in ordered(f, (f,) + word):
+                    product[monomial] += a*c
+        numerator = product
     out = []
     for word,c in numerator.items():
         if c:
@@ -180,7 +207,7 @@ def rank(columns):
         result += 1
     return result
 
-def paired(incoming, outgoing, sample=1):
+def paired(incoming, outgoing, sample=1, adaptive=False):
     """Exact ranks of consecutive maps, assuming outgoing * incoming = 0.
 
     The columns of the incoming map and rows of the outgoing map are
@@ -202,6 +229,29 @@ def paired(incoming, outgoing, sample=1):
             if v:
                 buckets[len(v)].add((side,j))
                 for k in v:support[side][k].add(j)
+    # In adaptive mode also index middle coordinates by incidence count.
+    small = defaultdict(set)
+    if adaptive:
+        for side,rows in enumerate(support):
+            for i,row in enumerate(rows):
+                if row:
+                    small[len(row)].add((side,i))
+
+    def choices(n):
+        while not small[min(small)]:
+            del small[min(small)]
+        h = min(small)
+        # Estimate the number of products introduced by the pivot. Prefer
+        # ties that erase more incidences from the orthogonal family.
+        for side,i in islice(small[h],8):
+            vs = vectors[side]
+            j = min(support[side][i],key=lambda j:len(vs[j]))
+            yield ((len(vs[j])-1)*(h-1),-len(support[1-side][i]),side,j,i)
+        for side,j in islice(buckets[n],8):
+            rs = support[side]
+            i = min(vectors[side][j],key=lambda i:len(rs[i]))
+            yield ((n-1)*(len(rs[i])-1),-len(support[1-side][i]),side,j,i)
+
     ranks=[0,0]
     while buckets:
         n=min(buckets)
@@ -215,7 +265,10 @@ def paired(incoming, outgoing, sample=1):
             rows,opp = support[side],support[1-side]
             i = min(w,key=lambda k:(len(rows[k]),-len(opp[k]),abs(w[k]),k))
             return ((len(rows[i])-1)*(n-1)-len(opp[i]),side,j,i)
-        if sample == 1:
+        if adaptive:
+            _,_,side,j,i = min(choices(n))
+            buckets[len(vectors[side][j])].remove((side,j))
+        elif sample == 1:
             _,side,j,i = score(buckets[n].pop())
         else:
             _,side,j,i = min(map(score,islice(buckets[n],sample)))
@@ -223,6 +276,11 @@ def paired(incoming, outgoing, sample=1):
         cols,rows=vectors[side],support[side]
         w=cols[j]
         opp=support[1-side]
+        if adaptive:
+            for k in w:
+                small[len(rows[k])].remove((side,k))
+            if opp[i]:
+                small[len(opp[i])].remove((1-side,i))
         for k in w:rows[k].remove(j)
         for l in tuple(rows[i]):
             v=cols[l]
@@ -251,6 +309,10 @@ def paired(incoming, outgoing, sample=1):
             del v[i]
             assert v
             buckets[len(v)].add((1-side,l))
+        if adaptive:
+            for k in w:
+                if rows[k]:
+                    small[len(rows[k])].add((side,k))
         opp[i].clear()
         cols[j]=None
         ranks[side]+=1
@@ -269,7 +331,10 @@ def certify(row,col,weight,ch):
                 composition[j] += c*a
         assert not any(composition.values())
     d.root_action.cache_clear()
-    if col == 2 and row in (4,5) and weight == b.ZERO:
+    if ((weight == b.ZERO and (row,col) in {(6,2),(7,2),(8,2),(9,2),(12,3)})
+            or (weight == b.VECTOR and (row,col)==(10,3))):
+        ranks = paired(incoming, outgoing, adaptive=True)
+    elif col == 2 and row in (4,5) and weight == b.ZERO:
         ranks = paired(incoming, outgoing, sample=12 if row == 5 else 1)
     else:
         ranks = list(map(rank,(incoming,outgoing)))
@@ -299,7 +364,8 @@ FILE = b.RECEIPT.with_name('higher-bgg.json')
 def targets():
     # (2,1) is an independent overlap with the low-degree verifier.
     return ([(r,1,False) for r in range(2,16)] +
-            [(r,2,6 <= r <= 8) for r in range(4,15)])
+            [(r,2,False) for r in range(4,15)] +
+            [(r,3,r < 12) for r in range(10,14)])
 
 def verify():
     saved = json.loads(FILE.read_text(encoding='utf-8'))
@@ -308,9 +374,9 @@ def verify():
     if os.environ.get('GITHUB_ACTIONS') == 'true' and sys.platform == 'linux':
         # Distribute the largest independent cells across the Linux runner.
         from concurrent.futures import ProcessPoolExecutor
-        order = {(9,2):0, (5,2):1, (10,2):2}
+        order = {(7,2):0, (6,2):1, (8,2):2, (12,3):3, (9,2):4, (5,2):5, (10,2):6}
         jobs = sorted(zip(saved,targets()),key=lambda item:order.get(item[1][:2],3))
-        with ProcessPoolExecutor(max_workers=3) as pool:
+        with ProcessPoolExecutor(max_workers=4) as pool:
             pending = [(pool.submit(cell,*params),entry) for entry,params in jobs]
             for task,entry in pending:
                 assert task.result() == entry

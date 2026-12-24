@@ -286,7 +286,7 @@ def family_body(file,rows):
         b4 = next(r for r in rows if r['id']=='b4-principal')
         entries = [v for row in b4['table'] for v in row]
         body += (f'<p class="family-note"><a href="#b4-principal">B₄ principal block</a> · '
-                 f'{sum(v is not None for v in entries)} of {len(entries)} entries are exact. '
+                 f'{sum(v is not None for v in entries)} of {len(entries)} entries are exact. The first two interior columns are complete. '
                  f'The center has dimension at least {fmt(b4["dimension_lower_bound"])}, '
                  f'including at least {fmt(b4["invariant_dimension_lower_bound"])} invariant dimensions. '
                  'A question mark denotes an unresolved total.</p>')

@@ -1,6 +1,6 @@
 # Higher BGG calculations for the B₄ principal block
 
-The B₄ principal block has 83 exact cells out of 153, including the full first interior column. The full center has dimension at least 12,067, with at least 6,361 invariant and 5,706 nontrivial dimensions. The exact entries sum to 7,151.
+The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 12,999, with at least 6,510 invariant and 6,489 nontrivial dimensions. The exact entries sum to 9,579.
 
 ## Multiplicities
 
@@ -28,15 +28,19 @@ A question mark leaves the invariant multiplicity and total open. Reflection sen
 | (15,1) | (14,16) | 15 | 0 | 0 | 15 |
 | (4,2) | (2,6) | 10 | 0 | 0 | 10 |
 | (5,2) | (3,7) | 20 | 0 | 0 | 20 |
-| (6,2) | (4,8) | ? | 0 | 0 | ? |
-| (7,2) | (5,9) | ? | 0 | 0 | ? |
-| (8,2) | (6,10) | ? | 1 | 0 | ? |
+| (6,2) | (4,8) | 35 | 0 | 0 | 35 |
+| (7,2) | (5,9) | 56 | 0 | 0 | 56 |
+| (8,2) | (6,10) | 82 | 1 | 0 | 91 |
 | (9,2) | (7,11) | 108 | 8 | 0 | 180 |
 | (10,2) | (8,12) | 128 | 22 | 0 | 326 |
 | (11,2) | (9,13) | 136 | 32 | 3 | 532 |
 | (12,2) | (10,14) | 127 | 32 | 4 | 559 |
 | (13,2) | (11,15) | 100 | 20 | 1 | 316 |
 | (14,2) | (12,16) | 64 | 5 | 0 | 109 |
+| (10,3) | (7,13) | ? | 12 | 0 | ? |
+| (11,3) | (8,14) | ? | 31 | 0 | ? |
+| (12,3) | (9,15) | 152 | 48 | 3 | 692 |
+| (13,3) | (10,16) | 140 | 44 | 4 | 680 |
 
 The overlap at (2,1) agrees with the [degree-one calculation](differential-certification.md).
 For instance, at (12,2) the trivial multiplicity is 1,982 − 652 − 1,203 = 127.
@@ -59,7 +63,7 @@ length-two interval have opposite signs. The verifier checks these relations thr
 
 For a cover u < v, normalize the Verma inclusion to have leading coefficient one in the PBW
 filtration. For v = sᵢu the operator is fᵢ raised to the power given by the i-th simple-root
-coordinate of u·λ − v·λ. Otherwise choose a left descent i of v from the stored reduced expression.
+coordinate of u·λ − v·λ. Otherwise choose a left descent i of v that minimizes the largest intermediate root height along the division path.
 Write t = sᵢv and x = sᵢu. Then x < t is a cover. If Y is the already constructed operator
 from x to t, and the powers on x to u and t to v are m and n, the desired X satisfies
 
@@ -87,7 +91,7 @@ There are no nontrivial constituents.
 At (5,2) the middle space has dimension 28,037. The two ranks are 9,053 and 18,964,
 so this cell and (14,11) each contain exactly 20 trivial copies and no other summands.
 
-For these two calculations we eliminate the two matrices together over the rationals.
+For these calculations we eliminate the two matrices together over the rationals.
 The incoming columns and outgoing rows are vectors on the middle coordinates.
 Their spans are orthogonal because the composition vanishes. Choose a vector
 with a nonzero pivot, eliminate its pivot coordinate in its own family, then
@@ -97,16 +101,43 @@ in the opposite span supported on the deleted coordinate would have to pair
 to zero with the pivot vector and hence vanish. The reduced families remain
 orthogonal. Counting pivots separately therefore recovers both ranks.
 
-At (9,2), separate rational elimination gives 15,486 − 4,933 − 10,445 = 108
+At (9,2), separate and paired rational elimination agree and give 15,486 − 4,933 − 10,445 = 108
 trivial copies. The eight vector copies contribute 72 more dimensions.
 Lefschetz reflection gives the same dimension 180 at (14,7). The previous
 bound of 92 invariant copies increases by 16 in each of the six positions
 from (9,2) to (14,7), adding 96 to the full-center lower bound.
 
+## Completing column two and continuing column three
+
+For the invariant calculations at (6,2) through (9,2) and (12,3), as well as
+the vector calculation at (10,3), the paired algorithm samples both short
+vectors and coordinates of low incidence. This changes the order of rational
+elimination. Every pivot still uses the orthogonality argument above.
+
+| Atlas (a,b) | Weight | Middle dimension | Incoming rank | Outgoing rank | Multiplicity |
+|---|---|---:|---:|---:|---:|
+| (6,2) | Trivial | 30,756 | 10,088 | 20,633 | 35 |
+| (7,2) | Trivial | 28,550 | 9,111 | 19,383 | 56 |
+| (8,2) | Trivial | 22,450 | 7,231 | 15,137 | 82 |
+| (8,2) | V | 2,746 | 648 | 2,097 | 1 |
+| (10,3) | V | 10,451 | 2,730 | 7,709 | 12 |
+| (11,3) | V | 4,260 | 1,097 | 3,132 | 31 |
+| (12,3) | Trivial | 10,910 | 3,649 | 7,109 | 152 |
+| (12,3) | V | 1,352 | 343 | 961 | 48 |
+| (12,3) | A | 236 | 56 | 177 | 3 |
+| (13,3) | Trivial | 3,163 | 1,059 | 1,964 | 140 |
+| (13,3) | V | 317 | 81 | 192 | 44 |
+| (13,3) | A | 48 | 16 | 28 | 4 |
+
+At (12,3), 152 + 48 × 9 + 3 × 36 = 692. The reflected cell (13,4) has
+the same decomposition. At (13,3), 140 + 44 × 9 + 4 × 36 = 680.
+This is a midpoint. The remaining third-column rows displayed with a question
+mark have exact nontrivial multiplicities and unresolved invariant multiplicities.
+
 ## Bounds on the full center
 
 Apply Lefschetz injection and reflection to each computed multiplicity, taking the maximum
-for each cell and highest weight before summing. This gives at least 6,361 trivial copies,
-530 vector copies and 26 adjoint copies, hence at least 12,067 dimensions.
+for each cell and highest weight before summing. This gives at least 6,510 trivial copies,
+617 vector copies and 26 adjoint copies, hence at least 12,999 dimensions.
 The combined verifier checks these bounds against the known entries and keeps unresolved
 total dimensions null.

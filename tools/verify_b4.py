@@ -250,7 +250,22 @@ def compute():
     from b4_bgg import FILE, targets
     cells = json.loads(FILE.read_text(encoding='utf-8'))
     assert [(c['row'],c['column'],c['dimension'] is None) for c in cells] == targets()
+    # Keep the first receipt intact. Independently enumerate the character
+    # for each additional bidegree before accepting its matrix records.
     initial = {(c['row'],c['column']):c['weights'] for c in result['bgg_chain_bounds']}
+    for a,c,_ in targets():
+        if (a,c) in initial:
+            continue
+        ch = character(a,c)
+        candidates = sorted({dominant(w)[0] for w in ch if dominant(w)[1]==a-c})
+        entries = []
+        for weight in candidates:
+            left,middle,right = chain_dimensions(ch,a,c,weight)
+            entries.append(dict(weight=list(weight),dimension=dimension(weight),
+                                chain_dimensions=[left,middle,right],
+                                lower=max(0,middle-left-right),upper=middle))
+        initial[a,c] = entries
+        result['bgg_chain_bounds'].append(dict(row=a,column=c,weights=entries))
     lower = {(e['row'],e['column'],tuple(e['weight'])):e['multiplicity_lower_bound']
              for e in result['propagated_multiplicity_bounds']}
     for cell in cells:
@@ -291,6 +306,11 @@ def compute():
             if value is not None:
                 assert sum(dimension(w)*m for (r,k,w),m in lower.items() if (r,k)==(a,c)) == value
     for cell in cells:
+        if cell['dimension'] is None:
+            # Unknown trivial multiplicities still obey the middle-space bound.
+            a,c = cell['row'],cell['column']
+            trivial = next(e for e in initial[a,c] if not any(e['weight']))
+            assert trivial['lower'] <= lower[a,c,ZERO] <= trivial['upper']
         for rec in cell['weights']:
             assert lower[cell['row'],cell['column'],tuple(rec['weight'])] == rec['multiplicity']
     result['propagated_multiplicity_bounds'] = [
@@ -332,7 +352,7 @@ def catalog_record(result):
             'invariant_dimension_lower_bound':result['invariant_dimension_lower_bound'],
             'nontrivial_dimension_lower_bound':result['nontrivial_dimension_lower_bound'],
             'dimension_lower_bound':result['dimension_lower_bound'],
-            'local_verification':f"{result['known_cells']} exact cells. The entire first interior column is certified. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+            'local_verification':f"{result['known_cells']} exact cells. The first two interior columns are complete. In column three the entries at (12,3) and (13,3) have dimensions 692 and 680. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
             'assumptions':'Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used.'}
 
 def verify():
