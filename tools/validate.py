@@ -1,3 +1,4 @@
+from site_pages import PAGES, NAV, record_page
 from annotate_nontrivial_cells import annotations
 from verify_b4 import verify as verify_b4
 from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint, verify_d4_incoming_rank_profile, verify_d4_invariant_bounds, verify_d4_nontrivial_vanishing, verify_d4_weight_traces, verify_f4_weight_ranks
@@ -83,6 +84,10 @@ class Links(HTMLParser):
     in_record=False
     def handle_starttag(self,tag,attrs):
         if tag=='article':
+            self.entries.append(dict(attrs)['id'])
+        if tag=='a' and dict(attrs).get('aria-current')=='page':
+            self.current.append(dict(attrs)['href'])
+        if tag=='article':
             self.in_record=True
             self.record_ids=set()
             self.record_fragments=set()
@@ -113,7 +118,13 @@ class Links(HTMLParser):
             missing=self.record_fragments-self.record_ids
             assert not missing, f'Missing fragment targets inside record: {sorted(missing)}'
             self.in_record=False
-for name in ['index','type-a','singular','other-types','references']:Links().feed((ROOT/f'{name}.html').read_text(encoding='utf-8'))
+for name in PAGES:
+    parser = Links()
+    parser.entries, parser.current = [], []
+    parser.feed((ROOT/name).read_text(encoding='utf-8'))
+    assert parser.current == ([name] if name in NAV else []), name
+    expected_ids = [r['id'] for r in records if record_page(r)==name]
+    assert sorted(parser.entries) == sorted(expected_ids), name
 for m in range(2,9):
     with zipfile.ZipFile(ROOT/f'downloads/sl{m}.zip') as z:
         assert z.testzip() is None
@@ -148,5 +159,5 @@ assert '9 of 68' not in (ROOT/'type-a.html').read_text(encoding='utf-8')
 with zipfile.ZipFile(ROOT/'downloads/sl8.zip') as z:
     assert 'packages/sl8/verify_certificate.py' in z.namelist()
     assert 'downloads/sl8-proof-source.zip' in z.namelist()
-print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, five pages, seven ZIP archives, {len(inv)} original-file hashes.')
+print(f'PASS: {len(records)} records, dimension and representation sums, SQLite, {len(NAV)} pages and legacy links, seven ZIP archives, {len(inv)} original-file hashes.')
 print(f'PASS: {len(flag["files"])} flag-archive hashes and both rerun certificate bindings.')

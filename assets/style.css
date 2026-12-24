@@ -20,3 +20,20 @@
 .decomposition-degrees span{white-space:nowrap}
 
 nav{background:var(--paper);z-index:1}.theorem{margin:28px 0;padding:28px;border:1px solid var(--line);border-left:3px solid var(--accent);background:#fcfcf8}.theorem .eyebrow{font-size:10px}.theorem .source{font-size:12px}.theorem sup sub{font-size:.75em}@media(max-width:600px){.theorem{padding:20px 16px}.theorem h2{font-size:25px}}
+
+.block-group{scroll-margin-top:20px;margin-top:24px}
+.block-group>h2{margin-bottom:15px}
+.block-group>.muted{margin:-4px 0 18px}
+.record h3{font:normal 36px/1.2 Georgia,serif;margin:0 0 18px}
+.record h3 sub{font-size:.65em}
+.record .subset{font-size:21px;margin-left:10px;color:var(--muted);white-space:nowrap}
+.family-note{font-size:14px;line-height:1.8;margin:24px 0 0}
+.record:target{border-color:var(--accent);scroll-margin-top:20px}
+@media(max-width:900px){.layout{grid-template-columns:175px minmax(0,1fr)}nav a{gap:9px}}
+@media(max-width:600px){
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:6px 0}
+  nav a{padding:7px 0;white-space:normal;align-items:baseline;line-height:1.45}
+  .record .subset{font-size:17px;margin-left:4px}
+}
+
+.family-jumps{display:flex;gap:8px 22px;flex-wrap:wrap}

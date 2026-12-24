@@ -1,5 +1,6 @@
 """Build, validate, and stage one consistent research snapshot for publication."""
 from pathlib import Path
+from site_pages import PAGES
 import argparse
 import hashlib
 import json
@@ -42,7 +43,7 @@ def main():
     if stage.exists():
         raise SystemExit('_site already exists. Choose a clean checkout for a new staged build.')
     stage.mkdir()
-    for name in ['index.html', 'type-a.html', 'singular.html', 'other-types.html', 'references.html',
+    for name in [*PAGES,
                  '.nojekyll', 'README.md', 'PROVENANCE.md', 'VALIDATION.md', 'requirements.txt']:
         shutil.copy2(ROOT / name, stage / name)
     for name in ['assets', 'data', 'downloads']:

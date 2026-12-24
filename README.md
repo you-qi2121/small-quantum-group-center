@@ -1,6 +1,6 @@
 # Small Quantum Group Center Atlas
 
-Five-page research website and downloadable catalog of the G-structure on
+Research website and downloadable catalog of the G-structure on
 the center of the principal block, together with singular blocks and other types.
 
 Open `index.html` directly, or run `python -m http.server 8000` and visit
@@ -23,8 +23,14 @@ The theorem applies in every rank. The catalog and certificate labels below desc
 0. Introduction: `index.html`
 1. Type A principal blocks (records for m=2,…,8 and verification through m=11): `type-a.html`
 2. Type A singular blocks: `singular.html`
-3. Other Lie types: `other-types.html`
-4. References and computation methods: `references.html`
+3. Type B — `type-b.html`
+4. Type C — `type-c.html`
+5. Type D — `type-d.html`
+6. Exceptional Types — `exceptional.html`
+7. References and computation methods — `references.html`
+
+Each family lists principal blocks first and shows singular blocks when available.
+Earlier links to records on `other-types.html` forward to the corresponding family.
 
 ## Code and verification
 
