@@ -6,6 +6,18 @@ the center of the principal block, together with singular blocks and other types
 Open `index.html` directly, or run `python -m http.server 8000` and visit
 http://localhost:8000. The website needs no build step or external service.
 
+## Type A theorem and references
+
+For G = SL_m(C), m >= 2, and q of odd order ell > m with gcd(ell,m) = 1 (with K_i^ell = 1), every block center is G-invariant. For a block with Young stabilizer W_P, its center is isomorphic as a vector space to DH_m^{W_P}. The algebra structure is the transported differential-operator product with the Todd correction; the correction is the identity for the principal block. The geometric bigrading is z_P^{a,b} = (DH_m^{W_P})^{N_P-a,b}, where N_P = dim(G/P).
+
+Sources by Nicolas Hemelsoet, Anna Lachowska and You Qi:
+
+- [G-invariance of small quantum group centers in type A](assets/papers/G_invariance_of_center.pdf), Theorem 1.1 and Corollaries 6.2–6.3. Preliminary manuscript dated 23 December 2026; proofreading in progress, arXiv submission forthcoming.
+- [On the principal block center of u_q(sl_m) and diagonal coinvariants](https://arxiv.org/abs/2612.22500).
+- [On the singular block center of u_q(sl_m) and diagonal coinvariants](https://arxiv.org/abs/2612.35117).
+
+The theorem applies in every rank. The catalog and certificate labels below describe the separately available computational evidence.
+
 ## Pages
 
 0. Introduction: `index.html`

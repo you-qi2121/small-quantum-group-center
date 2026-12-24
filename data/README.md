@@ -30,7 +30,11 @@ affine Springer bound. The `dimension_lower_bound` field also includes
 certified nontrivial constituents.
 See [the D4/F4 calculation](verification/d4-f4/README.md) for the proof and scope.
 SL6/SL7 flag-induction certificates are recovered and rerun. Their full-center
-dimensions remain conditional on the manuscript's invariant dimension theorem.
+dimensions also follow from the Type A theorem and references below.
 A full bigraded table is not bundled; matrix-input certificates are not such a table.
 
 See [Data, code and verification files](ARTIFACTS.md) for the repository inventory and verification limits.
+
+## Type A theorem
+
+Under odd root order ell > m and gcd(ell,m) = 1, every block center of u_q(sl_m) is G-invariant and isomorphic as a vector space to DH_m^{W_P}. The algebra structure uses the transported operator product with the Todd correction. See [Hemelsoet–Lachowska–Qi, preliminary G-invariance manuscript](../assets/papers/G_invariance_of_center.pdf), Theorem 1.1 and Corollary 6.3, together with the [principal](https://arxiv.org/abs/2612.22500) and [singular](https://arxiv.org/abs/2612.35117) companion papers. The preliminary manuscript is being proofread; its arXiv submission is forthcoming. Computational statuses in the catalog retain their original evidence scope.

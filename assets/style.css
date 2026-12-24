@@ -18,3 +18,5 @@
 .cell-decompositions li:target{background:#e8eee8;outline:1px solid var(--accent)}
 .decomposition-degrees{display:flex;gap:.15rem 1rem;flex-wrap:wrap}
 .decomposition-degrees span{white-space:nowrap}
+
+nav{background:var(--paper);z-index:1}.theorem{margin:28px 0;padding:28px;border:1px solid var(--line);border-left:3px solid var(--accent);background:#fcfcf8}.theorem .eyebrow{font-size:10px}.theorem .source{font-size:12px}.theorem sup sub{font-size:.75em}@media(max-width:600px){.theorem{padding:20px 16px}.theorem h2{font-size:25px}}
