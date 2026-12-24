@@ -55,9 +55,9 @@
     4,
     1
   ],
-  "known_cells": 81,
+  "known_cells": 83,
   "total_cells": 153,
-  "known_dimension_subtotal": 7111,
+  "known_dimension_subtotal": 7151,
   "table": [
     [
       1
@@ -87,7 +87,7 @@
     [
       32,
       34,
-      null,
+      20,
       null,
       null,
       null
@@ -204,7 +204,7 @@
       null,
       null,
       null,
-      null,
+      20,
       10,
       4,
       1
@@ -4943,6 +4943,23 @@
             0
           ],
           "multiplicity": 10,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "dimension": 20,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 20,
           "dimension": 1
         }
       ]

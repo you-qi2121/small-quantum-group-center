@@ -1,6 +1,6 @@
 # Higher BGG calculations for the B₄ principal block
 
-The B₄ principal block has 81 exact cells out of 153, including the full first interior column. The full center has dimension at least 12,067, with at least 6,361 invariant and 5,706 nontrivial dimensions. The exact entries sum to 7,111.
+The B₄ principal block has 83 exact cells out of 153, including the full first interior column. The full center has dimension at least 12,067, with at least 6,361 invariant and 5,706 nontrivial dimensions. The exact entries sum to 7,151.
 
 ## Multiplicities
 
@@ -27,7 +27,7 @@ A question mark leaves the invariant multiplicity and total open. Reflection sen
 | (14,1) | (13,15) | 32 | 0 | 0 | 32 |
 | (15,1) | (14,16) | 15 | 0 | 0 | 15 |
 | (4,2) | (2,6) | 10 | 0 | 0 | 10 |
-| (5,2) | (3,7) | ? | 0 | 0 | ? |
+| (5,2) | (3,7) | 20 | 0 | 0 | 20 |
 | (6,2) | (4,8) | ? | 0 | 0 | ? |
 | (7,2) | (5,9) | ? | 0 | 0 | ? |
 | (8,2) | (6,10) | ? | 1 | 0 | ? |
@@ -84,7 +84,10 @@ At (4,2), the neighboring chain dimensions are 7,876, 19,687 and 34,239.
 The incoming rank is 6,108 and the outgoing rank is 13,569, leaving 10 trivial copies.
 There are no nontrivial constituents.
 
-For this calculation we eliminate the two matrices together over the rationals.
+At (5,2) the middle space has dimension 28,037. The two ranks are 9,053 and 18,964,
+so this cell and (14,11) each contain exactly 20 trivial copies and no other summands.
+
+For these two calculations we eliminate the two matrices together over the rationals.
 The incoming columns and outgoing rows are vectors on the middle coordinates.
 Their spans are orthogonal because the composition vanishes. Choose a vector
 with a nonzero pivot, eliminate its pivot coordinate in its own family, then

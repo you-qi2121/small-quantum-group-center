@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from functools import cache, lru_cache
 from math import gcd
+from itertools import islice
 import hashlib
 import json
 import sys
@@ -179,7 +180,7 @@ def rank(columns):
         result += 1
     return result
 
-def paired(incoming, outgoing):
+def paired(incoming, outgoing, sample=1):
     """Exact ranks of consecutive maps, assuming outgoing * incoming = 0.
 
     The columns of the incoming map and rows of the outgoing map are
@@ -207,11 +208,21 @@ def paired(incoming, outgoing):
         if not buckets[n]:
             del buckets[n]
             continue
-        side,j=buckets[n].pop()
+        # Sample short vectors to reduce fill on the larger complexes.
+        def score(pair):
+            side,j = pair
+            w = vectors[side][j]
+            rows,opp = support[side],support[1-side]
+            i = min(w,key=lambda k:(len(rows[k]),-len(opp[k]),abs(w[k]),k))
+            return ((len(rows[i])-1)*(n-1)-len(opp[i]),side,j,i)
+        if sample == 1:
+            _,side,j,i = score(buckets[n].pop())
+        else:
+            _,side,j,i = min(map(score,islice(buckets[n],sample)))
+            buckets[n].remove((side,j))
         cols,rows=vectors[side],support[side]
         w=cols[j]
         opp=support[1-side]
-        i=min(w,key=lambda k:(len(rows[k]),-len(opp[k]),abs(w[k]),k))
         for k in w:rows[k].remove(j)
         for l in tuple(rows[i]):
             v=cols[l]
@@ -258,8 +269,8 @@ def certify(row,col,weight,ch):
                 composition[j] += c*a
         assert not any(composition.values())
     d.root_action.cache_clear()
-    if col == 2 and row == 4 and weight == b.ZERO:
-        ranks = paired(incoming, outgoing)
+    if col == 2 and row in (4,5) and weight == b.ZERO:
+        ranks = paired(incoming, outgoing, sample=12 if row == 5 else 1)
     else:
         ranks = list(map(rank,(incoming,outgoing)))
     multiplicity = dims[1]-sum(ranks)
@@ -288,13 +299,24 @@ FILE = b.RECEIPT.with_name('higher-bgg.json')
 def targets():
     # (2,1) is an independent overlap with the low-degree verifier.
     return ([(r,1,False) for r in range(2,16)] +
-            [(r,2,5 <= r <= 8) for r in range(4,15)])
+            [(r,2,6 <= r <= 8) for r in range(4,15)])
 
 def verify():
     saved = json.loads(FILE.read_text(encoding='utf-8'))
     assert len(saved) == len(targets())
-    for entry,params in zip(saved,targets()):
-        assert cell(*params) == entry
+    import os
+    if os.environ.get('GITHUB_ACTIONS') == 'true' and sys.platform == 'linux':
+        # Distribute the largest independent cells across the Linux runner.
+        from concurrent.futures import ProcessPoolExecutor
+        order = {(9,2):0, (5,2):1, (10,2):2}
+        jobs = sorted(zip(saved,targets()),key=lambda item:order.get(item[1][:2],3))
+        with ProcessPoolExecutor(max_workers=3) as pool:
+            pending = [(pool.submit(cell,*params),entry) for entry,params in jobs]
+            for task,entry in pending:
+                assert task.result() == entry
+    else:
+        for entry,params in zip(saved,targets()):
+            assert cell(*params) == entry
     print('PASS B4 higher BGG matrices, integral compositions and rational ranks.')
 
 if __name__ == '__main__':

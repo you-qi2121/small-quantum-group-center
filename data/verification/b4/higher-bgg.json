@@ -866,8 +866,31 @@
   {
     "row": 5,
     "column": 2,
-    "dimension": null,
+    "dimension": 20,
     "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dimension": 1,
+        "chain_dimensions": [
+          12250,
+          28037,
+          45126
+        ],
+        "ranks": [
+          9053,
+          18964
+        ],
+        "multiplicity": 20,
+        "matrix_sha256": [
+          "bae02123400f4be9ac92a20ec36a18b4774e5fe800be572251e4308a59e56879",
+          "3d881e83b0b9bd81421bf6c4813d467efb29cf3550fdad51ed73e31db20ca9fa"
+        ]
+      },
       {
         "weight": [
           1,
