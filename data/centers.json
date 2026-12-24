@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-13",
+  "snapshot_date": "2026-12-24",
   "records": [
     {
       "id": "a1-principal",
@@ -4284,6 +4284,221 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b4-principal",
+      "lie_type": "B4",
+      "m": null,
+      "block": "Principal",
+      "parabolic_subset": [],
+      "dimension": null,
+      "invariant_dimension": null,
+      "g_action": "Nontrivial",
+      "status": "Partial computation",
+      "source": "Hodge\u2013Lefschetz and BGG chain dimensions",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/b4/README.md",
+      "table": [
+        [
+          1
+        ],
+        [
+          4,
+          null
+        ],
+        [
+          9,
+          null,
+          null
+        ],
+        [
+          16,
+          null,
+          null,
+          null
+        ],
+        [
+          24,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          32,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          39,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          44,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          46,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          44,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          39,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          32,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          24,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          16,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          9,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          1,
+          4,
+          9,
+          16,
+          24,
+          32,
+          39,
+          44,
+          46,
+          44,
+          39,
+          32,
+          24,
+          16,
+          9,
+          4,
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 767,
+          "dimension": 1
+        }
+      ],
+      "known_dimension_subtotal": 767,
+      "invariant_dimension_lower_bound": 3460,
+      "nontrivial_dimension_lower_bound": 783,
+      "dimension_lower_bound": 4243,
+      "local_verification": "Recomputed using signed permutations and simple reflections; checked the Weyl length polynomial, quotient characters and BGG chain dimensions. Independent monomial enumeration checks the column-one witnesses. The 9-dimensional module has multiplicity exactly 3 at (i,j)=(12,14). Interior full dimensions and differential ranks are not computed.",
+      "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
     },
     {
       "id": "d4-principal",

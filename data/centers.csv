@@ -37,6 +37,7 @@ b3-j3,B3,,Singular,[3],273,147,Nontrivial,Published computation,HV 2021; reposit
 b3-principal,B3,,Principal,[],553,343,Nontrivial,Published computation,HV 2021; repository,https://github.com/RikVoorhaar/bgg-cohomology/blob/685452dddd7665b171b0f4274f4fac01b9294df0/computations/tables/B3-s0-%5B%5D.tex
 c3-j1-2,C3,,Singular,"[1, 2]",105,35,Nontrivial,Published computation,HV 2021; repository,https://github.com/RikVoorhaar/bgg-cohomology/blob/685452dddd7665b171b0f4274f4fac01b9294df0/computations/tables/C3-s0-%5B1%2C%202%5D.tex
 c3-principal,C3,,Principal,[],609,343,Nontrivial,Published computation,HV 2021; repository,https://github.com/RikVoorhaar/bgg-cohomology/blob/685452dddd7665b171b0f4274f4fac01b9294df0/computations/tables/C3-s0-%5B%5D.tex
+b4-principal,B4,,Principal,[],,,Nontrivial,Partial computation,Hodge–Lefschetz and BGG chain dimensions,https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/b4/README.md
 d4-principal,D4,,Principal,[],2961,2401,Nontrivial,Completed computation,HV repository (partial table),https://github.com/RikVoorhaar/bgg-cohomology/blob/685452dddd7665b171b0f4274f4fac01b9294df0/computations/tables/D4-s0-%5B%5D.tex
 f4-principal,F4,,Principal,[],,,Nontrivial,Partial computation,"Hodge cohomology, symplectic Lefschetz and exact BGG",https://arxiv.org/abs/2104.05113
 g2-j1,G2,,Singular,[1],42,21,Nontrivial,Published computation,HV 2021; repository,https://github.com/RikVoorhaar/bgg-cohomology/blob/685452dddd7665b171b0f4274f4fac01b9294df0/computations/tables/G2-s0-%5B1%5D.tex

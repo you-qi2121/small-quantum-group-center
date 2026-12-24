@@ -1,4 +1,5 @@
 from annotate_nontrivial_cells import annotations
+from verify_b4 import verify as verify_b4
 from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint, verify_d4_incoming_rank_profile, verify_d4_invariant_bounds, verify_d4_nontrivial_vanishing, verify_d4_weight_traces, verify_f4_weight_ranks
 from pathlib import Path
 from html.parser import HTMLParser
@@ -6,6 +7,7 @@ from urllib.parse import unquote,urlsplit
 import csv,hashlib,json,sqlite3,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 records=json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))['records']
+verify_b4()
 assert len({r['id'] for r in records})==len(records)
 for r in records:
     if r['table'] and r['dimension'] is not None:

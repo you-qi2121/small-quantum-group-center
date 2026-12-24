@@ -109,3 +109,7 @@ the deployed site. That build report does not certify every result in the atlas.
 We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).
 
 Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi using Codex.
+
+## B4 initial computation
+
+The [B4 calculation](data/verification/b4/README.md) verifies 33 exact Hodge/Lefschetz cells and BGG multiplicity bounds in 28 interior cells. The G-action is nontrivial: the 9-dimensional module has multiplicity exactly three at (i,j)=(12,14). The full dimension is at least 4,243, including at least 3,460 invariants and 783 nontrivial dimensions. Interior full dimensions remain unknown. Run `python tools/verify_b4.py` to recompute the evidence; this check is included in atlas validation.

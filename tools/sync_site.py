@@ -53,6 +53,7 @@ def main():
         'source_commit': sha,
         'catalog_sha256': hashlib.sha256((ROOT / 'data/centers.json').read_bytes()).hexdigest(),
         'consistency_checks': 'passed',
+        'b4_initial_computation': 'passed: 33 exact cells; 28 BGG chain-space checks; multiplicity bounds and Lefschetz propagation recomputed; no differential ranks claimed',
         'd4_f4_partial_tables': 'passed: complete D4 and partial F4 tables, with Hodge, Lefschetz and BGG receipt checks. BGG differential replay is separate.',
         'sl6_b2_stored_witness_check': 'passed' if args.check_certificates else 'not run',
         'sl6_flag_induction': 'passed' if args.check_certificates else 'not run',

@@ -34,6 +34,14 @@ def table(r):
     marked = {(cell['row'], cell['column']): cell['constituents']
               for cell in r.get('nontrivial_cells', [])}
     partial = {}
+    if r['lie_type'] == 'B4' and r['block'] == 'Principal':
+        evidence = json.loads((ROOT/'data/verification/b4/initial-computation.json').read_text(encoding='utf-8'))
+        for item in evidence['propagated_multiplicity_bounds']:
+            if any(item['weight']):
+                position = item['row'], item['column']
+                assert rows[position[0]][position[1]] is None
+                partial.setdefault(position, []).append({
+                    'weight': item['weight'], 'multiplicity': item['multiplicity_lower_bound']})
     if r['lie_type'] == 'F4' and r['block'] == 'Principal':
         receipts = json.loads((ROOT/'data/verification/d4-f4/f4-weight-ranks.json').read_text(encoding='utf-8'))
         for receipt in receipts:
@@ -142,10 +150,15 @@ def card(r):
             dimension = f"≥ {fmt(r['dimension_lower_bound'])}"
             subtotal = fmt(r['known_dimension_subtotal'])
             extent = f'<p class="muted">The exact cells have combined dimension {subtotal}. The representation list covers those cells. The bound above is for the entire invariant center.</p>'
-        links.extend([repo_link('data/verification/d4-f4/README.md', 'Calculation and sources'),
-                      repo_link('data/verification/d4-f4/edges.json', 'Hodge entries'),
-                      repo_link('data/verification/d4-f4/bgg-cells.json', 'BGG entries'),
-                      repo_link('tools/verify_d4_f4_edges.py', 'Python verifier')])
+        if r['lie_type'] == 'B4':
+            links.extend([repo_link('data/verification/b4/README.md', 'Calculation and sources'),
+                          repo_link('data/verification/b4/initial-computation.json', 'Hodge entries and BGG bounds'),
+                          repo_link('tools/verify_b4.py', 'Python verifier')])
+        else:
+            links.extend([repo_link('data/verification/d4-f4/README.md', 'Calculation and sources'),
+                          repo_link('data/verification/d4-f4/edges.json', 'Hodge entries'),
+                          repo_link('data/verification/d4-f4/bgg-cells.json', 'BGG entries'),
+                          repo_link('tools/verify_d4_f4_edges.py', 'Python verifier')])
         if r['lie_type'] == 'F4':
             links.append(repo_link('data/verification/d4-f4/f4-weight-ranks.json',
                                    'F4 weight computations'))
@@ -221,7 +234,7 @@ sl9_11_note = (
 )
 pages=[('type-a.html','01','Type A principal blocks','The theorem in every rank, with principal-block records for sl₂–sl₈ and verification code for SL₉–SL₁₁.','G-invariance and diagonal harmonics in every rank.',[r for r in records if r['m'] in range(2,9) and r['block']=='Principal'],sl9_11_note+'''<div class="notice">The recovered sl₆ and sl₇ flag-induction verifiers pass: two matrix inputs for sl₆ and thirteen for sl₇, together with exhaustive support. Code, matrices and rerun certificates are in the repository and the rank downloads. The completed sl₈ certificate verifies all 68 required obligations and proves G-invariance under the stated hypotheses. Each publication build reruns the sl₆/sl₇ verifiers and checks the saved complete sl₈ evidence; the full sl₈ numerical computation is a separate reproduction step.</div>'''),
 ('singular.html','02','Type A singular blocks','The theorem for every parabolic type, with computed records indexed by stabilizers J.','G-invariance and parabolic diagonal harmonics.',[r for r in records if r['m'] and r['block']=='Singular'],'''<div class="notice">J lists simple reflections generating the stabilizer in the source convention. Equivalent blocks may appear under several subsets; these are source records, not a count of distinct block classes. Published projective-space computations extend beyond sl₅.</div>'''),
-('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃, C₃, D₄ and F₄ have computed nontrivial G-constituents. The D₄ principal-block table is complete. The F₄ record includes exact Hodge and BGG entries, their Lefschetz reflections, and affine Springer lower bounds.</div>''')]
+('other-types.html','03','Other Lie types','Published G-module decompositions and partial computations.','Where nontrivial symmetries appear.',[r for r in records if not r['m']],'''<div class="notice">B₂, G₂, B₃, B₄, C₃, D₄ and F₄ have verified nontrivial G-constituents. The D₄ principal-block table is complete. The new B₄ record contains 33 exact Hodge/Lefschetz cells and BGG multiplicity bounds: the 9-dimensional module occurs exactly three times in bidegree (i,j) = (12,14). Its full center dimension is at least 4,243; unknown full cell dimensions remain “?”. The F₄ record includes exact Hodge and BGG entries, their Lefschetz reflections, and affine Springer lower bounds.</div>''')]
 for file,no,title,desc,sub,rows,note in pages:
     body=f'<section class="page-heading"><p class="eyebrow">{no} / COMPUTED RECORDS</p><h1>{title}</h1><p class="lead">{sub}</p><p>{desc}</p></section>'
     if file in ('type-a.html', 'singular.html'):

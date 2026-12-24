@@ -66,6 +66,11 @@ def rank_four_cells(lie_type, table, receipt):
 
 
 def annotations(record, receipt):
+    if record['id'] == 'b4-principal':
+        # B4 nontrivial constituents are bounds in unknown cells, not complete decompositions.
+        assert record['dimension'] is None
+        assert all(rep['dimension'] == 1 for rep in record['representations'])
+        return []
     if record['g_action'] != 'Nontrivial':
         assert not any(rep['dimension'] > 1 for rep in record['representations'])
         return []
