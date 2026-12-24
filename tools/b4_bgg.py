@@ -179,6 +179,72 @@ def rank(columns):
         result += 1
     return result
 
+def paired(incoming, outgoing):
+    """Exact ranks of consecutive maps, assuming outgoing * incoming = 0.
+
+    The columns of the incoming map and rows of the outgoing map are
+    orthogonal families on the middle coordinates. A pivot on one side
+    permits deletion of its coordinate on the other side without loss
+    of rank. See data/verification/b4/higher-bgg.md.
+    """
+    left=[dict(col) for col in incoming]
+    right=[{} for _ in range(1+max((max(v,default=-1) for v in outgoing),default=-1))]
+    for k,vec in enumerate(outgoing):
+        for i,c in vec.items():
+            right[i][k]=c
+    size=len(outgoing)
+    vectors=[left,right]
+    support=[[set() for _ in range(size)] for _ in range(2)]
+    buckets=defaultdict(set)
+    for side,vs in enumerate(vectors):
+        for j,v in enumerate(vs):
+            if v:
+                buckets[len(v)].add((side,j))
+                for k in v:support[side][k].add(j)
+    ranks=[0,0]
+    while buckets:
+        n=min(buckets)
+        if not buckets[n]:
+            del buckets[n]
+            continue
+        side,j=buckets[n].pop()
+        cols,rows=vectors[side],support[side]
+        w=cols[j]
+        opp=support[1-side]
+        i=min(w,key=lambda k:(len(rows[k]),-len(opp[k]),abs(w[k]),k))
+        for k in w:rows[k].remove(j)
+        for l in tuple(rows[i]):
+            v=cols[l]
+            buckets[len(v)].remove((side,l))
+            g=gcd(v[i],w[i])
+            a,z=w[i]//g,v[i]//g
+            if a!=1:v={k:a*c for k,c in v.items()}
+            for k,c in w.items():
+                old=v.get(k,0)
+                new=old-z*c
+                if new:
+                    v[k]=new
+                    if not old:rows[k].add(l)
+                else:
+                    del v[k]
+                    rows[k].remove(l)
+            if v:
+                content=gcd(*v.values())
+                if content>1:v={k:c//content for k,c in v.items()}
+                buckets[len(v)].add((side,l))
+            cols[l]=v
+        # Restriction is injective on the opposite span by orthogonality.
+        for l in opp[i]:
+            v=vectors[1-side][l]
+            buckets[len(v)].remove((1-side,l))
+            del v[i]
+            assert v
+            buckets[len(v)].add((1-side,l))
+        opp[i].clear()
+        cols[j]=None
+        ranks[side]+=1
+    return ranks
+
 def certify(row,col,weight,ch):
     degree = row-col
     spaces = [blocks(row,col,weight,i,ch) for i in range(degree-1,degree+2)]
@@ -192,7 +258,10 @@ def certify(row,col,weight,ch):
                 composition[j] += c*a
         assert not any(composition.values())
     d.root_action.cache_clear()
-    ranks = list(map(rank,(incoming,outgoing)))
+    if col == 2 and row == 4 and weight == b.ZERO:
+        ranks = paired(incoming, outgoing)
+    else:
+        ranks = list(map(rank,(incoming,outgoing)))
     multiplicity = dims[1]-sum(ranks)
     assert multiplicity >= 0
     def digest(cols):
@@ -219,7 +288,7 @@ FILE = b.RECEIPT.with_name('higher-bgg.json')
 def targets():
     # (2,1) is an independent overlap with the low-degree verifier.
     return ([(r,1,False) for r in range(2,16)] +
-            [(r,2,r<10) for r in range(4,15)])
+            [(r,2,5 <= r <= 8) for r in range(4,15)])
 
 def verify():
     saved = json.loads(FILE.read_text(encoding='utf-8'))

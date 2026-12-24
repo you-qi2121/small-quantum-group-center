@@ -55,9 +55,9 @@
     4,
     1
   ],
-  "known_cells": 77,
+  "known_cells": 81,
   "total_cells": 153,
-  "known_dimension_subtotal": 6731,
+  "known_dimension_subtotal": 7111,
   "table": [
     [
       1
@@ -80,7 +80,7 @@
     [
       24,
       20,
-      null,
+      10,
       null,
       null
     ],
@@ -125,7 +125,7 @@
     [
       44,
       184,
-      null,
+      180,
       null,
       null,
       null,
@@ -200,12 +200,12 @@
       559,
       532,
       326,
+      180,
       null,
       null,
       null,
       null,
-      null,
-      null,
+      10,
       4,
       1
     ],
@@ -2719,7 +2719,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 92,
+      "multiplicity_lower_bound": 108,
       "dimension": 1
     },
     {
@@ -2899,7 +2899,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 92,
+      "multiplicity_lower_bound": 108,
       "dimension": 1
     },
     {
@@ -3115,7 +3115,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 92,
+      "multiplicity_lower_bound": 108,
       "dimension": 1
     },
     {
@@ -3367,7 +3367,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 92,
+      "multiplicity_lower_bound": 108,
       "dimension": 1
     },
     {
@@ -3655,7 +3655,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 92,
+      "multiplicity_lower_bound": 108,
       "dimension": 1
     },
     {
@@ -3955,7 +3955,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 92,
+      "multiplicity_lower_bound": 108,
       "dimension": 1
     },
     {
@@ -4548,9 +4548,9 @@
     }
   ],
   "hodge_lefschetz_invariant_lower_bound": 3456,
-  "invariant_dimension_lower_bound": 6265,
+  "invariant_dimension_lower_bound": 6361,
   "nontrivial_dimension_lower_bound": 5706,
-  "dimension_lower_bound": 11971,
+  "dimension_lower_bound": 12067,
   "scope": "Hodge edges, low-degree certificates and higher BGG ranks over Q. Bounds use Lefschetz injection and reflection. A null cell has unknown total dimension.",
   "differential_certificate": "differential-certificate.json",
   "exact_interior_cells": [
@@ -4927,6 +4927,50 @@
           ],
           "multiplicity": 15,
           "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "dimension": 10,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 10,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "dimension": 180,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 108,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 8,
+          "dimension": 9
         }
       ]
     },

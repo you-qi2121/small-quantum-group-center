@@ -1,6 +1,6 @@
 # Higher BGG calculations for the B₄ principal block
 
-The B₄ principal block has 77 exact cells out of 153, including the full first interior column. The full center has dimension at least 11,971, with at least 6,265 invariant and 5,706 nontrivial dimensions. The exact entries sum to 6,731.
+The B₄ principal block has 81 exact cells out of 153, including the full first interior column. The full center has dimension at least 12,067, with at least 6,361 invariant and 5,706 nontrivial dimensions. The exact entries sum to 7,111.
 
 ## Multiplicities
 
@@ -26,12 +26,12 @@ A question mark leaves the invariant multiplicity and total open. Reflection sen
 | (13,1) | (12,14) | 54 | 3 | 0 | 81 |
 | (14,1) | (13,15) | 32 | 0 | 0 | 32 |
 | (15,1) | (14,16) | 15 | 0 | 0 | 15 |
-| (4,2) | (2,6) | ? | 0 | 0 | ? |
+| (4,2) | (2,6) | 10 | 0 | 0 | 10 |
 | (5,2) | (3,7) | ? | 0 | 0 | ? |
 | (6,2) | (4,8) | ? | 0 | 0 | ? |
 | (7,2) | (5,9) | ? | 0 | 0 | ? |
 | (8,2) | (6,10) | ? | 1 | 0 | ? |
-| (9,2) | (7,11) | ? | 8 | 0 | ? |
+| (9,2) | (7,11) | 108 | 8 | 0 | 180 |
 | (10,2) | (8,12) | 128 | 22 | 0 | 326 |
 | (11,2) | (9,13) | 136 | 32 | 3 | 532 |
 | (12,2) | (10,14) | 127 | 32 | 4 | 559 |
@@ -78,10 +78,32 @@ column by a nonzero integer and subtracts an integer multiple of the pivot colum
 out common content. These operations preserve rank over the rationals. Subtracting both ranks
 from the middle chain dimension gives the exact characteristic-zero multiplicity.
 
+## Second-column invariant ranks
+
+At (4,2), the neighboring chain dimensions are 7,876, 19,687 and 34,239.
+The incoming rank is 6,108 and the outgoing rank is 13,569, leaving 10 trivial copies.
+There are no nontrivial constituents.
+
+For this calculation we eliminate the two matrices together over the rationals.
+The incoming columns and outgoing rows are vectors on the middle coordinates.
+Their spans are orthogonal because the composition vanishes. Choose a vector
+with a nonzero pivot, eliminate its pivot coordinate in its own family, then
+remove this vector and delete the pivot coordinate on both sides. The rank of
+the pivot family drops by one. The other rank is unchanged because any vector
+in the opposite span supported on the deleted coordinate would have to pair
+to zero with the pivot vector and hence vanish. The reduced families remain
+orthogonal. Counting pivots separately therefore recovers both ranks.
+
+At (9,2), separate rational elimination gives 15,486 − 4,933 − 10,445 = 108
+trivial copies. The eight vector copies contribute 72 more dimensions.
+Lefschetz reflection gives the same dimension 180 at (14,7). The previous
+bound of 92 invariant copies increases by 16 in each of the six positions
+from (9,2) to (14,7), adding 96 to the full-center lower bound.
+
 ## Bounds on the full center
 
 Apply Lefschetz injection and reflection to each computed multiplicity, taking the maximum
-for each cell and highest weight before summing. This gives at least 6,265 trivial copies,
-530 vector copies and 26 adjoint copies, hence at least 11,971 dimensions.
+for each cell and highest weight before summing. This gives at least 6,361 trivial copies,
+530 vector copies and 26 adjoint copies, hence at least 12,067 dimensions.
 The combined verifier checks these bounds against the known entries and keeps unresolved
 total dimensions null.
