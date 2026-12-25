@@ -5,24 +5,13 @@ See data/verification/b4/differential-certification.md for conventions and proof
 All matrix entries and composition checks are integral; ranks are computed
 modulo 1000003 and combined with geometric lower bounds over characteristic zero.
 """
-from collections import Counter, defaultdict
-from functools import cache, lru_cache
-from itertools import combinations, combinations_with_replacement
+from collections import Counter
 from math import comb
 from pathlib import Path
 import hashlib,json,sys
 import verify_b4 as b4
 
-def mul(a,b):
-    out=Counter()
-    for (i,j),v in a.items():
-        for (k,l),w in b.items():
-            if j==k:out[i,l]+=v*w
-    return {k:v for k,v in out.items() if v}
-def bracket(a,b):
-    out=Counter(mul(a,b))
-    for k,v in mul(b,a).items():out[k]-=v
-    return {k:v for k,v in out.items() if v}
+from orthogonal_coefficients import coefficients
 ROOTS=b4.roots()
 POSITIVES=[]
 for root in ROOTS:
@@ -36,87 +25,9 @@ for root in ROOTS:
 NEGATIVES=[{(j,i):v for (i,j),v in mat.items()} for mat in POSITIVES]
 MATRICES=POSITIVES+NEGATIVES+[{(i,i):1,(i+4,i+4):-1} for i in range(4)]
 WEIGHTS=ROOTS+tuple(b4.negative(r) for r in ROOTS)+(b4.ZERO,)*4
-ROOT_INDEX={w:i for i,w in enumerate(WEIGHTS[:32])}
-SIMPLES=[ROOT_INDEX[b4.negative(b4.euclidean(tuple(int(i==k) for k in range(4))))] for i in range(4)]
-
-@cache
-def lie(a,b):
-    matrix=bracket(MATRICES[a],MATRICES[b])
-    if not matrix:return ()
-    wt=b4.add(WEIGHTS[a],WEIGHTS[b])
-    if any(wt):
-        target=ROOT_INDEX[wt];base=MATRICES[target];pivot=next(iter(base))
-        assert matrix.get(pivot,0)%base[pivot]==0
-        coeff=matrix[pivot]//base[pivot]
-        assert matrix=={k:v*coeff for k,v in base.items()}
-        return ((target,coeff),)
-    coeffs=tuple((32+i,matrix[i,i]) for i in range(4) if matrix.get((i,i)))
-    rebuilt=Counter()
-    for index,c in coeffs:
-        for k,v in MATRICES[index].items():rebuilt[k]+=c*v
-    assert matrix=={k:v for k,v in rebuilt.items() if v}
-    return coeffs
-
-@cache
-def phi(b):
-    return tuple((target-16,n-16,c) for n in range(16,32) for target,c in lie(b,n))
-
-@cache
-def sym_action(f,u):
-    return tuple((n-16,-c) for n in range(16,32) for target,c in lie(f,n) if target==16+u)
-
-def insert(values,value,exterior):
-    if exterior and value in values:return None,0
-    pos=sum(v<value for v in values)
-    return values[:pos]+(value,)+values[pos:],pos
-
-@lru_cache(maxsize=100000)
-def root_action(f,term):
-    result=Counter()
-    for segment,values in enumerate(term):
-        for pos,value in enumerate(values):
-            remaining=values[:pos]+values[pos+1:]
-            action=sym_action(f,value) if segment==0 else lie(f,value if segment==1 else value+16)
-            for target,c in action:
-                if segment==1 and target>=16:
-                    for n,u,scalar in phi(target):
-                        vertical,npos=insert(term[2],n,True)
-                        if vertical is None:continue
-                        symmetric,_=insert(term[0],u,False)
-                        sign=1 if (len(remaining)-pos+len(term[2])-npos)%2==0 else -1
-                        result[symmetric,remaining,vertical]-=c*scalar*sign
-                else:
-                    if segment==2:target-=16
-                    updated,newpos=insert(remaining,target,segment!=0)
-                    if updated is not None:
-                        sign=(1 if (newpos-pos)%2==0 else -1) if segment else 1
-                        result[term[:segment]+(updated,)+term[segment+1:]]+=c*sign
-    return {k:v for k,v in result.items() if v}
-
-def apply(f,vector):
-    out=Counter()
-    for term,c in vector.items():
-        for target,v in root_action(f,term).items():out[target]+=c*v
-    return {k:v for k,v in out.items() if v}
-
-@cache
-def grouped(degree,symmetric=False):
-    result=defaultdict(list)
-    choose=combinations_with_replacement if symmetric else combinations
-    for indices in choose(range(16),degree):
-        wt=tuple(sum(ROOTS[i][k] for i in indices) for k in range(4))
-        result[wt].append(indices)
-    return result
-
-def basis(row,col,weight):
-    wt=b4.euclidean(weight);out=[]
-    for h in range(col+1):
-        for sw,ss in grouped(col-h,True).items():
-            for hw,hs in grouped(h).items():
-                vw=tuple(s+x-y for s,x,y in zip(sw,hw,wt))
-                vs=grouped(row+col-h).get(vw,())
-                out.extend((s,hor,v) for s in ss for hor in hs for v in vs)
-    return out
+_module=coefficients(b4,ROOTS,MATRICES,WEIGHTS)
+SIMPLES,lie,phi,sym_action=_module.SIMPLES,_module.lie,_module.phi,_module.sym_action
+apply,root_action,basis=_module.apply,_module.root_action,_module.basis
 
 def columns(col,weight,row=None):
     row=col if row is None else row

@@ -300,6 +300,29 @@ def compute():
             if (a,c) != (2,1):
                 result['exact_interior_cells'].append(dict(row=a,column=c,dimension=value,constituents=constituents))
 
+    # Use negative Hochschild vanishing to check incoming ranks independently.
+    from b4_incoming import FILE as incoming_file
+    profiles = json.loads(incoming_file.read_text(encoding='utf8'))
+    assert [(c['row'],c['column']) for c in profiles]==[
+        (r,k) for k in range(1,N//2+1) for r in range(k,N-k+1)]
+    for profile in profiles:
+        a,c = profile['row'],profile['column']
+        entries = {tuple(x['weight']):x for x in profile['weights']}
+        if (a,c) in initial:
+            assert list(entries)==[tuple(r['weight']) for r in initial[a,c]]
+            for item in initial[a,c]:
+                w = tuple(item['weight'])
+                assert ([0]+entries[w]['chain_dimensions'])[-3:]==item['chain_dimensions']
+        for cell in cells:
+            if (a,c)==(cell['row'],cell['column']):
+                for rec in cell['weights']:
+                    assert entries[tuple(rec['weight'])]['incoming_rank']==rec['ranks'][0]
+        for w,x in entries.items():
+            assert x['lower']<=lower.get((a,c,w),0)<=x['upper']
+        for (r,k,w),mult in lower.items():
+            if mult and (r,k)==(a,c):
+                assert w in entries
+    result['incoming_rank_certificate'] = incoming_file.name
     # Compare every available exact multiplicity with propagated bounds.
     for a,row in enumerate(result['table']):
         for c,value in enumerate(row):
@@ -352,13 +375,15 @@ def catalog_record(result):
             'invariant_dimension_lower_bound':result['invariant_dimension_lower_bound'],
             'nontrivial_dimension_lower_bound':result['nontrivial_dimension_lower_bound'],
             'dimension_lower_bound':result['dimension_lower_bound'],
-            'local_verification':f"{result['known_cells']} exact cells. The first two interior columns are complete. In column three the entries at (12,3) and (13,3) have dimensions 692 and 680. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+            'local_verification':f"{result['known_cells']} exact cells. The first two interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial parts at (9,3) and (12,4) consist of two and 34 vector copies respectively. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
             'assumptions':'Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used.'}
 
 def verify():
     assert json.loads(INITIAL_RECEIPT.read_text(encoding='utf-8')) == compute_initial()
     from b4_differentials import verify as verify_differentials
     verify_differentials()
+    from b4_incoming import verify as verify_incoming
+    verify_incoming()
     from b4_bgg import verify as verify_higher
     verify_higher()
     result = compute()

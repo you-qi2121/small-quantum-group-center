@@ -1,6 +1,6 @@
 # Higher BGG calculations for the B₄ principal block
 
-The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 12,999, with at least 6,510 invariant and 6,489 nontrivial dimensions. The exact entries sum to 9,579.
+The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,071, with at least 6,510 invariant and 6,561 nontrivial dimensions. The exact entries sum to 9,579.
 
 ## Multiplicities
 
@@ -37,10 +37,12 @@ A question mark leaves the invariant multiplicity and total open. Reflection sen
 | (12,2) | (10,14) | 127 | 32 | 4 | 559 |
 | (13,2) | (11,15) | 100 | 20 | 1 | 316 |
 | (14,2) | (12,16) | 64 | 5 | 0 | 109 |
+| (9,3) | (6,12) | ? | 2 | 0 | ? |
 | (10,3) | (7,13) | ? | 12 | 0 | ? |
 | (11,3) | (8,14) | ? | 31 | 0 | ? |
 | (12,3) | (9,15) | 152 | 48 | 3 | 692 |
 | (13,3) | (10,16) | 140 | 44 | 4 | 680 |
+| (12,4) | (8,16) | ? | 34 | 0 | ? |
 
 The overlap at (2,1) agrees with the [degree-one calculation](differential-certification.md).
 For instance, at (12,2) the trivial multiplicity is 1,982 − 652 − 1,203 = 127.
@@ -131,13 +133,26 @@ elimination. Every pivot still uses the orthogonality argument above.
 
 At (12,3), 152 + 48 × 9 + 3 × 36 = 692. The reflected cell (13,4) has
 the same decomposition. At (13,3), 140 + 44 × 9 + 4 × 36 = 680.
-This is a midpoint. The remaining third-column rows displayed with a question
-mark have exact nontrivial multiplicities and unresolved invariant multiplicities.
+This is a midpoint.
+
+## Further third- and fourth-column ranks
+
+| Atlas (a,b) | Weight | Middle dimension | Incoming rank | Outgoing rank | Multiplicity |
+|---|---|---:|---:|---:|---:|
+| (9,3) | V | 20,843 | 5,235 | 15,606 | 2 |
+| (9,3) | A | 4,273 | 836 | 3,437 | 0 |
+| (12,4) | V | 6,591 | 1,733 | 4,824 | 34 |
+| (12,4) | A | 1,391 | 295 | 1,096 | 0 |
+
+At the midpoint (12,4), the 34 vector copies give 306 dimensions.
+The adjoint and all other nontrivial candidates apart from V have
+multiplicity zero. A question mark in the first table leaves only the
+invariant part undetermined. The saved ranks include all vanishing candidates.
 
 ## Bounds on the full center
 
 Apply Lefschetz injection and reflection to each computed multiplicity, taking the maximum
 for each cell and highest weight before summing. This gives at least 6,510 trivial copies,
-617 vector copies and 26 adjoint copies, hence at least 12,999 dimensions.
+625 vector copies and 26 adjoint copies, hence at least 13,071 dimensions.
 The combined verifier checks these bounds against the known entries and keeps unresolved
 total dimensions null.

@@ -48,4 +48,8 @@ independently of the publication workflow.
 
 ## B4 computation and differential certificates
 
-The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 12,999, with at least 6,510 invariant and 6,489 nontrivial dimensions. See the [proof and scope](verification/b4/README.md), [low-degree certificates](verification/b4/differential-certificate.json), [higher BGG certificates](verification/b4/higher-bgg.json), [combined computation](verification/b4/certified-computation.json) and [verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py).
+The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,071, with at least 6,510 invariant and 6,561 nontrivial dimensions. See the [proof and scope](verification/b4/README.md), [low-degree certificates](verification/b4/differential-certificate.json), [higher BGG certificates](verification/b4/higher-bgg.json), [combined computation](verification/b4/certified-computation.json) and [verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py).
+
+## D₄ singular blocks
+
+The [singular block evidence](verification/d4-singular/README.md) links the seven representative rank files. The [verifier](../tools/d4_singular.py) reconstructs all matrices and checks the catalog for every nonempty standard subset. Both B₄ and D₄ use [orthogonal coefficients](../tools/orthogonal_coefficients.py) and [rational BGG elimination](../tools/rank_four_bgg.py). The [B₄ incoming profiles](verification/b4/incoming-ranks.json) cover every interior position up to reflection.

@@ -2097,6 +2097,188 @@
       ]
     },
     {
+      "row": 9,
+      "column": 3,
+      "weights": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "chain_dimensions": [
+            57080,
+            133944,
+            209852
+          ],
+          "lower": 0,
+          "upper": 133944
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 9,
+          "chain_dimensions": [
+            6206,
+            20843,
+            40984
+          ],
+          "lower": 0,
+          "upper": 20843
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "dimension": 36,
+          "chain_dimensions": [
+            919,
+            4273,
+            10531
+          ],
+          "lower": 0,
+          "upper": 4273
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "dimension": 84,
+          "chain_dimensions": [
+            161,
+            1292,
+            4214
+          ],
+          "lower": 0,
+          "upper": 1292
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "dimension": 126,
+          "chain_dimensions": [
+            80,
+            718,
+            2544
+          ],
+          "lower": 0,
+          "upper": 718
+        },
+        {
+          "weight": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "dimension": 44,
+          "chain_dimensions": [
+            294,
+            1426,
+            3749
+          ],
+          "lower": 0,
+          "upper": 1426
+        },
+        {
+          "weight": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "dimension": 231,
+          "chain_dimensions": [
+            15,
+            165,
+            697
+          ],
+          "lower": 0,
+          "upper": 165
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            4
+          ],
+          "dimension": 594,
+          "chain_dimensions": [
+            1,
+            21,
+            189
+          ],
+          "lower": 0,
+          "upper": 21
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "dimension": 924,
+          "chain_dimensions": [
+            0,
+            8,
+            97
+          ],
+          "lower": 0,
+          "upper": 8
+        },
+        {
+          "weight": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "dimension": 495,
+          "chain_dimensions": [
+            0,
+            6,
+            29
+          ],
+          "lower": 0,
+          "upper": 6
+        },
+        {
+          "weight": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "dimension": 156,
+          "chain_dimensions": [
+            2,
+            24,
+            101
+          ],
+          "lower": 0,
+          "upper": 24
+        }
+      ]
+    },
+    {
       "row": 10,
       "column": 3,
       "weights": [
@@ -2613,6 +2795,172 @@
           ],
           "lower": 0,
           "upper": 7
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "column": 4,
+      "weights": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "chain_dimensions": [
+            19404,
+            45791,
+            63520
+          ],
+          "lower": 0,
+          "upper": 45791
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 9,
+          "chain_dimensions": [
+            2103,
+            6591,
+            10979
+          ],
+          "lower": 0,
+          "upper": 6591
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "dimension": 36,
+          "chain_dimensions": [
+            324,
+            1391,
+            2420
+          ],
+          "lower": 0,
+          "upper": 1391
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "dimension": 84,
+          "chain_dimensions": [
+            76,
+            504,
+            1109
+          ],
+          "lower": 0,
+          "upper": 504
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "dimension": 126,
+          "chain_dimensions": [
+            34,
+            281,
+            714
+          ],
+          "lower": 0,
+          "upper": 281
+        },
+        {
+          "weight": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "dimension": 44,
+          "chain_dimensions": [
+            73,
+            408,
+            941
+          ],
+          "lower": 0,
+          "upper": 408
+        },
+        {
+          "weight": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "dimension": 231,
+          "chain_dimensions": [
+            2,
+            38,
+            144
+          ],
+          "lower": 0,
+          "upper": 38
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            4
+          ],
+          "dimension": 594,
+          "chain_dimensions": [
+            0,
+            7,
+            53
+          ],
+          "lower": 0,
+          "upper": 7
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "dimension": 924,
+          "chain_dimensions": [
+            0,
+            2,
+            24
+          ],
+          "lower": 0,
+          "upper": 2
+        },
+        {
+          "weight": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "dimension": 495,
+          "chain_dimensions": [
+            0,
+            1,
+            3
+          ],
+          "lower": 0,
+          "upper": 1
         }
       ]
     }
@@ -3275,7 +3623,7 @@
         1,
         1
       ],
-      "multiplicity_lower_bound": 1,
+      "multiplicity_lower_bound": 2,
       "dimension": 9
     },
     {
@@ -3455,7 +3803,7 @@
         1,
         1
       ],
-      "multiplicity_lower_bound": 1,
+      "multiplicity_lower_bound": 2,
       "dimension": 9
     },
     {
@@ -3671,7 +4019,7 @@
         1,
         1
       ],
-      "multiplicity_lower_bound": 1,
+      "multiplicity_lower_bound": 2,
       "dimension": 9
     },
     {
@@ -3875,7 +4223,7 @@
         1,
         1
       ],
-      "multiplicity_lower_bound": 31,
+      "multiplicity_lower_bound": 34,
       "dimension": 9
     },
     {
@@ -3923,7 +4271,7 @@
         1,
         1
       ],
-      "multiplicity_lower_bound": 1,
+      "multiplicity_lower_bound": 2,
       "dimension": 9
     },
     {
@@ -4211,7 +4559,7 @@
         1,
         1
       ],
-      "multiplicity_lower_bound": 1,
+      "multiplicity_lower_bound": 2,
       "dimension": 9
     },
     {
@@ -5069,8 +5417,8 @@
   ],
   "hodge_lefschetz_invariant_lower_bound": 3456,
   "invariant_dimension_lower_bound": 6510,
-  "nontrivial_dimension_lower_bound": 6489,
-  "dimension_lower_bound": 12999,
+  "nontrivial_dimension_lower_bound": 6561,
+  "dimension_lower_bound": 13071,
   "scope": "Hodge edges, low-degree certificates and higher BGG ranks over Q. Bounds use Lefschetz injection and reflection. A null cell has unknown total dimension.",
   "differential_certificate": "differential-certificate.json",
   "exact_interior_cells": [
@@ -5812,5 +6160,6 @@
       ]
     }
   ],
+  "incoming_rank_certificate": "incoming-ranks.json",
   "higher_certificate": "higher-bgg.json"
 }

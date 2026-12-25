@@ -1,5 +1,6 @@
 """Extract cell-level G-module decompositions from the pinned atlas evidence."""
 from collections import Counter
+from functools import cache
 import json
 from pathlib import Path
 import re
@@ -65,6 +66,11 @@ def rank_four_cells(lie_type, table, receipt):
                 yield {'row': row, 'column': column, 'constituents': constituents}
 
 
+@cache
+def singular_annotations():
+    from d4_singular import catalog, load
+    return {r['id']: r.get('nontrivial_cells',[]) for r in catalog(load())}
+
 def annotations(record, receipt):
     if record['g_action'] != 'Nontrivial':
         assert not any(rep['dimension'] > 1 for rep in record['representations'])
@@ -77,6 +83,8 @@ def annotations(record, receipt):
     if record['id'] == 'b4-principal':
         evidence = json.loads((ROOT/'data/verification/b4/certified-computation.json').read_text(encoding='utf-8'))
         cells = rank_four_cells('B4',table,{'B4':evidence['exact_interior_cells']})
+    elif record['lie_type']=='D4' and record['block']=='Singular':
+        cells = singular_annotations()[record['id']]
     elif record['lie_type'] in receipt:
         cells = rank_four_cells(record['lie_type'], table, receipt)
     else:

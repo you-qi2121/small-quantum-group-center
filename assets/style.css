@@ -37,3 +37,8 @@ nav{background:var(--paper);z-index:1}.theorem{margin:28px 0;padding:28px;border
 }
 
 .family-jumps{display:flex;gap:8px 22px;flex-wrap:wrap}
+.parabolics{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:24px}
+.parabolics th,.parabolics td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right;font-weight:400}
+.parabolics th:first-child{text-align:left}
+.parabolics thead th{color:var(--muted);font-size:12px}
+.parabolics a{white-space:nowrap}

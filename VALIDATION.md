@@ -34,3 +34,7 @@ checks the completed 91-cell D4 table, the partial F4 table, and the saved
 modular rank and affine Springer bound arithmetic. Rank-four differential
 replay runs separately using the instructions in
 `data/verification/d4-f4/README.md`.
+
+## Singular D₄ and principal B₄
+
+The [D₄ singular verifier](tools/d4_singular.py) reconstructs the parabolic coefficient modules and checks integer compositions and rational ranks. It verifies all triality transports and all 15 standard singular records. [B₄](tools/verify_b4.py) additionally checks the incoming rank profiles on the full interior against the available higher BGG matrices. The geometric comparisons and Lefschetz action are mathematical inputs to these calculations.

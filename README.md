@@ -118,4 +118,8 @@ Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi u
 
 ## B4 principal block
 
-The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 12,999, with at least 6,510 invariant and 6,489 nontrivial dimensions. See the [calculation](data/verification/b4/README.md) and [higher BGG certificates](data/verification/b4/higher-bgg.md). Run `python tools/verify_b4.py` to reproduce the B₄ results with the Python standard library.
+The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,071, with at least 6,510 invariant and 6,561 nontrivial dimensions. See the [calculation](data/verification/b4/README.md) and [higher BGG certificates](data/verification/b4/higher-bgg.md). Run `python tools/verify_b4.py` to reproduce the B₄ results with the Python standard library.
+
+## D₄ singular blocks
+
+The [Type D page](https://you-qi2121.github.io/small-quantum-group-center/type-d.html#singular) lists all 15 nonempty standard parabolic subsets. Node 2 is central. Seven calculations up to triality give the bigraded dimensions and constituents. See the [parabolic computations](data/verification/d4-singular/README.md) for the hypotheses and exact ranks. Run `python tools/d4_singular.py` to repeat the calculations.

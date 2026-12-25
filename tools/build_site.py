@@ -175,6 +175,7 @@ def card(r, heading="h2"):
                           repo_link('data/verification/b4/differential-certificate.json', 'Differential rank certificates'),
                           repo_link('data/verification/b4/higher-bgg.md', 'Higher BGG calculations'),
                           repo_link('data/verification/b4/higher-bgg.json', 'Exact rational ranks'),
+                          repo_link('data/verification/b4/incoming-ranks.json', 'All interior incoming ranks'),
                           repo_link('tools/verify_b4.py', 'Python verifier')])
         else:
             links.extend([repo_link('data/verification/d4-f4/README.md', 'Calculation and sources'),
@@ -194,8 +195,18 @@ def card(r, heading="h2"):
                                        'Incoming BGG ranks'))
                 links.append(repo_link('data/verification/d4-f4/d4-invariant-bounds.json',
                                        'Invariant rank bounds'))
+    if r['lie_type']=='D4' and r['block']=='Singular':
+        subset = r['parabolic_subset']
+        leaves = [1,3,4][:len(subset)-(2 in subset)]
+        family = ''.join(map(str,sorted(leaves+([2] if 2 in subset else []))))
+        links.extend([repo_link('data/verification/d4-singular/README.md','Parabolic calculation'),
+                      repo_link(f'data/verification/d4-singular/j{family}.json','Ranks and matrix digests'),
+                      repo_link('tools/d4_singular.py','Python verifier')])
     src=' · '.join(links)
     search=esc(' '.join(str(r.get(k,'')) for k in ['id','lie_type','m','block','status','source','g_action']).lower(),quote=True)
+    if r['lie_type']=='D4' and r['parabolic_subset']:
+        subset = ','.join(map(str,r['parabolic_subset']))
+        search += f' j = {{{subset}}} ' + subset.replace(',',', ') + ' ' + subset.replace(',','')
     return f'''<article class="record" id="{r['id']}" data-search="{search}" data-status="{esc(status)}">
 <div class="record-top"><div><span class="eyebrow">{esc(r['lie_type'])} / {esc(block)}</span><{heading}>{title}</{heading}></div><span class="badge {flag}">{esc(status)}</span></div>
 <div class="metrics"><div><span>Center dimension</span><strong>{dimension}</strong></div><div><span>G-invariant dimension</span><strong>{invariant}</strong></div><div><span>G-action</span><strong class="action">{esc(r['g_action'])}</strong></div></div>
@@ -271,6 +282,27 @@ def filters(rows):
                 f'<span id="count" aria-live="polite">{len(rows)} records</span></div>')
     return '<div class="filters"><label>Find a record<input id="search" type="search" placeholder="Search type, block, author, status…"></label><label>Evidence<select id="status"><option value="">All records</option>'+''.join(f'<option>{esc(s)}</option>' for s in sorted(set(r['status'] for r in rows)))+'</select></label><span id="count" aria-live="polite">'+str(len(rows))+' records</span></div>'
 
+def d4_index(items):
+    families = {}
+    for item in items:
+        subset = item['parabolic_subset']
+        families.setdefault((len(subset),2 in subset),[]).append(item)
+    lines = []
+    for group in families.values():
+        r = group[0]
+        assert all((s['dimension'],s['invariant_dimension'])==
+                   (r['dimension'],r['invariant_dimension']) for s in group)
+        links = ' &nbsp; '.join(f'<a href="#{s["id"]}">{{{", ".join(map(str,s["parabolic_subset"]))}}}</a>'
+                               for s in group)
+        lines.append(f'<tr><th scope="row">{links}</th><td>{fmt(r["dimension"])}</td>'
+                     f'<td>{fmt(r["invariant_dimension"])}</td></tr>')
+    return ('<p class="muted">Node 2 is central. Triality permutes the outer nodes 1, 3 and 4. '
+            'Each row groups subsets related by triality. Select a subset to see its bigrading. '
+            'Different subsets can describe equivalent blocks.</p>'
+            '<div class="table-scroll"><table class="parabolics"><thead><tr>'
+            '<th scope="col">Stabilizer subset <i>J</i></th><th scope="col">Center</th>'
+            '<th scope="col">G-invariants</th></tr></thead><tbody>'+''.join(lines)+'</tbody></table></div>')
+
 def family_body(file,rows):
     no = list(NAV).index(file)
     title = NAV[file]
@@ -297,7 +329,9 @@ def family_body(file,rows):
                                            len(r['parabolic_subset']),r['parabolic_subset']))
         body += (f'<section class="block-group" id="{block.lower()}">'
                  f'<h2>{block} block{"s" if len(items)>1 else ""}</h2>')
-        if block == 'Singular':
+        if file=='type-d.html' and block=='Singular':
+            body += d4_index(items)
+        elif block == 'Singular':
             body += '<p class="muted">The subset <i>J</i> indexes the stabilizer in the numbering of the cited source.</p>'
         body += '<div class="records">'+''.join(card(r,'h3') for r in items)+'</div></section>'
     return body + empty_results
@@ -305,7 +339,7 @@ def family_body(file,rows):
 family_leads = {
     'type-b.html': 'Published decompositions for B₂ and B₃, and partial results for B₄.',
     'type-c.html': 'The principal and singular block centers of C₃.',
-    'type-d.html': 'The complete bigraded table for the principal block of D₄.',
+    'type-d.html': 'Bigraded dimensions and G-modules for the D₄ principal block and all 15 nonempty standard parabolic subsets.',
     'exceptional.html': 'Partial results for F₄ and published decompositions for G₂.',
 }
 

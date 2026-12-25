@@ -1,6 +1,6 @@
 # B4 principal block: computations and certificates
 
-The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 12,999, with at least 6,510 invariant and 6,489 nontrivial dimensions.
+The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,071, with at least 6,510 invariant and 6,561 nontrivial dimensions.
 The 92 exact cells have combined dimension 9,579. The remaining 61 totals are unknown.
 
 The [higher BGG computation](higher-bgg.md) adds 49 full entries to the
@@ -129,3 +129,27 @@ Thus the full principal-block center has dimension **at least 4,243**.
 This is a lower bound, not a proposed full dimension.
 
 The [higher-degree calculation](higher-bgg.md) strengthens these initial bounds.
+
+## Incoming ranks for the entire interior
+
+[The incoming profiles](incoming-ranks.json) cover every $(a,b)$ with
+$1\le b\le a$ and $a+b\le16$. They contain 778 candidate-weight records
+across 64 positions. For $i=a-b$, the list of dimensions starts in
+degree zero and ends in degree $i+1$. Set $r_{-1}=0$ and compute
+$r_q=\dim C^q-r_{q-1}$ for $0\le q<i$. Then $r_{i-1}$ is the rank into
+the degree contributing to the center. This uses negative Hochschild
+vanishing as in the [D₄ principal computation](../d4-f4/README.md).
+Indeed $q+(a+b)-2a=q-i<0$ for $q<i$ in the direct sum of
+[Hemelsoet–Voorhaar, Theorem 2.5 and formula (1)](https://arxiv.org/abs/2104.05113).
+An incoming rank alone normally leaves the outgoing rank and multiplicity open.
+
+The [character verifier](../../../tools/b4_incoming.py) uses the coefficient of
+$u^b t^{a+b}$ in the product over positive roots of
+$(1+ut e^\alpha)(1+t e^{-\alpha})/(1-u e^\alpha)$.
+It encodes four Euclidean coordinates in base 32 after adding 16.
+Each coordinate receives at most eight positive factors and seven
+distinct negative factors. Even the total count for a fixed power of
+$u$ over every exterior degree fits in 64 bits. Thus shift and addition
+of these integer arrays give exact character coefficients. The code checks
+total dimensions, compares dominant-chamber and signed-permutation chain
+counts, and checks the incoming ranks against direct higher BGG elimination.
