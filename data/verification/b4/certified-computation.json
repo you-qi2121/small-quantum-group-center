@@ -55,9 +55,9 @@
     4,
     1
   ],
-  "known_cells": 92,
+  "known_cells": 94,
   "total_cells": 153,
-  "known_dimension_subtotal": 9579,
+  "known_dimension_subtotal": 10411,
   "table": [
     [
       1
@@ -151,7 +151,7 @@
       32,
       193,
       532,
-      null,
+      416,
       null,
       null,
       null,
@@ -182,7 +182,7 @@
       316,
       680,
       692,
-      null,
+      416,
       null,
       null,
       null,
@@ -3959,7 +3959,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 128,
+      "multiplicity_lower_bound": 137,
       "dimension": 1
     },
     {
@@ -4211,7 +4211,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 128,
+      "multiplicity_lower_bound": 137,
       "dimension": 1
     },
     {
@@ -4499,7 +4499,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 128,
+      "multiplicity_lower_bound": 137,
       "dimension": 1
     },
     {
@@ -5416,9 +5416,9 @@
     }
   ],
   "hodge_lefschetz_invariant_lower_bound": 3456,
-  "invariant_dimension_lower_bound": 6510,
+  "invariant_dimension_lower_bound": 6537,
   "nontrivial_dimension_lower_bound": 6561,
-  "dimension_lower_bound": 13071,
+  "dimension_lower_bound": 13098,
   "scope": "Hodge edges, low-degree certificates and higher BGG ranks over Q. Bounds use Lefschetz injection and reflection. A null cell has unknown total dimension.",
   "differential_certificate": "differential-certificate.json",
   "exact_interior_cells": [
@@ -6081,6 +6081,33 @@
             1
           ],
           "multiplicity": 5,
+          "dimension": 9
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "column": 3,
+      "dimension": 416,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 137,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 31,
           "dimension": 9
         }
       ]

@@ -44,7 +44,7 @@ def targets():
     # (2,1) is an independent overlap with the low-degree verifier.
     return ([(r,1,False) for r in range(2,16)] +
             [(r,2,False) for r in range(4,15)] +
-            [(r,3,r < 12) for r in range(9,14)] + [(12,4,True)])
+            [(r,3,r < 11) for r in range(9,14)] + [(12,4,True)])
 
 def verify():
     saved = json.loads(FILE.read_text(encoding='utf-8'))

@@ -41,7 +41,7 @@ Under odd root order ell > m and gcd(ell,m) = 1, every block center of u_q(sl_m)
 
 ## B4 partial record
 
-The B₄ principal block has 92 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,071, with at least 6,510 invariant and 6,561 nontrivial dimensions. The [combined computation](verification/b4/certified-computation.json) records the exact-cell subtotal of 9,579. The catalog representation list covers these exact cells. The field `propagated_multiplicity_bounds` covers both known and unresolved cells. The [higher BGG data](verification/b4/higher-bgg.json) record exact multiplicities even when the invariant multiplicity remains open.
+The B₄ principal block has 94 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,098, with at least 6,537 invariant and 6,561 nontrivial dimensions. The [combined computation](verification/b4/certified-computation.json) records the exact-cell subtotal of 10,411. The catalog representation list covers these exact cells. The field `propagated_multiplicity_bounds` covers both known and unresolved cells. The [higher BGG data](verification/b4/higher-bgg.json) record exact multiplicities even when the invariant multiplicity remains open.
 
 ## D₄ singular blocks
 
