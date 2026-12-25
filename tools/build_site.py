@@ -195,6 +195,10 @@ def card(r, heading="h2"):
                                        'Incoming BGG ranks'))
                 links.append(repo_link('data/verification/d4-f4/d4-invariant-bounds.json',
                                        'Invariant rank bounds'))
+    if r['lie_type']=='C3':
+        links.extend([repo_link('data/verification/c3-singular/README.md','Symplectic calculation'),
+                      repo_link('data/verification/c3-singular/ranks.json','Singular ranks and matrix digests'),
+                      repo_link('tools/c3_singular.py','Python verifier')])
     if r['lie_type']=='D4' and r['block']=='Singular':
         subset = r['parabolic_subset']
         leaves = [1,3,4][:len(subset)-(2 in subset)]
@@ -204,7 +208,7 @@ def card(r, heading="h2"):
                       repo_link('tools/d4_singular.py','Python verifier')])
     src=' · '.join(links)
     search=esc(' '.join(str(r.get(k,'')) for k in ['id','lie_type','m','block','status','source','g_action']).lower(),quote=True)
-    if r['lie_type']=='D4' and r['parabolic_subset']:
+    if r['lie_type'] in ('C3','D4') and r['parabolic_subset']:
         subset = ','.join(map(str,r['parabolic_subset']))
         search += f' j = {{{subset}}} ' + subset.replace(',',', ') + ' ' + subset.replace(',','')
     return f'''<article class="record" id="{r['id']}" data-search="{search}" data-status="{esc(status)}">
@@ -255,7 +259,7 @@ def shell(file,title,desc,body):
 intro='''<section class="hero"><img class="hero-logo" src="assets/atlas-logo.jpeg" width="280" height="280" alt="Center of small quantum groups: interlaced blue and gold graph surrounding a stylized Z"><p class="eyebrow">00 / THE DATABASE</p><h1>The center,<br><em>with its symmetries.</em></h1><p class="lead">An atlas of the <i>G</i>-structure on <span class="math">𝔷<sub>0</sub>(𝔤)</span>, the center of the principal block of the small quantum group. Explore computed representations, bigradings, and the code behind the evidence.</p><div class="hero-actions"><a class="button" href="type-a.html">Explore type A <span>↗</span></a><a href="data/centers.json" download>Download the catalog ↓</a></div><div class="dynkin" aria-label="Dynkin diagram of type A6"><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="diagram-label">A<sub>6</sub> &nbsp; / &nbsp; sl<sub>7</sub></span></section>
 <section class="stat-strip"><div><strong>2 — 8</strong><span>Type A sizes in the principal-block catalog</span></div><div><strong>44</strong><span>Block records with repository data</span></div><div><strong>7</strong><span>Rank-specific Python interfaces</span></div></section>
 <section class="two-col"><div><p class="eyebrow">THE QUESTION</p><h2>How does <i>G</i> act<br>on the center?</h2></div><div><p>The adjoint action of Lusztig’s big quantum group induces the classical Lie algebra action on the center. We record its irreducible constituents, including the trivial representation, alongside the natural bigrading.</p><div class="equation">𝔷<sub>0</sub>(𝔤) ≅ ⨁<sub>λ</sub> L(λ)<sup>⊕ m<sub>λ</sub></sup></div><p>The invariant center counts the trivial constituents. In type A, we have proved that every block center is G-invariant in every rank under the stated root-of-unity hypotheses, and is identified with DH<sub>m</sub><sup>W<sub>P</sub></sup>. See the <a href="type-a.html#type-a-theorem">principal-block theorem</a>, its <a href="singular.html#type-a-theorem">singular-block form</a>, and the <a href="references.html#ref-hlq-invariance">preliminary G-invariance manuscript</a>. Nontrivial representations occur in <a href="type-b.html">type B</a>, <a href="type-c.html">type C</a>, <a href="type-d.html">type D</a> and the <a href="exceptional.html">exceptional types</a>.</p><p>The subscript 0 means the principal block; it does not mean the center of the entire small quantum group. Singular-block records specify a parabolic subset separately.</p></div></section>
-<section class="two-col"><div><p class="eyebrow">READING THE EVIDENCE</p><h2>Results you can trace.</h2></div><div><p><b>Published computation</b> means a table imported from a cited source. Its numerical consistency is checked here; the original BGG calculation has not been rerun.</p><p><b>Reproduced certificate</b> marks the recovered sl<sub>6</sub> and sl<sub>7</sub> flag-induction verifiers, rerun successfully here. Matrix witnesses and exhaustive support are checked; rational PBW audits are read from saved reports. The stated geometric premises and invariant-center dimension formula remain explicit.</p><p><b>Completed certificate</b> records the completed sl<sub>8</sub> proof: all 68 obligations verified and final support trivial. Publication authenticates the saved evidence; the full numerical replay is separate.</p><p><b>Partial computation</b> retains known entries and displays unknown entries as “?”. No subtotal is presented as the full dimension.</p><p>Geometric identifications retain the hypotheses of their sources. In the current type-A manuscript: odd root order ℓ &gt; m, with gcd(ℓ,m)=1. The G-action is distinct from the Lefschetz sl<sub>2</sub>-action.</p></div></section>
+<section class="two-col"><div><p class="eyebrow">READING THE EVIDENCE</p><h2>Results you can trace.</h2></div><div><p><b>Published computation</b> means a table imported from a cited source. Each record describes the checks, including the independent recomputation of both published C₃ tables.</p><p><b>Reproduced certificate</b> marks the recovered sl<sub>6</sub> and sl<sub>7</sub> flag-induction verifiers, rerun successfully here. Matrix witnesses and exhaustive support are checked; rational PBW audits are read from saved reports. The stated geometric premises and invariant-center dimension formula remain explicit.</p><p><b>Completed certificate</b> records the completed sl<sub>8</sub> proof: all 68 obligations verified and final support trivial. Publication authenticates the saved evidence; the full numerical replay is separate.</p><p><b>Partial computation</b> retains known entries and displays unknown entries as “?”. No subtotal is presented as the full dimension.</p><p>Geometric identifications retain the hypotheses of their sources. In the current type-A manuscript: odd root order ℓ &gt; m, with gcd(ℓ,m)=1. The G-action is distinct from the Lefschetz sl<sub>2</sub>-action.</p></div></section>
 <section class="downloads"><div><p class="eyebrow">OPEN DATA</p><h2>Take the mathematics with you.</h2><p>Portable records with provenance, dimensions, and representation data.</p></div><div><a href="data/centers.json" download>JSON ↓</a><a href="data/centers.csv" download>CSV ↓</a><a href="data/centers.sqlite" download>SQLite ↓</a></div></section>''' + '<p id="references"><a href="references.html">Read the computation methods and references →</a></p>' + '''<section class="two-col" id="acknowledgments"><div><p class="eyebrow">SUPPORT</p><h2>Acknowledgments</h2></div><div><p>We gratefully acknowledge the support of the Simons Collab-JHU Researcher Workspace provided by OpenAI and the National Science Foundation (DMS-2401376).</p></div></section>'''
 intro=intro.replace('<strong>44</strong>',f'<strong>{len(records)}</strong>')
 (ROOT/'index.html').write_text(shell('index.html','Introduction','G-structure on the center of small quantum groups.',intro),encoding='utf-8')
@@ -282,11 +286,13 @@ def filters(rows):
                 f'<span id="count" aria-live="polite">{len(rows)} records</span></div>')
     return '<div class="filters"><label>Find a record<input id="search" type="search" placeholder="Search type, block, author, status…"></label><label>Evidence<select id="status"><option value="">All records</option>'+''.join(f'<option>{esc(s)}</option>' for s in sorted(set(r['status'] for r in rows)))+'</select></label><span id="count" aria-live="polite">'+str(len(rows))+' records</span></div>'
 
-def d4_index(items):
+def parabolic_index(items):
+    triality = items[0]["lie_type"]=="D4"
     families = {}
     for item in items:
         subset = item['parabolic_subset']
-        families.setdefault((len(subset),2 in subset),[]).append(item)
+        key = (len(subset),2 in subset) if triality else tuple(subset)
+        families.setdefault(key,[]).append(item)
     lines = []
     for group in families.values():
         r = group[0]
@@ -296,10 +302,12 @@ def d4_index(items):
                                for s in group)
         lines.append(f'<tr><th scope="row">{links}</th><td>{fmt(r["dimension"])}</td>'
                      f'<td>{fmt(r["invariant_dimension"])}</td></tr>')
-    return ('<p class="muted">Node 2 is central. Triality permutes the outer nodes 1, 3 and 4. '
+    intro = ('<p class="muted">Node 2 is central. Triality permutes the outer nodes 1, 3 and 4. '
             'Each row groups subsets related by triality. Select a subset to see its bigrading. '
-            'Different subsets can describe equivalent blocks.</p>'
-            '<div class="table-scroll"><table class="parabolics"><thead><tr>'
+            'Different subsets can describe equivalent blocks.</p>' if triality else
+            '<p class="muted">Node 3 is long. The only nontrivial constituent is the 14-dimensional '
+            'module L(1,2,1) in simple-root coordinates. Select a subset to see its bigrading.</p>')
+    return (intro + '<div class="table-scroll"><table class="parabolics"><thead><tr>'
             '<th scope="col">Stabilizer subset <i>J</i></th><th scope="col">Center</th>'
             '<th scope="col">G-invariants</th></tr></thead><tbody>'+''.join(lines)+'</tbody></table></div>')
 
@@ -329,8 +337,8 @@ def family_body(file,rows):
                                            len(r['parabolic_subset']),r['parabolic_subset']))
         body += (f'<section class="block-group" id="{block.lower()}">'
                  f'<h2>{block} block{"s" if len(items)>1 else ""}</h2>')
-        if file=='type-d.html' and block=='Singular':
-            body += d4_index(items)
+        if file in ('type-c.html','type-d.html') and block=='Singular':
+            body += parabolic_index(items)
         elif block == 'Singular':
             body += '<p class="muted">The subset <i>J</i> indexes the stabilizer in the numbering of the cited source.</p>'
         body += '<div class="records">'+''.join(card(r,'h3') for r in items)+'</div></section>'
@@ -338,7 +346,7 @@ def family_body(file,rows):
 
 family_leads = {
     'type-b.html': 'Published decompositions for B₂ and B₃, and partial results for B₄.',
-    'type-c.html': 'The principal and singular block centers of C₃.',
+    'type-c.html': 'Bigraded dimensions and G-modules for the C₃ principal block and all seven nonempty standard parabolic subsets.',
     'type-d.html': 'Bigraded dimensions and G-modules for the D₄ principal block and all 15 nonempty standard parabolic subsets.',
     'exceptional.html': 'Partial results for F₄ and published decompositions for G₂.',
 }

@@ -38,3 +38,7 @@ replay runs separately using the instructions in
 ## Singular D₄ and principal B₄
 
 The [D₄ singular verifier](tools/d4_singular.py) reconstructs the parabolic coefficient modules and checks integer compositions and rational ranks. It verifies all triality transports and all 15 standard singular records. [B₄](tools/verify_b4.py) additionally checks the incoming rank profiles on the full interior against the available higher BGG matrices. The geometric comparisons and Lefschetz action are mathematical inputs to these calculations.
+
+## C₃ singular blocks
+
+The [C₃ calculation](data/verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.

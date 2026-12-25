@@ -123,3 +123,7 @@ The B₄ principal block has 94 exact cells out of 153, including the first two 
 ## D₄ singular blocks
 
 The [Type D page](https://you-qi2121.github.io/small-quantum-group-center/type-d.html#singular) lists all 15 nonempty standard parabolic subsets. Node 2 is central. Seven calculations up to triality give the bigraded dimensions and constituents. See the [parabolic computations](data/verification/d4-singular/README.md) for the hypotheses and exact ranks. Run `python tools/d4_singular.py` to repeat the calculations.
+
+## C₃ singular blocks
+
+The [C₃ calculation](data/verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.

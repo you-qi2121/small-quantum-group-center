@@ -55,6 +55,7 @@ def main():
         'catalog_sha256': hashlib.sha256((ROOT / 'data/centers.json').read_bytes()).hexdigest(),
         'consistency_checks': 'passed',
         'b4_initial_computation': 'passed: 94 exact cells, all incoming rank profiles checked, low-degree modular ranks and higher BGG rational ranks replayed, integral compositions checked',
+        'c3_singular': 'passed: all seven singular tables and independent comparison with both published C3 tables',
         'd4_singular': 'passed: all 15 standard singular subsets, triality, Hodge edges, integral compositions and rational BGG ranks',
         'd4_f4_partial_tables': 'passed: complete D4 principal and partial F4 principal tables, with Hodge, Lefschetz and BGG receipt checks. BGG differential replay is separate.',
         'sl6_b2_stored_witness_check': 'passed' if args.check_certificates else 'not run',

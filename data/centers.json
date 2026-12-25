@@ -3834,7 +3834,7 @@
           "dimension": 14
         }
       ],
-      "local_verification": "Imported table; arithmetic checked, BGG computation not rerun.",
+      "local_verification": "The independent symplectic BGG computation agrees with every published entry and G-module decomposition.",
       "assumptions": "See the cited paper: HV uses odd ell > h, coprime to the index of connection, and to 3 for G2. LQ II states prime ell > h.",
       "table_file": "data/upstream/C3-s0-[1, 2].tex",
       "nontrivial_cells": [
@@ -4063,7 +4063,7 @@
           "dimension": 14
         }
       ],
-      "local_verification": "Imported table; arithmetic checked, BGG computation not rerun.",
+      "local_verification": "The independent symplectic BGG computation agrees with every published entry and G-module decomposition.",
       "assumptions": "See the cited paper: HV uses odd ell > h, coprime to the index of connection, and to 3 for G2. LQ II states prime ell > h.",
       "table_file": "data/upstream/C3-s0-[].tex",
       "nontrivial_cells": [
@@ -4284,6 +4284,1047 @@
           ]
         }
       ]
+    },
+    {
+      "id": "c3-j1",
+      "lie_type": "C3",
+      "m": null,
+      "block": "Singular",
+      "parabolic_subset": [
+        1
+      ],
+      "dimension": 315,
+      "invariant_dimension": 147,
+      "g_action": "Nontrivial",
+      "status": "Completed computation",
+      "source": "Parabolic Hodge cohomology, BGG ranks and Lefschetz reflection",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c3-singular/README.md",
+      "table": [
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          35,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          3,
+          20,
+          35,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          4,
+          20,
+          35,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 147,
+          "dimension": 1
+        },
+        {
+          "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+\\alpha_{3}\\right)",
+          "multiplicity": 12,
+          "dimension": 14
+        }
+      ],
+      "local_verification": "Hodge edges and 16 interior BGG calculations with exact rational ranks determine the table by symplectic Lefschetz reflection.",
+      "assumptions": "Prime root order \u2113 > 6 under the parabolic Springer comparison of Lachowska\u2013Qi II. Node 3 is long.",
+      "nontrivial_cells": [
+        {
+          "row": 4,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 2,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 2,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 2,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3-j2",
+      "lie_type": "C3",
+      "m": null,
+      "block": "Singular",
+      "parabolic_subset": [
+        2
+      ],
+      "dimension": 315,
+      "invariant_dimension": 147,
+      "g_action": "Nontrivial",
+      "status": "Completed computation",
+      "source": "Parabolic Hodge cohomology, BGG ranks and Lefschetz reflection",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c3-singular/README.md",
+      "table": [
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          35,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          3,
+          20,
+          35,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          4,
+          20,
+          35,
+          20,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 147,
+          "dimension": 1
+        },
+        {
+          "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+\\alpha_{3}\\right)",
+          "multiplicity": 12,
+          "dimension": 14
+        }
+      ],
+      "local_verification": "Hodge edges and 16 interior BGG calculations with exact rational ranks determine the table by symplectic Lefschetz reflection.",
+      "assumptions": "Prime root order \u2113 > 6 under the parabolic Springer comparison of Lachowska\u2013Qi II. Node 3 is long.",
+      "nontrivial_cells": [
+        {
+          "row": 4,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 2,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 2,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 2,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 6,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3-j3",
+      "lie_type": "C3",
+      "m": null,
+      "block": "Singular",
+      "parabolic_subset": [
+        3
+      ],
+      "dimension": 189,
+      "invariant_dimension": 147,
+      "g_action": "Nontrivial",
+      "status": "Completed computation",
+      "source": "Parabolic Hodge cohomology, BGG ranks and Lefschetz reflection",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c3-singular/README.md",
+      "table": [
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          6,
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          21,
+          6,
+          4,
+          2,
+          1
+        ],
+        [
+          3,
+          6,
+          21,
+          6,
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          4,
+          6,
+          21,
+          6,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 147,
+          "dimension": 1
+        },
+        {
+          "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+\\alpha_{3}\\right)",
+          "multiplicity": 3,
+          "dimension": 14
+        }
+      ],
+      "local_verification": "Hodge edges and 16 interior BGG calculations with exact rational ranks determine the table by symplectic Lefschetz reflection.",
+      "assumptions": "Prime root order \u2113 > 6 under the parabolic Springer comparison of Lachowska\u2013Qi II. Node 3 is long.",
+      "nontrivial_cells": [
+        {
+          "row": 5,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 7,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 7,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3-j1-3",
+      "lie_type": "C3",
+      "m": null,
+      "block": "Singular",
+      "parabolic_subset": [
+        1,
+        3
+      ],
+      "dimension": 105,
+      "invariant_dimension": 63,
+      "g_action": "Nontrivial",
+      "status": "Completed computation",
+      "source": "Parabolic Hodge cohomology, BGG ranks and Lefschetz reflection",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c3-singular/README.md",
+      "table": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          1
+        ],
+        [
+          2,
+          17,
+          3,
+          1,
+          1
+        ],
+        [
+          2,
+          3,
+          17,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          17,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 63,
+          "dimension": 1
+        },
+        {
+          "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+\\alpha_{3}\\right)",
+          "multiplicity": 3,
+          "dimension": 14
+        }
+      ],
+      "local_verification": "Hodge edges and 12 interior BGG calculations with exact rational ranks determine the table by symplectic Lefschetz reflection.",
+      "assumptions": "Prime root order \u2113 > 6 under the parabolic Springer comparison of Lachowska\u2013Qi II. Node 3 is long.",
+      "nontrivial_cells": [
+        {
+          "row": 4,
+          "column": 1,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 3,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 3,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 3,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                2,
+                1
+              ],
+              "multiplicity": 1,
+              "dimension": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3-j2-3",
+      "lie_type": "C3",
+      "m": null,
+      "block": "Singular",
+      "parabolic_subset": [
+        2,
+        3
+      ],
+      "dimension": 21,
+      "invariant_dimension": 21,
+      "g_action": "Trivial",
+      "status": "Completed computation",
+      "source": "Parabolic Hodge cohomology, BGG ranks and Lefschetz reflection",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c3-singular/README.md",
+      "table": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 21,
+          "dimension": 1
+        }
+      ],
+      "local_verification": "Hodge edges and 6 interior BGG calculations with exact rational ranks determine the table by symplectic Lefschetz reflection.",
+      "assumptions": "Prime root order \u2113 > 6 under the parabolic Springer comparison of Lachowska\u2013Qi II. Node 3 is long."
+    },
+    {
+      "id": "c3-j1-2-3",
+      "lie_type": "C3",
+      "m": null,
+      "block": "Singular",
+      "parabolic_subset": [
+        1,
+        2,
+        3
+      ],
+      "dimension": 1,
+      "invariant_dimension": 1,
+      "g_action": "Trivial",
+      "status": "Completed computation",
+      "source": "Parabolic Hodge cohomology, BGG ranks and Lefschetz reflection",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c3-singular/README.md",
+      "table": [
+        [
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ],
+      "local_verification": "The flag variety is a point. Its sole entry is the trivial representation.",
+      "assumptions": "Prime root order \u2113 > 6 under the parabolic Springer comparison of Lachowska\u2013Qi II. Node 3 is long."
     },
     {
       "id": "b4-principal",

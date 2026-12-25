@@ -46,3 +46,7 @@ The B₄ principal block has 94 exact cells out of 153, including the first two 
 ## D₄ singular blocks
 
 The 15 nonempty standard subsets have separate records. Node 2 is central and triality permutes nodes 1, 3 and 4. The [seven representative calculations](verification/d4-singular/README.md) include the parabolic hypotheses and individual rank files. Counts of subsets do not specify counts of inequivalent blocks.
+
+## C₃ singular blocks
+
+The [C₃ calculation](verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.

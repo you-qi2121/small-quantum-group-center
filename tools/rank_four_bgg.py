@@ -1,4 +1,4 @@
-"""Shared rank-four BGG operators and sparse exact elimination for the atlas."""
+"""Shared classical BGG operators and sparse exact elimination for the atlas."""
 from types import SimpleNamespace
 from collections import Counter, defaultdict
 from functools import cache, lru_cache
@@ -18,7 +18,7 @@ def resolution(b, d, reflect):
     for length in range(1, b.N+1):
         layer = []
         for x in levels[-1]:
-            for i in range(4):
+            for i in range(len(b.RHO2)):
                 y = reflect(i, x)
                 if y not in words:
                     words[y] = words[x] + (i,)
@@ -71,7 +71,7 @@ def resolution(b, d, reflect):
         def height(a,z):
             return sum(dot(a,weight)) - sum(dot(z,weight))
         choices = []
-        for i in range(4):
+        for i in range(len(b.RHO2)):
             t = reflect(i,v)
             if len(words[t]) >= len(words[v]):
                 continue

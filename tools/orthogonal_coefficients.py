@@ -1,4 +1,4 @@
-"""Integral orthogonal Lie algebra action on parabolic polyvector coefficients."""
+"""Integral orthogonal and symplectic Lie algebra action on parabolic polyvector coefficients."""
 from collections import Counter, defaultdict
 from functools import cache, lru_cache
 from itertools import combinations, combinations_with_replacement
@@ -18,9 +18,10 @@ def coefficients(datum, ROOTS, MATRICES, WEIGHTS):
     # The first N roots complement the parabolic, the next N span its
     # nilradical. Levi root spaces follow. The Cartan basis comes last.
     N = len(ROOTS)
-    cartan_start = len(WEIGHTS)-4
+    rank = len(datum.RHO2)
+    cartan_start = len(WEIGHTS)-rank
     ROOT_INDEX = {w:i for i,w in enumerate(WEIGHTS[:cartan_start])}
-    SIMPLES = [ROOT_INDEX[datum.negative(datum.euclidean(tuple(int(i==k) for k in range(4))))] for i in range(4)]
+    SIMPLES = [ROOT_INDEX[datum.negative(datum.euclidean(tuple(int(i==k) for k in range(rank))))] for i in range(rank)]
     @cache
     def lie(a,b):
         matrix=bracket(MATRICES[a],MATRICES[b])
@@ -32,7 +33,7 @@ def coefficients(datum, ROOTS, MATRICES, WEIGHTS):
             coeff=matrix[pivot]//base[pivot]
             assert matrix=={k:v*coeff for k,v in base.items()}
             return ((target,coeff),)
-        coeffs=tuple((cartan_start+i,matrix[i,i]) for i in range(4) if matrix.get((i,i)))
+        coeffs=tuple((cartan_start+i,matrix[i,i]) for i in range(rank) if matrix.get((i,i)))
         rebuilt=Counter()
         for index,c in coeffs:
             for k,v in MATRICES[index].items():rebuilt[k]+=c*v
@@ -86,7 +87,7 @@ def coefficients(datum, ROOTS, MATRICES, WEIGHTS):
         result=defaultdict(list)
         choose=combinations_with_replacement if symmetric else combinations
         for indices in choose(range(N),degree):
-            wt=tuple(sum(ROOTS[i][k] for i in indices) for k in range(4))
+            wt=tuple(sum(ROOTS[i][k] for i in indices) for k in range(rank))
             result[wt].append(indices)
         return result
 

@@ -53,3 +53,7 @@ The B₄ principal block has 94 exact cells out of 153, including the first two 
 ## D₄ singular blocks
 
 The [singular block evidence](verification/d4-singular/README.md) links the seven representative rank files. The [verifier](../tools/d4_singular.py) reconstructs all matrices and checks the catalog for every nonempty standard subset. Both B₄ and D₄ use [orthogonal coefficients](../tools/orthogonal_coefficients.py) and [rational BGG elimination](../tools/rank_four_bgg.py). The [B₄ incoming profiles](verification/b4/incoming-ranks.json) cover every interior position up to reflection.
+
+## C₃ singular blocks
+
+The [C₃ calculation](verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.
