@@ -60,4 +60,4 @@ The [C₃ calculation](verification/c3-singular/README.md) covers all seven none
 
 ## C₄ principal block
 
-The [C₄ evidence](verification/c4/certified-computation.json) records the chain dimensions, incoming ranks, Hodge edges, and Lefschetz bounds. See the [calculation](verification/c4/README.md) and the [replay script](../tools/verify_c4.py).
+The [C₄ certificate](verification/c4/certified-computation.json) gives the Hodge edges, chain dimensions, exact interior cells and Lefschetz bounds. The [differential ranks](verification/c4/differential-ranks.json) include the selected weights and their multiplicities. See the [calculation](verification/c4/README.md) and the [replay script](../tools/verify_c4.py).

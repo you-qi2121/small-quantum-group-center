@@ -1,0 +1,84 @@
+"""Replay the C4 principal-block differentials in integral monomial bases."""
+from pathlib import Path
+import json
+import sys
+import c4_coefficients as b
+import c4_filtered
+from b4_filtered import compile_action
+from rank_four_bgg import resolution
+
+DATA = Path(__file__).resolve().parents[1] / 'data/verification/c4/differential-ranks.json'
+MODULE = b.module()
+ENGINE = resolution(b, MODULE, b.reflect, compile_action=compile_action)
+
+
+def coverage(row, column):
+    if column <= 2 or row >= 12:
+        return 'full'
+    return 'omega4'
+
+
+def selected(weight, scope):
+    if scope == 'full':
+        return True
+    assert scope == 'omega4'
+    return tuple(weight) == b.FOURTH
+
+
+def certify(row, column, weight, ch):
+    # The larger weight complexes are reduced using the A3 Levi of Sp8.
+    filtered = ((weight == b.ZERO and column == 2 and 4 <= row <= 10) or
+                (weight == b.ZERO and column == 3 and row <= 12) or
+                (column == 3 and row <= 9))
+    if filtered:
+        return c4_filtered.certify(ENGINE, MODULE, row, column, weight, ch)
+    return ENGINE.certify(row, column, weight, ch)
+
+
+def cell(row, column):
+    ch = b.character(row, column)
+    scope = coverage(row, column)
+    weights = {b.dominant(x)[0] for x in ch if b.dominant(x)[1] == row-column}
+    entries = [certify(row, column, w, ch) for w in sorted(weights) if selected(w, scope)]
+    for entry in entries:
+        del entry["matrix_sha256"]  # Compare the two ranks independently of monomial order.
+    print('C4', row, column, scope, [(r['dimension'], r['multiplicity']) for r in entries], flush=True)
+    return dict(row=row, column=column, scope=scope, weights=entries)
+
+
+def load():
+    return json.loads(DATA.read_text(encoding='utf-8'))
+
+
+def check(saved):
+    assert cell(saved['row'], saved['column']) == saved, (saved['row'], saved['column'])
+
+
+def verify(saved):
+    import os
+    b.verify_relations()
+    assert [(d['row'], d['column']) for d in saved] == [
+        (r, c) for c in (1, 2, 3) for r in range(c, b.N-c+1)]
+    if os.environ.get('GITHUB_ACTIONS') == 'true' and sys.platform == 'linux':
+        from concurrent.futures import ProcessPoolExecutor
+        # Start the complexes with the largest middle terms first.
+        jobs = sorted(saved, key=lambda d: -sum(w['chain_dimensions'][1] for w in d['weights']))
+        with ProcessPoolExecutor(max_workers=3) as pool:
+            list(pool.map(check, jobs))
+    else:
+        for saved_cell in saved:
+            check(saved_cell)
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('Run with assertions enabled.')
+    saved = load()
+    if len(sys.argv) == 3:
+        row, column = map(int, sys.argv[1:])
+        entry, = [e for e in saved if (e['row'], e['column']) == (row, column)]
+        check(entry)
+    elif not sys.argv[1:]:
+        verify(saved)
+    else:
+        raise SystemExit('Usage: python tools/c4_bgg.py [ROW COLUMN]')

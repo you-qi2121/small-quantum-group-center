@@ -191,10 +191,12 @@ def card(r, heading="h2"):
                           repo_link('tools/verify_b4.py', 'Python verifier')])
         elif r['lie_type'] == 'C4':
             extent = (f'<p class="muted">The {fmt(r["known_dimension_subtotal"])} dimensions in the representation list '
-                      'come from the exact Hodge edges. Interior superscripts give the nontrivial constituents '
+                      'come from all cells with exact totals. Superscripts identify the nontrivial constituents '
                       'or their lower bounds. A question mark means the total dimension is open.</p>')
             links.extend([repo_link('data/verification/c4/README.md', 'Calculation and sources'),
                           repo_link('data/verification/c4/certified-computation.json', 'Chain dimensions and bounds'),
+                          repo_link('data/verification/c4/differential-ranks.json', 'Differential ranks'),
+                          repo_link('tools/c4_bgg.py', 'BGG calculator'),
                           repo_link('tools/verify_c4.py', 'Python verifier')])
         else:
             links.extend([repo_link('data/verification/d4-f4/README.md', 'Calculation and sources'),
@@ -356,8 +358,9 @@ def family_body(file,rows):
         entries = [v for row in c4['table'] for v in row]
         body += (f'<p class="family-note"><a href="#c4-principal">C₄ principal block</a> · '
                  f'{sum(v is not None for v in entries)} of {len(entries)} cell totals are exact. '
-                 'The nontrivial part at (14, 2) is one copy each of the 27- and 42-dimensional representations. '
-                 'At (13, 1) and (15, 3) it is one copy of the 27-dimensional representation. '
+                 'Columns 1 and 2 are complete. Column 3 is complete for the 42-dimensional representation. '
+                 'At (13, 3), the 1,502 dimensions comprise 140 trivial summands, '
+                 '24 copies of the 27-dimensional representation and 17 of the 42-dimensional representation. '
                  f'The full center has dimension at least {fmt(c4["dimension_lower_bound"])}.</p>')
     if len(rows)>1:
         body += filters(rows)

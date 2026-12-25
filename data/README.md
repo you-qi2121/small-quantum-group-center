@@ -53,4 +53,4 @@ The [C₃ calculation](verification/c3-singular/README.md) covers all seven none
 
 ## C₄ partial record
 
-The [C₄ certificate](verification/c4/certified-computation.json) separates the 33 Hodge edge totals from interior multiplicities. Its `exact_nontrivial_cells` list gives complete nonzero nontrivial parts even when the cell total is null. Each propagated interval concerns one weight. A null upper endpoint supplies no upper bound. The [calculation](verification/c4/README.md) describes the hypotheses and the two fundamental weights.
+The [C₄ certificate](verification/c4/certified-computation.json) contains 33 Hodge edge totals and 57 exact interior decompositions. The representation list covers those 90 cells. The [rank file](verification/c4/differential-ranks.json) gives both adjacent ranks for 108 weight complexes. Each propagated interval concerns one weight. A null upper endpoint supplies no upper bound. See the [calculation](verification/c4/README.md) for the hypotheses, scope and coordinates.
