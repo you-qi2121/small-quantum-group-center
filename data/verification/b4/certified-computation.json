@@ -55,9 +55,9 @@
     4,
     1
   ],
-  "known_cells": 94,
+  "known_cells": 101,
   "total_cells": 153,
-  "known_dimension_subtotal": 10411,
+  "known_dimension_subtotal": 11939,
   "table": [
     [
       1
@@ -126,7 +126,7 @@
       44,
       184,
       180,
-      null,
+      101,
       null,
       null,
       null,
@@ -138,7 +138,7 @@
       39,
       212,
       326,
-      null,
+      220,
       null,
       null,
       null,
@@ -152,7 +152,7 @@
       193,
       532,
       416,
-      null,
+      220,
       null,
       null,
       null,
@@ -166,8 +166,8 @@
       148,
       559,
       692,
-      null,
-      null,
+      446,
+      220,
       null,
       null,
       null,
@@ -183,8 +183,8 @@
       680,
       692,
       416,
-      null,
-      null,
+      220,
+      101,
       null,
       null,
       null,
@@ -2097,6 +2097,204 @@
       ]
     },
     {
+      "row": 8,
+      "column": 3,
+      "weights": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "chain_dimensions": [
+            95023,
+            218871,
+            354326
+          ],
+          "lower": 0,
+          "upper": 218871
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 9,
+          "chain_dimensions": [
+            10438,
+            34849,
+            72868
+          ],
+          "lower": 0,
+          "upper": 34849
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "dimension": 36,
+          "chain_dimensions": [
+            1439,
+            7301,
+            19597
+          ],
+          "lower": 0,
+          "upper": 7301
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "dimension": 84,
+          "chain_dimensions": [
+            257,
+            2061,
+            7133
+          ],
+          "lower": 0,
+          "upper": 2061
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "dimension": 126,
+          "chain_dimensions": [
+            129,
+            1109,
+            4210
+          ],
+          "lower": 0,
+          "upper": 1109
+        },
+        {
+          "weight": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "dimension": 44,
+          "chain_dimensions": [
+            458,
+            2466,
+            7071
+          ],
+          "lower": 0,
+          "upper": 2466
+        },
+        {
+          "weight": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "dimension": 231,
+          "chain_dimensions": [
+            21,
+            309,
+            1426
+          ],
+          "lower": 0,
+          "upper": 309
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            4
+          ],
+          "dimension": 594,
+          "chain_dimensions": [
+            1,
+            41,
+            341
+          ],
+          "lower": 0,
+          "upper": 41
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "dimension": 924,
+          "chain_dimensions": [
+            0,
+            15,
+            176
+          ],
+          "lower": 0,
+          "upper": 15
+        },
+        {
+          "weight": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "dimension": 495,
+          "chain_dimensions": [
+            0,
+            19,
+            96
+          ],
+          "lower": 0,
+          "upper": 19
+        },
+        {
+          "weight": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "dimension": 156,
+          "chain_dimensions": [
+            3,
+            49,
+            223
+          ],
+          "lower": 0,
+          "upper": 49
+        },
+        {
+          "weight": [
+            3,
+            4,
+            4,
+            4
+          ],
+          "dimension": 910,
+          "chain_dimensions": [
+            0,
+            1,
+            17
+          ],
+          "lower": 0,
+          "upper": 1
+        }
+      ]
+    },
+    {
       "row": 9,
       "column": 3,
       "weights": [
@@ -2795,6 +2993,188 @@
           ],
           "lower": 0,
           "upper": 7
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "column": 4,
+      "weights": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "chain_dimensions": [
+            60749,
+            145483,
+            223016
+          ],
+          "lower": 0,
+          "upper": 145483
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 9,
+          "chain_dimensions": [
+            7510,
+            23491,
+            43550
+          ],
+          "lower": 0,
+          "upper": 23491
+        },
+        {
+          "weight": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "dimension": 36,
+          "chain_dimensions": [
+            1227,
+            5316,
+            11585
+          ],
+          "lower": 0,
+          "upper": 5316
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "dimension": 84,
+          "chain_dimensions": [
+            274,
+            1932,
+            5296
+          ],
+          "lower": 0,
+          "upper": 1932
+        },
+        {
+          "weight": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "dimension": 126,
+          "chain_dimensions": [
+            133,
+            1135,
+            3444
+          ],
+          "lower": 0,
+          "upper": 1135
+        },
+        {
+          "weight": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "dimension": 44,
+          "chain_dimensions": [
+            415,
+            1752,
+            4478
+          ],
+          "lower": 0,
+          "upper": 1752
+        },
+        {
+          "weight": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "dimension": 231,
+          "chain_dimensions": [
+            33,
+            229,
+            848
+          ],
+          "lower": 0,
+          "upper": 229
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            4
+          ],
+          "dimension": 594,
+          "chain_dimensions": [
+            0,
+            43,
+            323
+          ],
+          "lower": 0,
+          "upper": 43
+        },
+        {
+          "weight": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "dimension": 924,
+          "chain_dimensions": [
+            0,
+            19,
+            173
+          ],
+          "lower": 0,
+          "upper": 19
+        },
+        {
+          "weight": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "dimension": 495,
+          "chain_dimensions": [
+            0,
+            9,
+            54
+          ],
+          "lower": 0,
+          "upper": 9
+        },
+        {
+          "weight": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "dimension": 156,
+          "chain_dimensions": [
+            7,
+            24,
+            140
+          ],
+          "lower": 0,
+          "upper": 24
         }
       ]
     },
@@ -3611,7 +3991,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 82,
+      "multiplicity_lower_bound": 83,
       "dimension": 1
     },
     {
@@ -3767,7 +4147,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 108,
+      "multiplicity_lower_bound": 112,
       "dimension": 1
     },
     {
@@ -3791,7 +4171,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 82,
+      "multiplicity_lower_bound": 83,
       "dimension": 1
     },
     {
@@ -3983,7 +4363,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 108,
+      "multiplicity_lower_bound": 112,
       "dimension": 1
     },
     {
@@ -4007,7 +4387,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 82,
+      "multiplicity_lower_bound": 83,
       "dimension": 1
     },
     {
@@ -4211,7 +4591,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 137,
+      "multiplicity_lower_bound": 140,
       "dimension": 1
     },
     {
@@ -4235,7 +4615,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 108,
+      "multiplicity_lower_bound": 112,
       "dimension": 1
     },
     {
@@ -4259,7 +4639,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 82,
+      "multiplicity_lower_bound": 83,
       "dimension": 1
     },
     {
@@ -4523,7 +4903,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 108,
+      "multiplicity_lower_bound": 112,
       "dimension": 1
     },
     {
@@ -4547,7 +4927,7 @@
         0,
         0
       ],
-      "multiplicity_lower_bound": 82,
+      "multiplicity_lower_bound": 83,
       "dimension": 1
     },
     {
@@ -5416,9 +5796,9 @@
     }
   ],
   "hodge_lefschetz_invariant_lower_bound": 3456,
-  "invariant_dimension_lower_bound": 6537,
+  "invariant_dimension_lower_bound": 6561,
   "nontrivial_dimension_lower_bound": 6561,
-  "dimension_lower_bound": 13098,
+  "dimension_lower_bound": 13122,
   "scope": "Hodge edges, low-degree certificates and higher BGG ranks over Q. Bounds use Lefschetz injection and reflection. A null cell has unknown total dimension.",
   "differential_certificate": "differential-certificate.json",
   "exact_interior_cells": [
@@ -6086,6 +6466,60 @@
       ]
     },
     {
+      "row": 9,
+      "column": 3,
+      "dimension": 101,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 83,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 2,
+          "dimension": 9
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "column": 3,
+      "dimension": 220,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 112,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 12,
+          "dimension": 9
+        }
+      ]
+    },
+    {
       "row": 11,
       "column": 3,
       "dimension": 416,
@@ -6183,6 +6617,60 @@
           ],
           "multiplicity": 4,
           "dimension": 36
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "column": 4,
+      "dimension": 220,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 112,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 12,
+          "dimension": 9
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "column": 4,
+      "dimension": 446,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 140,
+          "dimension": 1
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "multiplicity": 34,
+          "dimension": 9
         }
       ]
     }

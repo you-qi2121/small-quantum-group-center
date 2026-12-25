@@ -6,7 +6,7 @@ from math import gcd
 from itertools import islice
 import hashlib
 
-def resolution(b, d, reflect):
+def resolution(b, d, reflect, compile_action=None):
     """Build a BGG resolution for root datum b and coefficient module d."""
     def transform(word, x):
         for i in word:
@@ -132,7 +132,17 @@ def resolution(b, d, reflect):
                 spaces[v] = basis
         return spaces
 
+    def apply_terms(op,t):
+        for word,c in op:
+            vector = {t:c}
+            for f in reversed(word):
+                vector = d.apply(f,vector)
+                if not vector:
+                    break
+            yield from vector.items()
+
     def matrix(source,target,weight):
+        apply = apply_terms if compile_action is None else compile_action(d.apply)
         indices = {(v,t):k for k,(v,t) in enumerate((v,t) for v in target for t in target[v])}
         columns = []
         for u,terms in source.items():
@@ -140,18 +150,12 @@ def resolution(b, d, reflect):
             for t in terms:
                 image = Counter()
                 for v,sign,op in edges:
-                    for word,c in op:
-                        vector = {t:c*sign}
-                        for f in reversed(word):
-                            vector = d.apply(f,vector)
-                            if not vector:
-                                break
-                        for s,a in vector.items():
-                            image[indices[v,s]] += a
+                    for s,a in apply(op,t):
+                        image[indices[v,s]] += a*sign
                 columns.append({k:c for k,c in image.items() if c})
         return columns
 
-    def certify(row,col,weight,ch,use_pair=True,sample=None):
+    def certify(row,col,weight,ch,use_pair=True,sample=None,filtered=None):
         degree = row-col
         spaces = [blocks(row,col,weight,i,ch) for i in range(degree-1,degree+2)]
         dims = [sum(map(len,s.values())) for s in spaces]
@@ -164,7 +168,15 @@ def resolution(b, d, reflect):
                     composition[j] += c*a
             assert not any(composition.values())
         d.root_action.cache_clear()
-        if use_pair:
+        def digest(cols):
+            h = hashlib.sha256()
+            for v in cols:
+                h.update((repr(sorted(v.items()))+'\n').encode())
+            return h.hexdigest()
+        hashes = list(map(digest,(incoming,outgoing)))
+        if filtered is not None:
+            ranks = filtered(spaces, dot, weight, incoming, outgoing)
+        elif use_pair:
             ranks = paired(incoming, outgoing, adaptive=True)
         elif sample:
             ranks = paired(incoming, outgoing, sample=sample)
@@ -172,13 +184,8 @@ def resolution(b, d, reflect):
             ranks = list(map(rank,(incoming,outgoing)))
         multiplicity = dims[1]-sum(ranks)
         assert multiplicity >= 0
-        def digest(cols):
-            h = hashlib.sha256()
-            for v in cols:
-                h.update((repr(sorted(v.items()))+'\n').encode())
-            return h.hexdigest()
         return dict(weight=list(weight),dimension=b.dimension(weight),chain_dimensions=dims,
-                    ranks=ranks,multiplicity=multiplicity,matrix_sha256=list(map(digest,(incoming,outgoing))))
+                    ranks=ranks,multiplicity=multiplicity,matrix_sha256=hashes)
 
     return SimpleNamespace(certify=certify, matrix=matrix, blocks=blocks, dot=dot,
                            operator=operator, levels=levels, words=words)
@@ -231,7 +238,7 @@ def rank(columns):
         result += 1
     return result
 
-def paired(incoming, outgoing, sample=1, adaptive=False):
+def paired(incoming, outgoing, sample=1, adaptive=False, pivots=None):
     """Exact ranks of consecutive maps, assuming outgoing * incoming = 0.
 
     The columns of the incoming map and rows of the outgoing map are
@@ -297,6 +304,8 @@ def paired(incoming, outgoing, sample=1, adaptive=False):
         else:
             _,side,j,i = min(map(score,islice(buckets[n],sample)))
             buckets[n].remove((side,j))
+        if pivots is not None:
+            pivots[side].append((j,i))
         cols,rows=vectors[side],support[side]
         w=cols[j]
         opp=support[1-side]

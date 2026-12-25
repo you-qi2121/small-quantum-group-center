@@ -5406,7 +5406,7 @@
           44,
           184,
           180,
-          null,
+          101,
           null,
           null,
           null,
@@ -5418,7 +5418,7 @@
           39,
           212,
           326,
-          null,
+          220,
           null,
           null,
           null,
@@ -5432,7 +5432,7 @@
           193,
           532,
           416,
-          null,
+          220,
           null,
           null,
           null,
@@ -5446,8 +5446,8 @@
           148,
           559,
           692,
-          null,
-          null,
+          446,
+          220,
           null,
           null,
           null,
@@ -5463,8 +5463,8 @@
           680,
           692,
           416,
-          null,
-          null,
+          220,
+          101,
           null,
           null,
           null,
@@ -5530,12 +5530,12 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 4678,
+          "multiplicity": 5432,
           "dimension": 1
         },
         {
           "highest_weight_latex": "L\\left(\\alpha_{1}+\\alpha_{2}+\\alpha_{3}+\\alpha_{4}\\right)",
-          "multiplicity": 533,
+          "multiplicity": 619,
           "dimension": 9
         },
         {
@@ -5676,6 +5676,32 @@
           ]
         },
         {
+          "row": 9,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 83,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 2,
+              "dimension": 9
+            }
+          ]
+        },
+        {
           "row": 10,
           "column": 1,
           "constituents": [
@@ -5723,6 +5749,32 @@
                 1
               ],
               "multiplicity": 22,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 10,
+          "column": 3,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 112,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 12,
               "dimension": 9
             }
           ]
@@ -5811,6 +5863,32 @@
                 1
               ],
               "multiplicity": 31,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 112,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 12,
               "dimension": 9
             }
           ]
@@ -5910,6 +5988,58 @@
               ],
               "multiplicity": 3,
               "dimension": 36
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 140,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 34,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "column": 5,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 112,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 12,
+              "dimension": 9
             }
           ]
         },
@@ -6069,6 +6199,58 @@
                 1
               ],
               "multiplicity": 31,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "column": 6,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 112,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 12,
+              "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 13,
+          "column": 7,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "multiplicity": 83,
+              "dimension": 1
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "multiplicity": 2,
               "dimension": 9
             }
           ]
@@ -6468,11 +6650,11 @@
           ]
         }
       ],
-      "known_dimension_subtotal": 10411,
-      "invariant_dimension_lower_bound": 6537,
+      "known_dimension_subtotal": 11939,
+      "invariant_dimension_lower_bound": 6561,
       "nontrivial_dimension_lower_bound": 6561,
-      "dimension_lower_bound": 13098,
-      "local_verification": "94 exact cells. The first two interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial parts at (9,3) and (12,4) consist of two and 34 vector copies respectively. Higher BGG ranks use exact rational elimination and integral composition checks. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+      "dimension_lower_bound": 13122,
+      "local_verification": "101 exact cells. The first two interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. All nontrivial candidates vanish at (8,3) and its reflection (13,8). Their invariant multiplicities remain open. The higher BGG calculations use integral composition checks and exact rational elimination, including reduction by the B\u2083 Levi subgroup. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
       "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
     },
     {

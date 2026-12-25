@@ -118,7 +118,7 @@ Webpage created and maintained by Nicolas Hemelsoet, Anna Lachowska and You Qi u
 
 ## B4 principal block
 
-The B₄ principal block has 94 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,098, with at least 6,537 invariant and 6,561 nontrivial dimensions. See the [calculation](data/verification/b4/README.md) and [higher BGG certificates](data/verification/b4/higher-bgg.md). Run `python tools/verify_b4.py` to reproduce the B₄ results with the Python standard library.
+The B₄ principal block has 101 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions. See the [calculation](data/verification/b4/README.md) and [higher BGG certificates](data/verification/b4/higher-bgg.md). Run `python tools/verify_b4.py` to reproduce the B₄ results with the Python standard library.
 
 ## D₄ singular blocks
 

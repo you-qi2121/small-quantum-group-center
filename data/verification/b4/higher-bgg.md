@@ -1,13 +1,13 @@
 # Higher BGG calculations for the B₄ principal block
 
-The B₄ principal block has 94 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,098, with at least 6,537 invariant and 6,561 nontrivial dimensions. The exact entries sum to 10,411.
+The B₄ principal block has 101 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions. The exact entries sum to 11,939.
 
 ## Multiplicities
 
 V is the 9-dimensional vector representation and A is the 36-dimensional adjoint representation.
 Their highest weights in simple-root coordinates are (1,1,1,1) and (1,2,2,2).
 The table lists multiplicities. All other nontrivial multiplicities vanish in the displayed cells.
-A question mark leaves the invariant multiplicity and total open. Reflection sends (a,b) to
+At (8,3), all nontrivial candidates vanish. The question marks leave the invariant multiplicity and total open. Reflection sends (a,b) to
 (16−b,16−a) and preserves the decomposition. Each midpoint is counted once.
 
 | Atlas (a,b) | Sheaf (i,j) | Trivial | V | A | Dimension |
@@ -37,12 +37,14 @@ A question mark leaves the invariant multiplicity and total open. Reflection sen
 | (12,2) | (10,14) | 127 | 32 | 4 | 559 |
 | (13,2) | (11,15) | 100 | 20 | 1 | 316 |
 | (14,2) | (12,16) | 64 | 5 | 0 | 109 |
-| (9,3) | (6,12) | ? | 2 | 0 | ? |
-| (10,3) | (7,13) | ? | 12 | 0 | ? |
+| (8,3) | (5,11) | ? | 0 | 0 | ? |
+| (9,3) | (6,12) | 83 | 2 | 0 | 101 |
+| (10,3) | (7,13) | 112 | 12 | 0 | 220 |
 | (11,3) | (8,14) | 137 | 31 | 0 | 416 |
 | (12,3) | (9,15) | 152 | 48 | 3 | 692 |
 | (13,3) | (10,16) | 140 | 44 | 4 | 680 |
-| (12,4) | (8,16) | ? | 34 | 0 | ? |
+| (11,4) | (7,15) | 112 | 12 | 0 | 220 |
+| (12,4) | (8,16) | 140 | 34 | 0 | 446 |
 
 The overlap at (2,1) agrees with the [degree-one calculation](differential-certification.md).
 For instance, at (12,2) the trivial multiplicity is 1,982 − 652 − 1,203 = 127.
@@ -111,10 +113,9 @@ from (9,2) to (14,7), adding 96 to the full-center lower bound.
 
 ## Completing column two and continuing column three
 
-For the invariant calculations at (6,2) through (9,2) and (12,3), as well as
-the vector calculation at (10,3), the paired algorithm samples both short
-vectors and coordinates of low incidence. This changes the order of rational
-elimination. Every pivot still uses the orthogonality argument above.
+The larger calculations combine paired elimination with the filtration
+described below. For each diagonal block the algorithm samples both
+short vectors and coordinates of low incidence to reduce fill.
 
 | Atlas (a,b) | Weight | Middle dimension | Incoming rank | Outgoing rank | Multiplicity |
 |---|---|---:|---:|---:|---:|
@@ -139,24 +140,109 @@ This is a midpoint.
 
 | Atlas (a,b) | Weight | Middle dimension | Incoming rank | Outgoing rank | Multiplicity |
 |---|---|---:|---:|---:|---:|
+| (8,3) | V | 34,849 | 8,572 | 26,277 | 0 |
+| (8,3) | A | 7,301 | 1,293 | 6,008 | 0 |
+| (9,3) | Trivial | 133,944 | 43,333 | 90,528 | 83 |
 | (9,3) | V | 20,843 | 5,235 | 15,606 | 2 |
 | (9,3) | A | 4,273 | 836 | 3,437 | 0 |
+| (10,3) | Trivial | 70,405 | 22,651 | 47,642 | 112 |
+| (10,3) | V | 10,451 | 2,730 | 7,709 | 12 |
+| (10,3) | A | 2,059 | 413 | 1,646 | 0 |
 | (11,3) | Trivial | 31,022 | 10,305 | 20,580 | 137 |
+| (11,3) | V | 4,260 | 1,097 | 3,132 | 31 |
+| (11,3) | A | 812 | 165 | 647 | 0 |
+| (11,4) | Trivial | 145,483 | 46,839 | 98,532 | 112 |
+| (11,4) | V | 23,491 | 6,316 | 17,163 | 12 |
+| (11,4) | A | 5,316 | 1,116 | 4,200 | 0 |
+| (12,4) | Trivial | 45,791 | 15,265 | 30,386 | 140 |
 | (12,4) | V | 6,591 | 1,733 | 4,824 | 34 |
 | (12,4) | A | 1,391 | 295 | 1,096 | 0 |
+
+At (8,3) all 11 nontrivial candidates vanish. In particular, the
+outgoing rank for V is 26,277, which exhausts the quotient by the
+incoming image. The totals at (8,3) and its reflection (13,8)
+remain open.
 
 At (11,3) and its reflection (13,5), the center has 137 trivial copies
 and 31 vector copies, giving dimension 416 in each cell.
 
-At the midpoint (12,4), the 34 vector copies give 306 dimensions.
-The adjoint and all other nontrivial candidates apart from V have
-multiplicity zero. A question mark in the first table leaves only the
-invariant part undetermined. The saved ranks include all vanishing candidates.
+The midpoint (12,4) has 140 trivial copies and 34 vector copies.
+Its dimension is 140 + 34 × 9 = 446. It occurs once in the total.
+
+## Reduction by the first simple-root coordinate
+
+The program [b4_filtered.py](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/b4_filtered.py)
+uses the maximal parabolic with Levi of type B₃ obtained by omitting node 1.
+For each monomial of weight $w\cdot\lambda$ assign the lexicographic grade
+$(d,p,s)$. Here $d$ is minus the first simple-root coefficient of the
+weight, $p$ counts horizontal exterior factors outside the Levi, and $s$
+counts symmetric factors outside the Levi. The number of outside vertical
+factors is $d+p+s$. On the trivial summand $d$ is the parabolic coset length.
+
+Every negative-root operator has nonnegative change in $d$. At fixed $d$,
+only Levi operators act. They preserve $p$ and cannot decrease $s$. In
+particular, the extension term replacing a horizontal Levi factor by a
+symmetric and a vertical factor can increase $s$. The verifier checks the
+grading on every nonzero matrix entry. The integral matrices are still
+constructed in full. Factoring common left and right factors out of sums
+of PBW words reduces repeated applications of root operators.
+
+Write the consecutive matrices as $A,B$ with $BA=0$. On the diagonal of
+each grade, paired elimination finds disjoint pivot coordinates in the
+middle space for the incoming columns and outgoing rows. The corresponding
+incoming minor is nonsingular. Indeed the chosen coordinates and columns
+on each diagonal block give a triangular elimination with nonzero pivots.
+Eliminations on the opposite family only delete coordinates outside this
+minor. Combining the minors gives a block triangular minor of $A$. The
+sum of the incoming diagonal ranks must agree with the independent rank
+obtained from vanishing in negative Hochschild degrees.
+
+Every cycle modulo the image of $A$ therefore has a unique representative
+whose incoming pivot coordinates vanish. Set those coordinates to zero.
+In increasing grade order, solve the selected outgoing pivot equations
+on their invertible minors, retaining **all** lower-grade contributions.
+The remaining coordinates are free parameters until constrained by the
+other outgoing equations. Each independent constraint eliminates one
+parameter from every coordinate already lifted. These substitutions keep
+the effects of higher differentials, including contributions through
+grades with zero cohomology. The verifier checks the pivot equations
+and imposes every remaining row over the rationals.
+
+If $n$ is the middle dimension and $u,v$ are the sums of the incoming
+and outgoing diagonal ranks, the reduced source has dimension $n-u-v$.
+If $r$ independent constraints remain, the outgoing rank is $v+r$ and
+the answer is $n-u-v-r$. The reduced rank $r$ includes all corrections.
+
+At (11,3), the earlier unfiltered calculation gives an independent test.
+The new calculation gives $u=10305$, $v=20457$ and $r=123$. The reduced
+source has dimension 260, leaving 137 invariant copies. The original
+matrix digests and both full ranks agree.
+
+| Position | Weight | Reduced source | Effective rank | Multiplicity |
+|---|---|---:|---:|---:|
+| (8,3) | V | 57 | 57 | 0 |
+| (9,3) | Trivial | 226 | 143 | 83 |
+| (10,3) | Trivial | 261 | 149 | 112 |
+| (11,3) | Trivial | 260 | 123 | 137 |
+| (11,4) | Trivial | 316 | 204 | 112 |
+| (11,4) | V | 143 | 131 | 12 |
+| (12,3) | Trivial | 211 | 59 | 152 |
+| (12,4) | Trivial | 285 | 145 | 140 |
 
 ## Bounds on the full center
 
 Apply Lefschetz injection and reflection to each computed multiplicity, taking the maximum
-for each cell and highest weight before summing. This gives at least 6,537 trivial copies,
-625 vector copies and 26 adjoint copies, hence at least 13,098 dimensions.
-The combined verifier checks these bounds against the known entries and keeps unresolved
-total dimensions null.
+for each cell and highest weight before summing. This gives at least 6,561 trivial copies,
+625 vector copies and 26 adjoint copies, hence at least 13,122 dimensions.
+In particular, $625\cdot 9+26\cdot 36=6561=9^4$. The invariant and
+nontrivial lower bounds coincide. This arithmetic equality alone gives
+no upper bound.
+
+The latest increase of 24 in the invariant lower bound comes from
+three Lefschetz strings. At (9,3), the increase from 82 to 83 adds
+one at each of five positions. At (10,3), the increase from 108 to
+112 adds four at each of four positions. The separate computation at
+(11,4) confirms 112 on the same string. At the midpoint (12,4), the
+increase from 137 to 140 adds three. Thus $5+16+3=24$. The combined
+verifier checks these bounds against the known entries and keeps
+unresolved total dimensions null.

@@ -1,9 +1,9 @@
 # B4 principal block: computations and certificates
 
-The B₄ principal block has 94 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,098, with at least 6,537 invariant and 6,561 nontrivial dimensions.
-The 94 exact cells have combined dimension 10,411. The remaining 59 totals are unknown.
+The B₄ principal block has 101 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions.
+The 101 exact cells have combined dimension 11,939. The remaining 52 totals are unknown.
 
-The [higher BGG computation](higher-bgg.md) adds 51 full entries to the
+The [higher BGG computation](higher-bgg.md) adds 58 full entries to the
 [low-degree computation](differential-certification.md), including reflections.
 See the [combined results](certified-computation.json) and [rational ranks](higher-bgg.json).
 The catalog lists representations in the exact cells. The propagated bounds
