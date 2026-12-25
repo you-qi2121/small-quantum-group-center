@@ -127,3 +127,7 @@ The [Type D page](https://you-qi2121.github.io/small-quantum-group-center/type-d
 ## C₃ singular blocks
 
 The [C₃ calculation](data/verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.
+
+## C₄ principal block
+
+The [Type C page](https://you-qi2121.github.io/small-quantum-group-center/type-c.html#c4-principal) has 33 exact cell dimensions and a nontrivial action in the interior. At (14, 2) the nontrivial part consists of one copy each of the 27- and 42-dimensional representations. The invariant multiplicity there remains open. Run `python tools/verify_c4.py` with the standard library to reproduce the [calculation and bounds](data/verification/c4/README.md).

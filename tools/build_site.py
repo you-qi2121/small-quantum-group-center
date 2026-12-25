@@ -51,6 +51,18 @@ def table(r):
                     continue
                 partial.setdefault(position, []).append({
                     'weight': item['weight'], 'multiplicity': item['multiplicity_lower_bound']})
+    if r['id'] == 'c4-principal':
+        evidence = json.loads((ROOT/'data/verification/c4/certified-computation.json').read_text(encoding='utf-8'))
+        # Unknown cell totals may still have an exact nontrivial part.
+        for item in evidence['propagated_multiplicity_bounds']:
+            pos = item['row'], item['column']
+            if any(item['weight']) and item['multiplicity_lower_bound'] and rows[pos[0]][pos[1]] is None:
+                partial.setdefault(pos, []).append({
+                    'weight': item['weight'], 'multiplicity': item['multiplicity_lower_bound']})
+        for cell in evidence['exact_nontrivial_cells']:
+            pos = cell['row'], cell['column']
+            if pos in partial:
+                exact_nontrivial.add(pos)
     if r['lie_type'] == 'F4' and r['block'] == 'Principal':
         receipts = json.loads((ROOT/'data/verification/d4-f4/f4-weight-ranks.json').read_text(encoding='utf-8'))
         for receipt in receipts:
@@ -177,6 +189,13 @@ def card(r, heading="h2"):
                           repo_link('data/verification/b4/higher-bgg.json', 'Exact rational ranks'),
                           repo_link('data/verification/b4/incoming-ranks.json', 'All interior incoming ranks'),
                           repo_link('tools/verify_b4.py', 'Python verifier')])
+        elif r['lie_type'] == 'C4':
+            extent = (f'<p class="muted">The {fmt(r["known_dimension_subtotal"])} dimensions in the representation list '
+                      'come from the exact Hodge edges. Interior superscripts give the nontrivial constituents '
+                      'or their lower bounds. A question mark means the total dimension is open.</p>')
+            links.extend([repo_link('data/verification/c4/README.md', 'Calculation and sources'),
+                          repo_link('data/verification/c4/certified-computation.json', 'Chain dimensions and bounds'),
+                          repo_link('tools/verify_c4.py', 'Python verifier')])
         else:
             links.extend([repo_link('data/verification/d4-f4/README.md', 'Calculation and sources'),
                           repo_link('data/verification/d4-f4/edges.json', 'Hodge entries'),
@@ -332,6 +351,14 @@ def family_body(file,rows):
                  f'The center has dimension at least {fmt(b4["dimension_lower_bound"])}, '
                  f'including at least {fmt(b4["invariant_dimension_lower_bound"])} invariant dimensions. '
                  'A question mark denotes an unresolved total.</p>')
+    if file == 'type-c.html':
+        c4 = next(r for r in rows if r['id']=='c4-principal')
+        entries = [v for row in c4['table'] for v in row]
+        body += (f'<p class="family-note"><a href="#c4-principal">C₄ principal block</a> · '
+                 f'{sum(v is not None for v in entries)} of {len(entries)} cell totals are exact. '
+                 'The nontrivial part at (14, 2) is one copy each of the 27- and 42-dimensional representations. '
+                 'At (13, 1) and (15, 3) it is one copy of the 27-dimensional representation. '
+                 f'The full center has dimension at least {fmt(c4["dimension_lower_bound"])}.</p>')
     if len(rows)>1:
         body += filters(rows)
     for block,items in groups:
@@ -348,7 +375,7 @@ def family_body(file,rows):
 
 family_leads = {
     'type-b.html': 'Published decompositions for B₂ and B₃, and partial results for B₄.',
-    'type-c.html': 'Bigraded dimensions and G-modules for the C₃ principal block and all seven nonempty standard parabolic subsets.',
+    'type-c.html': 'The C₃ principal and seven singular blocks, with partial results for the C₄ principal block.',
     'type-d.html': 'Bigraded dimensions and G-modules for the D₄ principal block and all 15 nonempty standard parabolic subsets.',
     'exceptional.html': 'Partial results for F₄ and published decompositions for G₂.',
 }

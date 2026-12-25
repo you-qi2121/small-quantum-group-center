@@ -42,3 +42,7 @@ The [D₄ singular verifier](tools/d4_singular.py) reconstructs the parabolic co
 ## C₃ singular blocks
 
 The [C₃ calculation](data/verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.
+
+## C₄ principal block
+
+The [C₄ verifier](tools/verify_c4.py) reconstructs the Hodge edges and the coefficient characters in the first three interior columns through the Lefschetz midpoint. It checks incoming ranks using negative Hochschild vanishing, propagates bounds, and compares the [saved evidence](data/verification/c4/certified-computation.json) and the canonical partial record. The computation uses no outgoing differential matrices. Exact nontrivial parts are recorded separately from full dimensions.

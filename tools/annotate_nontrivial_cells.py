@@ -83,6 +83,11 @@ def annotations(record, receipt):
     if record['id'] == 'b4-principal':
         evidence = json.loads((ROOT/'data/verification/b4/certified-computation.json').read_text(encoding='utf-8'))
         cells = rank_four_cells('B4',table,{'B4':evidence['exact_interior_cells']})
+    elif record['id'] == 'c4-principal':
+        evidence = json.loads((ROOT/'data/verification/c4/certified-computation.json').read_text(encoding='utf-8'))
+        cells = (dict(row=x['row'], column=x['column'], constituents=x['constituents'])
+                 for x in evidence['exact_interior_cells']
+                 if any(any(t['weight']) for t in x['constituents']))
     elif record['lie_type']=='C3' and not record.get('table_file'):
         from c3_singular import record as c3_record, load
         j = ''.join(map(str,record['parabolic_subset']))

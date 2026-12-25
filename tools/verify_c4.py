@@ -1,0 +1,302 @@
+"""Certify C4 principal block Hodge edges and BGG multiplicity bounds.
+
+This is a character computation, with no use of a conjectural comparison
+between the bigraded center and a Cartan quotient. Coordinates (r,c) have
+sheaf degrees (i,j)=(r-c,r+c). We assume the geometric center comparison,
+vanishing in negative Hochschild degrees and equivariant Lefschetz.
+Run python tools/verify_c4.py to replay and compare the saved evidence.
+"""
+import json
+from pathlib import Path
+from collections import Counter, defaultdict
+from functools import lru_cache
+from itertools import permutations, product
+from math import comb, prod
+
+N = 16
+ZERO = (0, 0, 0, 0)
+LITTLE = (1, 2, 2, 1)  # omega_2 = e_1+e_2 in simple roots
+FOURTH = (1, 2, 3, 2)  # omega_4 = e_1+e_2+e_3+e_4
+RHO = (4, 3, 2, 1)
+SAMPLES = [(r, c) for c in range(1, 4) for r in range(c, N-c+1)]
+# A sum of distinct positive roots has coordinates bounded by 8. The
+# positive part contributes at most 2c <= 6 more, so balanced base 64 is exact.
+BASIS = (1, 64, 64**2, 64**3)
+ROOTS = tuple(2*x for x in BASIS) + tuple(
+    x + sign*y for i, x in enumerate(BASIS) for y in BASIS[i+1:] for sign in (1, -1))
+
+
+def unpack(z):
+    out = []
+    for _ in BASIS:
+        x = (z + 32) % 64 - 32
+        assert abs(x) <= 14
+        out.append(x)
+        z = (z-x)//64
+    assert z == 0
+    return tuple(out)
+
+
+def length(v):
+    """Count positive coroot pairings that are negative."""
+    return sum(x < 0 for x in v) + sum(
+        (x < y) + (x + y < 0) for i, x in enumerate(v) for y in v[i+1:])
+
+
+def hodge():
+    dist = [0]*(N+1)
+    for p in permutations(RHO):
+        for signs in product((1, -1), repeat=4):
+            dist[length(tuple(x*y for x, y in zip(p, signs)))] += 1
+    expected = [1]
+    for e in (1, 3, 5, 7):
+        expected = [sum(expected[max(0, i-e):i+1]) for i in range(len(expected)+e)]
+    assert dist == expected and sum(dist) == 384
+    return dist
+
+
+def to_simple(v):
+    a, b, c, d = v
+    assert (a+b+c+d) % 2 == 0
+    return (a, a+b, a+b+c, (a+b+c+d)//2)
+
+
+def dimension(w):
+    a, b, c, d = w
+    lam = (a, b-a, c-b, 2*d-c)
+    assert lam[0] >= lam[1] >= lam[2] >= lam[3] >= 0
+    def numerator(v):
+        return prod(v) * prod(x*x-y*y for i, x in enumerate(v) for y in v[i+1:])
+    q, rem = divmod(numerator(tuple(x+y for x, y in zip(lam, RHO))), numerator(RHO))
+    assert rem == 0
+    return q
+
+
+def powers(exterior, limit):
+    chars = [Counter() for _ in range(limit+1)]
+    chars[0][0] = 1
+    for alpha in ROOTS:
+        for k in (range(limit, 0, -1) if exterior else range(1, limit+1)):
+            for z, m in chars[k-1].items():
+                chars[k][z+alpha] += m
+    for k, char in enumerate(chars):
+        assert sum(char.values()) == comb(N if exterior else N+k-1, k)
+    return chars
+
+
+def convolve(a, b, sign=1):
+    out = defaultdict(int)
+    for u, m in a.items():
+        for v, n in b.items():
+            out[u+sign*v] += m*n
+    return out
+
+
+def dot_orbit(weight):
+    """An independent length calculation by breadth first simple reflections."""
+    a, b, c, d = weight
+    start = (4+a, 3+b-a, 2+c-b, 1+2*d-c)
+    queue = [start]
+    depths = {start: 0}
+    for v in queue:
+        for i in range(4):
+            u = list(v)
+            if i == 3:
+                u[3] = -u[3]
+            else:
+                u[i], u[i+1] = u[i+1], u[i]
+            u = tuple(u)
+            if u not in depths:
+                depths[u] = depths[v]+1
+                queue.append(u)
+    assert len(depths) == 384
+    return [(k, sum((x-y)*b for x, y, b in zip(v, RHO, BASIS))) for v, k in depths.items()]
+
+
+def chain_evidence():
+    """Borel-Weil-Bott screening groups every regular weight by its dot orbit."""
+    ext = powers(True, N)
+    sym = powers(False, max(c for r, c in SAMPLES))
+
+    @lru_cache(None)
+    def positive(c, h):
+        return convolve(sym[c-h], ext[h])
+
+    @lru_cache(None)
+    def screen(z):
+        shifted = tuple(x+y for x, y in zip(unpack(z), RHO))
+        dom = sorted(map(abs, shifted), reverse=True)
+        if dom[-1] == 0 or len(set(dom)) != 4:
+            return None
+        return to_simple(tuple(x-y for x, y in zip(dom, RHO))), length(shifted)
+
+    witnesses = {w: dot_orbit(w) for w in (ZERO, LITTLE, FOURTH)}
+    records = []
+    for r, c in SAMPLES:
+        i, j = r-c, r+c
+        # Sym^(c-h)(u) wedge^h(u) wedge^(j-h)(n), with n of negative weights.
+        char = Counter()
+        for h in range(c+1):
+            char.update(convolve(positive(c, h), ext[j-h], -1))
+        assert sum(char.values()) == sum(
+            comb(N+c-h-1, c-h)*comb(N, h)*comb(N, j-h) for h in range(c+1))
+        chains = defaultdict(lambda: [0]*(i+2))
+        for z, m in char.items():
+            hit = screen(z)
+            if hit is not None:
+                weight, k = hit
+                if k <= i+1:
+                    chains[weight][k] += m
+        for weight, orbit in witnesses.items():
+            independent = [0]*(i+2)
+            for k, z in orbit:
+                if k <= i+1:
+                    independent[k] += char[z]
+            assert independent == chains[weight]
+        for weight in sorted(chains):
+            dims = chains[weight]
+            # The BGG cohomology in degree k<i has Hochschild degree k-i<0.
+            # Exactness there determines the incoming rank at degree i.
+            incoming = 0
+            for k in range(i):
+                incoming = dims[k]-incoming
+                assert 0 <= incoming <= dims[k+1]
+            upper = dims[i]-incoming
+            lower = max(0, upper-dims[i+1])
+            records.append(dict(row=r, column=c, weight=list(weight), dimension=dimension(weight),
+                                chain_dimensions=dims, incoming_rank=incoming, lower=lower, upper=upper))
+    return records
+
+
+def reflected(r, c):
+    return N-c, N-r
+
+
+def compute():
+    assert len(set(ROOTS)) == N and dimension(LITTLE) == 27 and dimension(FOURTH) == 42
+    dist = hodge()
+    evidence = chain_evidence()
+    bounds = {(e['row'], e['column'], tuple(e['weight'])): (e['lower'], e['upper'])
+              for e in evidence}
+    for r, d in enumerate(dist):
+        bounds[r, 0, ZERO] = (d, d)
+    # On each fixed i=r-c, multiplicities increase weakly up to j=16.
+    # Reflection preserves the entire G-module. Missing weights in a
+    # screened cell have multiplicity zero by exhaustive orbit enumeration.
+    table = [[None]*(r+1) for r in range(N+1)]
+    propagated, interior = [], []
+    totals = Counter()
+    inv = nontriv = 0
+    sampled = set(SAMPLES) | {(r, 0) for r in range(N+1)}
+    for i in range(N+1):
+        middle = (N-i)//2
+        known = [b for b in range(middle+1) if (i+b, b) in sampled]
+        weights = sorted({w for r, c, w in bounds if r-c == i} | {ZERO, LITTLE, FOURTH})
+        for c in range(middle+1):
+            r = i+c
+            intervals = {}
+            for w in weights:
+                lo = max(bounds.get((i+b, b, w), (0, 0))[0] for b in known if b <= c)
+                hi = min((bounds.get((i+b, b, w), (0, 0))[1] for b in known if b >= c),
+                         default=None)
+                assert hi is None or lo <= hi
+                intervals[w] = (lo, hi)
+            for a, b in sorted({(r, c), reflected(r, c)}):
+                for w, (lo, hi) in intervals.items():
+                    if lo or hi is not None:
+                        propagated.append(dict(row=a, column=b, weight=list(w), dimension=dimension(w),
+                                               multiplicity_lower_bound=lo, multiplicity_upper_bound=hi))
+                    if w == ZERO:
+                        inv += lo
+                    else:
+                        nontriv += lo*dimension(w)
+                if all(lo == hi for lo, hi in intervals.values()):
+                    parts = []
+                    for w, (lo, hi) in intervals.items():
+                        if lo:
+                            totals[w] += lo
+                            parts.append(dict(weight=list(w), dimension=dimension(w), multiplicity=lo))
+                    value = sum(t['dimension']*t['multiplicity'] for t in parts)
+                    table[a][b] = value
+                    if b > 0 and a < N:
+                        interior.append(dict(row=a, column=b, dimension=value, constituents=parts))
+    known_values = [v for row in table for v in row if v is not None]
+    assert sum(known_values) == sum(dimension(w)*m for w, m in totals.items())
+    assert sum(dist)*2-1 == 767
+    assert len(known_values) == 33 and sum(known_values) == 767
+    assert len(SAMPLES) == 39 and len(sampled) == 39+N+1
+    exact_nontrivial = []
+    for cell in ((13, 1), (14, 2), (15, 3)):
+        parts = [e for e in propagated if (e['row'], e['column']) == cell and e['dimension'] != 1]
+        assert all(e['multiplicity_lower_bound'] == e['multiplicity_upper_bound'] for e in parts)
+        actual = {tuple(e['weight']): e['multiplicity_lower_bound'] for e in parts
+                  if e['multiplicity_lower_bound']}
+        assert actual == ({LITTLE: 1, FOURTH: 1} if cell == (14, 2) else {LITTLE: 1})
+        exact_nontrivial.append(dict(row=cell[0], column=cell[1], constituents=[
+            dict(weight=list(w), multiplicity=m, dimension=dimension(w))
+            for w, m in sorted(actual.items())]))
+    mults = Counter()
+    for e in propagated:
+        mults[tuple(e['weight'])] += e['multiplicity_lower_bound']
+    assert +mults == Counter({ZERO: 3460, LITTLE: 64, FOURTH: 22})
+    assert inv == 3460 and nontriv == 2652
+    def order(e):
+        return (e['row'], e['column'], e.get('weight', []))
+
+    return dict(lie_type='C4', positive_roots=N, weyl_group_order=384,
+                root_convention='alpha_i=e_i-e_(i+1) for i<4, alpha_4=2e_4',
+                length_distribution=dist, table=table, known_cells=len(known_values), total_cells=153,
+                known_dimension_subtotal=sum(known_values),
+                representations=[dict(weight=list(w), dimension=dimension(w), multiplicity=m)
+                                 for w, m in sorted(totals.items())],
+                exact_interior_cells=sorted(interior, key=order),
+                exact_nontrivial_cells=exact_nontrivial,
+                bgg_chain_bounds=sorted(evidence, key=order),
+                propagated_multiplicity_bounds=sorted(propagated, key=order),
+                invariant_dimension_lower_bound=inv, nontrivial_dimension_lower_bound=nontriv,
+                dimension_lower_bound=inv+nontriv)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RECEIPT = ROOT / 'data/verification/c4/certified-computation.json'
+
+
+def record(e):
+    """Build the partial catalog entry. Only full cell totals enter the representation list."""
+    assert e['representations'] == [dict(weight=list(ZERO), dimension=1, multiplicity=767)]
+    return {
+        'id': 'c4-principal', 'lie_type': 'C4', 'm': None, 'block': 'Principal',
+        'parabolic_subset': [], 'dimension': None, 'invariant_dimension': None,
+        'g_action': 'Nontrivial', 'status': 'Partial computation',
+        'source': 'Hodge edges, BGG chain dimensions and Lefschetz bounds',
+        'source_url': 'https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c4/README.md',
+        'table': e['table'],
+        'representations': [{'highest_weight_latex': r'\mathbb{C}',
+                             'multiplicity': e['known_dimension_subtotal'], 'dimension': 1}],
+        'known_dimension_subtotal': e['known_dimension_subtotal'],
+        'invariant_dimension_lower_bound': e['invariant_dimension_lower_bound'],
+        'nontrivial_dimension_lower_bound': e['nontrivial_dimension_lower_bound'],
+        'dimension_lower_bound': e['dimension_lower_bound'],
+        'local_verification': (
+            '33 of 153 cell totals are exact. The BGG calculation covers 39 positions in columns 1–3 up to reflection. '
+            'The center contains at least 64 copies of L(ω₂) of dimension 27 and at least 22 copies of L(ω₄) of dimension 42. '
+            'Their highest weights in simple-root coordinates are (1,2,2,1) and (1,2,3,2), respectively. '
+            'The nontrivial parts at (13,1), (14,2) and (15,3) are exact. Their invariant multiplicities are open.'),
+        'assumptions': (
+            'The fourth simple root is long. For the quantum interpretation assume odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. '
+            'The bounds use negative Hochschild vanishing and G-equivariant symplectic Lefschetz.'),
+    }
+
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Run the verifier without -O so all checks are enabled.')
+    e = compute()
+    assert json.loads(RECEIPT.read_text(encoding='utf-8')) == e, 'C4 certificate mismatch'
+    records = json.loads((ROOT / 'data/centers.json').read_text(encoding='utf-8'))['records']
+    assert [r for r in records if r['id'] == 'c4-principal'] == [record(e)], 'C4 catalog mismatch'
+    print('C4 verified. 33 exact totals, 39 BGG positions up to reflection, dimension at least 6112.')
+
+
+if __name__ == '__main__':
+    verify()

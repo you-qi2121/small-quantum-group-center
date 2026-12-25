@@ -3,6 +3,7 @@ from annotate_nontrivial_cells import annotations
 from c3_singular import verify as verify_c3_singular
 from d4_singular import verify as verify_d4_singular
 from verify_b4 import verify as verify_b4
+from verify_c4 import verify as verify_c4
 from verify_d4_f4_edges import BGG_RECEIPT, CARTAN, RECEIPT, catalog_data, compute, verify_d4_adjoint, verify_d4_incoming_rank_profile, verify_d4_invariant_bounds, verify_d4_nontrivial_vanishing, verify_d4_weight_traces, verify_f4_weight_ranks
 from pathlib import Path
 from html.parser import HTMLParser
@@ -11,6 +12,7 @@ import csv,hashlib,json,os,sqlite3,sys,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 records=json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))['records']
 verify_c3_singular()
+verify_c4()
 if os.environ.get('GITHUB_ACTIONS')=='true' and sys.platform=='linux':
     # The two families are independent. Both must pass before staging.
     from concurrent.futures import ProcessPoolExecutor

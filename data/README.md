@@ -50,3 +50,7 @@ The 15 nonempty standard subsets have separate records. Node 2 is central and tr
 ## C₃ singular blocks
 
 The [C₃ calculation](verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.
+
+## C₄ partial record
+
+The [C₄ certificate](verification/c4/certified-computation.json) separates the 33 Hodge edge totals from interior multiplicities. Its `exact_nontrivial_cells` list gives complete nonzero nontrivial parts even when the cell total is null. Each propagated interval concerns one weight. A null upper endpoint supplies no upper bound. The [calculation](verification/c4/README.md) describes the hypotheses and the two fundamental weights.

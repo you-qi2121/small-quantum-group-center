@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-24",
+  "snapshot_date": "2026-12-25",
   "records": [
     {
       "id": "a1-principal",
@@ -6656,6 +6656,221 @@
       "dimension_lower_bound": 13122,
       "local_verification": "111 exact cells. The first three interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial summands in column three first occur at (9,3), with two copies of the vector representation. The larger calculations use the successive B\u2083 and B\u2082 Levi subgroups, integral composition checks and rational elimination. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
       "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
+    },
+    {
+      "id": "c4-principal",
+      "lie_type": "C4",
+      "m": null,
+      "block": "Principal",
+      "parabolic_subset": [],
+      "dimension": null,
+      "invariant_dimension": null,
+      "g_action": "Nontrivial",
+      "status": "Partial computation",
+      "source": "Hodge edges, BGG chain dimensions and Lefschetz bounds",
+      "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c4/README.md",
+      "table": [
+        [
+          1
+        ],
+        [
+          4,
+          null
+        ],
+        [
+          9,
+          null,
+          null
+        ],
+        [
+          16,
+          null,
+          null,
+          null
+        ],
+        [
+          24,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          32,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          39,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          44,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          46,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          44,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          39,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          32,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          24,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          16,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          9,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          1,
+          4,
+          9,
+          16,
+          24,
+          32,
+          39,
+          44,
+          46,
+          44,
+          39,
+          32,
+          24,
+          16,
+          9,
+          4,
+          1
+        ]
+      ],
+      "representations": [
+        {
+          "highest_weight_latex": "\\mathbb{C}",
+          "multiplicity": 767,
+          "dimension": 1
+        }
+      ],
+      "known_dimension_subtotal": 767,
+      "invariant_dimension_lower_bound": 3460,
+      "nontrivial_dimension_lower_bound": 2652,
+      "dimension_lower_bound": 6112,
+      "local_verification": "33 of 153 cell totals are exact. The BGG calculation covers 39 positions in columns 1–3 up to reflection. The center contains at least 64 copies of L(ω₂) of dimension 27 and at least 22 copies of L(ω₄) of dimension 42. Their highest weights in simple-root coordinates are (1,2,2,1) and (1,2,3,2), respectively. The nontrivial parts at (13,1), (14,2) and (15,3) are exact. Their invariant multiplicities are open.",
+      "assumptions": "The fourth simple root is long. For the quantum interpretation assume odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. The bounds use negative Hochschild vanishing and G-equivariant symplectic Lefschetz."
     },
     {
       "id": "d4-principal",
