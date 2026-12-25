@@ -1,7 +1,7 @@
-"""Certify C4 principal block Hodge edges, BGG ranks and multiplicity bounds.
+"""Certify C4 Hodge edges, BGG ranks and three full multiplicity tables.
 
-This calculation makes no use of a conjectural comparison
-between the bigraded center and a Cartan quotient. Coordinates (r,c) have
+The Cartan tables use the graded comparison in data/verification/c4/cartan.md.
+The direct BGG checks are independent of that comparison. Coordinates (r,c) have
 sheaf degrees (i,j)=(r-c,r+c). We assume the geometric center comparison,
 vanishing in negative Hochschild degrees and equivariant Lefschetz.
 Run python tools/verify_c4.py to replay and compare the saved evidence.
@@ -18,9 +18,9 @@ ZERO = (0, 0, 0, 0)
 LITTLE = (1, 2, 2, 1)  # omega_2 = e_1+e_2 in simple roots
 FOURTH = (1, 2, 3, 2)  # omega_4 = e_1+e_2+e_3+e_4
 RHO = (4, 3, 2, 1)
-SAMPLES = [(r, c) for c in range(1, 4) for r in range(c, N-c+1)]
+SAMPLES = [(r, c) for c in range(1, 4) for r in range(c, N-c+1)] + [(11, 4), (12, 4)]
 # A sum of distinct positive roots has coordinates bounded by 8. The
-# positive part contributes at most 2c <= 6 more, so balanced base 64 is exact.
+# positive part contributes at most 2c <= 8 more, so balanced base 64 is exact.
 BASIS = (1, 64, 64**2, 64**3)
 ROOTS = tuple(2*x for x in BASIS) + tuple(
     x + sign*y for i, x in enumerate(BASIS) for y in BASIS[i+1:] for sign in (1, -1))
@@ -30,7 +30,7 @@ def unpack(z):
     out = []
     for _ in BASIS:
         x = (z + 32) % 64 - 32
-        assert abs(x) <= 14
+        assert abs(x) <= 16
         out.append(x)
         z = (z-x)//64
     assert z == 0
@@ -196,7 +196,47 @@ def include_ranks(saved, evidence, bounds):
             bounds[r, c, w] = (m, m)
 
 
-def compute(saved):
+def cartan_tables():
+    """Recompute the three entire characters up to exchange of the two variables."""
+    import c4_cartan
+    import c4_omega2
+    import c4_omega2_bound
+    import c4_omega4
+    import c4_omega4_bound
+    assert c4_omega2_bound.bound() == 6
+    assert c4_omega4_bound.bound() == 8
+    data = []
+    for weight, module in ((ZERO, c4_cartan), (LITTLE, c4_omega2), (FOURTH, c4_omega4)):
+        table = [[None]*(r+1) for r in range(N+1)]
+        for c in range(N//2+1):
+            for r in range(c, N-c+1):
+                degree = N-r+c
+                # The two generation bounds and vanishing in degree 11
+                # imply vanishing above 11. Trivial cells are all evaluated.
+                if weight != ZERO and degree > 11:
+                    m = 0
+                else:
+                    m = module.cell(r, c)['multiplicity']
+                assert m >= 0
+                if weight != ZERO and degree == 11:
+                    assert m == 0
+                for a, b in {(r, c), reflected(r, c)}:
+                    assert table[a][b] is None
+                    table[a][b] = m
+        assert all(type(m) is int for row in table for m in row)
+        for c in range(1, N//2+1):
+            for r in range(c, N-c+1):
+                assert table[r][c] >= table[r-1][c-1]
+        total = sum(map(sum, table))
+        print('Cartan multiplicity', weight, total, flush=True)
+        data.append(dict(weight=list(weight), dimension=dimension(weight),
+                         multiplicity=total, table=table))
+    assert [x['multiplicity'] for x in data] == [6561, 417, 162]
+    assert data == json.loads(RECEIPT.with_name('cartan-multiplicities.json').read_text(encoding='utf-8'))
+    return {tuple(x['weight']): x['table'] for x in data}
+
+
+def compute(saved, cartan):
     assert len(set(ROOTS)) == N and dimension(LITTLE) == 27 and dimension(FOURTH) == 42
     dist = hodge()
     evidence = chain_evidence()
@@ -225,6 +265,11 @@ def compute(saved):
                 hi = min((bounds.get((i+b, b, w), (0, 0))[1] for b in known if b >= c),
                          default=None)
                 assert hi is None or lo <= hi
+                if w in cartan:
+                    # This checks every overlap, including the exact BGG ranks.
+                    m = cartan[w][r][c]
+                    assert lo <= m and (hi is None or m <= hi), (r, c, w, lo, m, hi)
+                    lo = hi = m
                 intervals[w] = (lo, hi)
             for a, b in sorted({(r, c), reflected(r, c)}):
                 for w, (lo, hi) in intervals.items():
@@ -235,7 +280,9 @@ def compute(saved):
                         inv += lo
                     else:
                         nontriv += lo*dimension(w)
-                if all(lo == hi for lo, hi in intervals.values()):
+                # Only the screened cells exclude every additional highest weight.
+                if c in known:
+                    assert all(lo == hi for lo, hi in intervals.values())
                     parts = []
                     for w, (lo, hi) in intervals.items():
                         if lo:
@@ -248,26 +295,16 @@ def compute(saved):
     known_values = [v for row in table for v in row if v is not None]
     assert sum(known_values) == sum(dimension(w)*m for w, m in totals.items())
     assert sum(dist)*2-1 == 767
-    assert len(known_values) == 90 and sum(known_values) == 17719
-    assert len(SAMPLES) == 39 and len(sampled) == 39+N+1
+    assert len(known_values) == 111 and sum(known_values) == 23460
+    assert len(SAMPLES) == 41 and len(sampled) == 41+N+1
+    assert table[11][4] == 496 and table[12][4] == 1451
     assert table[13][3] == 1502 and table[12][3] == 1916
     assert table[12][2] == 991 and table[13][2] == 484
-    # Retain the field for unresolved cells with a fully known nontrivial part.
-    exact_nontrivial = []
-    for r, c in SAMPLES:
-        if table[r][c] is not None:
-            continue
-        parts = [e for e in propagated if (e['row'], e['column']) == (r, c) and e['dimension'] != 1]
-        if all(t['multiplicity_lower_bound'] == t['multiplicity_upper_bound'] for t in parts):
-            for a, b in sorted({(r, c), reflected(r, c)}):
-                exact_nontrivial.append(dict(row=a, column=b, constituents=[
-                    dict(weight=t['weight'], multiplicity=t['multiplicity_lower_bound'], dimension=t['dimension'])
-                    for t in parts if t['multiplicity_lower_bound']]))
     mults = Counter()
     for e in propagated:
         mults[tuple(e['weight'])] += e['multiplicity_lower_bound']
-    assert +mults == Counter({ZERO: 6510, LITTLE: 408, FOURTH: 145})
-    assert inv == 6510 and nontriv == 17106
+    assert +mults == Counter({ZERO: 6561, LITTLE: 417, FOURTH: 162})
+    assert inv == 6561 and nontriv == 18063
 
     def order(e):
         return (e['row'], e['column'], e.get('weight', []))
@@ -279,7 +316,7 @@ def compute(saved):
                 representations=[dict(weight=list(w), dimension=dimension(w), multiplicity=m)
                                  for w, m in sorted(totals.items())],
                 exact_interior_cells=sorted(interior, key=order),
-                exact_nontrivial_cells=exact_nontrivial,
+                exact_nontrivial_cells=[],
                 bgg_chain_bounds=sorted(evidence, key=order),
                 propagated_multiplicity_bounds=sorted(propagated, key=order),
                 invariant_dimension_lower_bound=inv, nontrivial_dimension_lower_bound=nontriv,
@@ -297,9 +334,9 @@ def record(e):
               FOURTH: r'L\left(\alpha_{1}+2\alpha_{2}+3\alpha_{3}+2\alpha_{4}\right)'}
     return {
         'id': 'c4-principal', 'lie_type': 'C4', 'm': None, 'block': 'Principal',
-        'parabolic_subset': [], 'dimension': None, 'invariant_dimension': None,
+        'parabolic_subset': [], 'dimension': None, 'invariant_dimension': 6561,
         'g_action': 'Nontrivial', 'status': 'Partial computation',
-        'source': 'Hodge edges, exact BGG differential ranks and Lefschetz bounds',
+        'source': 'Hodge edges, exact BGG ranks and Cartan multiplicities',
         'source_url': 'https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c4/README.md',
         'table': e['table'],
         'representations': [
@@ -313,14 +350,14 @@ def record(e):
         'nontrivial_dimension_lower_bound': e['nontrivial_dimension_lower_bound'],
         'dimension_lower_bound': e['dimension_lower_bound'],
         'local_verification': (
-            '90 of 153 cell totals are exact. '
-            'Columns 1 and 2 are complete. '
-            'In column 3 the calculation determines all multiplicities of L(ω₄) and the full decompositions in rows 12 through 16. '
-            'The center contains at least 408 copies of L(ω₂) of dimension 27 and 145 copies of L(ω₄) of dimension 42. '
-            'Their highest weights in simple-root coordinates are (1,2,2,1) and (1,2,3,2), respectively.'),
+            '111 of 153 cell totals are exact, including columns 1–3 and positions (11,4) and (12,4). '
+            'The Cartan calculation gives all 6,561 invariant dimensions, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. '
+            'Other highest weights remain open in 42 cells.'),
         'assumptions': (
-            'The fourth simple root is long. For the quantum interpretation assume odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. '
-            'The bounds use negative Hochschild vanishing and G-equivariant symplectic Lefschetz.'),
+            'The fourth simple root is long. '
+            'The quantum interpretation assumes odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. '
+            'The multiplicity tables use the graded comparison with the normalized isospectral fiber described in the calculation. '
+            'The BGG checks use negative Hochschild vanishing and equivariant symplectic Lefschetz.'),
     }
 
 
@@ -329,12 +366,13 @@ def verify():
         raise RuntimeError('Run the verifier without -O so all checks are enabled.')
     import c4_bgg
     saved = c4_bgg.load()
-    e = compute(saved)
+    assert sum(len(c['weights']) for c in saved) == 199
+    e = compute(saved, cartan_tables())
     assert json.loads(RECEIPT.read_text(encoding='utf-8')) == e, 'C4 certificate mismatch'
     records = json.loads((ROOT / 'data/centers.json').read_text(encoding='utf-8'))['records']
     assert [r for r in records if r['id'] == 'c4-principal'] == [record(e)], 'C4 catalog mismatch'
     c4_bgg.verify(saved)
-    print('C4 verified. 90 exact totals, 108 BGG weight complexes, dimension at least 23616.')
+    print('C4 verified. 111 exact totals, 199 BGG weight complexes, dimension at least 24624.')
 
 
 if __name__ == '__main__':

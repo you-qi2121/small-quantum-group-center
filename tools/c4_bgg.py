@@ -13,25 +13,26 @@ ENGINE = resolution(b, MODULE, b.reflect, compile_action=compile_action)
 
 
 def coverage(row, column):
-    if column <= 2 or row >= 12:
-        return 'full'
-    return 'omega4'
+    if column == 4 or (column == 3 and 5 <= row <= 10):
+        return 'nontrivial'
+    return 'full'
 
 
 def selected(weight, scope):
     if scope == 'full':
         return True
-    assert scope == 'omega4'
-    return tuple(weight) == b.FOURTH
+    assert scope == 'nontrivial'
+    return any(weight)
 
 
 def certify(row, column, weight, ch):
     # The larger weight complexes are reduced using the A3 Levi of Sp8.
     filtered = ((weight == b.ZERO and column == 2 and 4 <= row <= 10) or
                 (weight == b.ZERO and column == 3 and row <= 12) or
-                (column == 3 and row <= 9))
+                (column == 3 and row <= 9) or column == 4)
     if filtered:
-        return c4_filtered.certify(ENGINE, MODULE, row, column, weight, ch)
+        nested = weight == b.ZERO and column == 3 and row in (3, 4)
+        return c4_filtered.certify(ENGINE, MODULE, row, column, weight, ch, nested=nested)
     return ENGINE.certify(row, column, weight, ch)
 
 
@@ -58,7 +59,7 @@ def verify(saved):
     import os
     b.verify_relations()
     assert [(d['row'], d['column']) for d in saved] == [
-        (r, c) for c in (1, 2, 3) for r in range(c, b.N-c+1)]
+        (r, c) for c in (1, 2, 3) for r in range(c, b.N-c+1)] + [(11, 4), (12, 4)]
     if os.environ.get('GITHUB_ACTIONS') == 'true' and sys.platform == 'linux':
         from concurrent.futures import ProcessPoolExecutor
         # Start the complexes with the largest middle terms first.

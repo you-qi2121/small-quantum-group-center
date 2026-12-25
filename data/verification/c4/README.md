@@ -1,62 +1,70 @@
 # C₄ principal block
 
-The Atlas gives **90 of 153 cell dimensions**. Columns 1 and 2 are complete. In column 3 the calculation determines the multiplicity of the 42-dimensional representation in every row and the full decomposition in rows 12 through 16. Of the 90 known totals, 33 are on the Hodge edges and 57 are interior.
+**111 of 153 cell totals are exact.** This includes the Hodge edges, columns 1–3, positions (11,4) and (12,4), and their Lefschetz reflections. We also compute three multiplicities in **every** cell under the [graded Cartan comparison](cartan.md).
+
+| Representation of Sp₈ | Dimension | Copies in the 111 exact cells | Copies across all 153 cells |
+|---|---:|---:|---:|
+| [Trivial](cartan.md) | 1 | 5,682 | 6,561 |
+| [L(ω₂)](omega2.md) | 27 | 408 | 417 |
+| [L(ω₄)](omega4.md) | 42 | 161 | 162 |
+
+The 111 known dimensions sum to **23,460**. The three complete [multiplicity tables](cartan-multiplicities.json) give a lower bound of **6,561 + 417 × 27 + 162 × 42 = 24,624** on the full dimension. Other highest weights remain possible in the 42 unresolved cells. For instance, (11,5) contains 83 trivial summands, three copies of L(ω₂) and one copy of L(ω₄), so its dimension is at least 206. Its total stays open.
 
 The 27-dimensional little adjoint is the primitive exterior square of the defining representation of Sp₈. The 42-dimensional representation is the primitive fourth exterior power of that defining representation. In simple-root coordinates the two highest weights are (1,2,2,1) and (1,2,3,2). We use αᵢ = eᵢ − eᵢ₊₁ for i < 4 and α₄ = 2e₄.
 
 ## Exact decompositions
 
-Each entry in the first two columns is a sum of the trivial representation, L(ω₂) and L(ω₄). The table gives their multiplicities in that order. The first row of the Atlas is numbered 0.
+Each entry below lists the multiplicities of the trivial representation, L(ω₂) and L(ω₄), in that order. Row and column numbering starts at 0. A dash denotes a position outside the table.
 
-| Row | Column 1 | Dimension | Column 2 | Dimension |
+| Row | Column 1 | Column 2 | Column 3 | Dimension in column 3 |
 |---:|---:|---:|---:|---:|
-| 1 | 1, 0, 0 | 1 | — | — |
-| 2 | 4, 0, 0 | 4 | 1, 0, 0 | 1 |
-| 3 | 10, 0, 0 | 10 | 4, 0, 0 | 4 |
-| 4 | 20, 0, 0 | 20 | 10, 0, 0 | 10 |
-| 5 | 34, 0, 0 | 34 | 20, 0, 0 | 20 |
-| 6 | 52, 0, 0 | 52 | 35, 0, 0 | 35 |
-| 7 | 73, 3, 0 | 154 | 56, 0, 0 | 56 |
-| 8 | 92, 8, 0 | 308 | 82, 3, 0 | 163 |
-| 9 | 103, 11, 0 | 400 | 108, 8, 0 | 324 |
-| 10 | 104, 12, 0 | 428 | 128, 14, 2 | 590 |
-| 11 | 94, 9, 0 | 337 | 136, 20, 8 | 1012 |
-| 12 | 76, 4, 0 | 184 | 127, 18, 9 | 991 |
-| 13 | 54, 1, 0 | 81 | 100, 8, 4 | 484 |
-| 14 | 32, 0, 0 | 32 | 64, 1, 1 | 133 |
-| 15 | 15, 0, 0 | 15 | 32, 0, 0 | 32 |
-| 16 | 4, 0, 0 | 4 | 9, 0, 0 | 9 |
+| 1 | 1, 0, 0 | — | — | — |
+| 2 | 4, 0, 0 | 1, 0, 0 | — | — |
+| 3 | 10, 0, 0 | 4, 0, 0 | 1, 0, 0 | 1 |
+| 4 | 20, 0, 0 | 10, 0, 0 | 4, 0, 0 | 4 |
+| 5 | 34, 0, 0 | 20, 0, 0 | 10, 0, 0 | 10 |
+| 6 | 52, 0, 0 | 35, 0, 0 | 20, 0, 0 | 20 |
+| 7 | 73, 3, 0 | 56, 0, 0 | 35, 0, 0 | 35 |
+| 8 | 92, 8, 0 | 82, 3, 0 | 56, 0, 0 | 56 |
+| 9 | 103, 11, 0 | 108, 8, 0 | 83, 3, 0 | 164 |
+| 10 | 104, 12, 0 | 128, 14, 2 | 112, 8, 0 | 328 |
+| 11 | 94, 9, 0 | 136, 20, 8 | 137, 16, 11 | 1031 |
+| 12 | 76, 4, 0 | 127, 18, 9 | 152, 28, 24 | 1916 |
+| 13 | 54, 1, 0 | 100, 8, 4 | 140, 24, 17 | 1502 |
+| 14 | 32, 0, 0 | 64, 1, 1 | 100, 8, 4 | 484 |
+| 15 | 15, 0, 0 | 32, 0, 0 | 54, 1, 0 | 81 |
+| 16 | 4, 0, 0 | 9, 0, 0 | 16, 0, 0 | 16 |
 
-In column 1 the multiplicities of L(ω₂) in rows 7–13 are 3, 8, 11, 12, 9, 4, 1. This reverses the vector multiplicities in the corresponding [B₄ computation](../b4/README.md). The invariant multiplicities agree row by row in columns 1 and 2. Both comparisons are observations from separate calculations.
+In column 4, the two additional calculations through the midpoint give
 
-In column 3 the 42-dimensional representation has multiplicities 11, 24, 17, 4 in rows 11–14 and zero elsewhere. The decompositions at the bottom of the column are as follows.
+| Cell | Trivial | L(ω₂) | L(ω₄) | Dimension |
+|---|---:|---:|---:|---:|
+| (11,4) | 112 | 8 | 4 | 496 |
+| (12,4) | 140 | 19 | 19 | 1,451 |
 
-| Row | Trivial | L(ω₂) | L(ω₄) | Dimension |
-|---:|---:|---:|---:|---:|
-| 12 | 152 | 28 | 24 | 1916 |
-| 13 | 140 | 24 | 17 | 1502 |
-| 14 | 100 | 8 | 4 | 484 |
-| 15 | 54 | 1 | 0 | 81 |
-| 16 | 16 | 0 | 0 | 16 |
-
-The 90 known dimensions sum to **17,719**. Those cells contain 4,402 trivial summands, 319 copies of L(ω₂) and 112 copies of L(ω₄). Across all cells the respective lower bounds are 6,510, 408 and 145. Thus the center has dimension at least **6,510 + 408 × 27 + 145 × 42 = 23,616**. Other representations and higher multiplicities remain possible in the open cells.
+At all 111 common exact positions the invariant multiplicities agree with those in the [B₄ computation](../b4/README.md). In column 1, rows 7–13, the multiplicities of L(ω₂) are 3, 8, 11, 12, 9, 4, 1. This reverses the B₄ vector multiplicities. The C₄ verifier reads no B₄ results.
 
 ## Reproduce the results
 
 Use Python 3.10 or later with assertions enabled from the repository root. The C₄ calculation uses the standard library.
 
 ```sh
-# Test the symplectic coefficient action.
+# Check the coefficient action and the direct BGG ranks in one cell.
 python tools/c4_coefficients.py
-# Rebuild the two differentials for every candidate at (13,3).
 python tools/c4_bgg.py 13 3
-# Recompute all 108 listed complexes, the bounds and the partial record.
+# Compute the three individual Cartan multiplicities at (11,5).
+python tools/c4_cartan.py 11 5
+python tools/c4_omega2.py 11 5
+python tools/c4_omega4.py 11 5
+# Recompute the bounds on generators, all tables and 199 BGG weight complexes.
 python tools/verify_c4.py
 ```
 
-The [rank file](differential-ranks.json) records the three adjacent chain dimensions, the two ranks and the resulting multiplicity for every selected weight. Scope `full` includes every dominant weight whose middle term is nonzero. Scope `omega4` selects only L(ω₄) in column 3, rows 3–11. An omitted weight in that scope is not assigned a rank. The [replay](../../../tools/c4_bgg.py) rebuilds both integral matrices, checks that their composition vanishes and computes ranks over the rationals. Publication validation runs the [full verifier](../../../tools/verify_c4.py).
+The [BGG rank file](differential-ranks.json) records the adjacent dimensions and ranks and the resulting multiplicity, indexed by position and highest weight. Two candidates at (11,4) and (12,4) have the same dimension 594 and distinct weights. Scope `full` includes all weights with a nonzero middle term. Scope `nontrivial` includes every such nontrivial weight. The latter applies in column 3, rows 5–10, and at (11,4) and (12,4). Here the trivial multiplicity is supplied by the Cartan calculation. The [direct replay](../../../tools/c4_bgg.py) constructs both integral matrices, checks that their composition vanishes and computes ranks over the rationals. It is independent of the graded comparison.
 
-The [certificate](certified-computation.json) separates the independent character calculation (`bgg_chain_bounds`) from the intervals after inserting ranks and applying Lefschetz (`propagated_multiplicity_bounds`). A null upper endpoint supplies no upper bound. The field `exact_interior_cells` lists full interior decompositions. The [catalog](../../centers.json) uses null for open cell totals. Its representation list counts only the 90 known cells.
+The [full verifier](../../../tools/verify_c4.py) evaluates all 81 invariant cells up to reflection. For each fundamental representation it verifies a generation bound and calculates through total degree eleven, including vanishing throughout degree eleven. The bounds then force vanishing in all higher degrees. See the [second fundamental](omega2.md) and [fourth fundamental](omega4.md) calculations for the wall equations, lifting arguments and degree checks. Every overlap with the BGG calculation is tested.
+
+The [certificate](certified-computation.json) retains the independent character bounds in `bgg_chain_bounds`. The field `propagated_multiplicity_bounds` includes the direct ranks and the Cartan tables. A missing weight in an unscreened cell is unknown. The field `exact_interior_cells` lists the 78 complete interior decompositions. The [catalog](../../centers.json) uses null for a missing total and counts only exact cells in the representation list. Its invariant dimension covers the full table.
 
 ## Computation and hypotheses
 
@@ -86,4 +94,4 @@ The [symplectic basis](../../../tools/c4_coefficients.py) uses $E_{ij}-E_{4+j,4+
 
 The [BGG construction](../../../tools/rank_four_bgg.py) uses signed Bruhat covers and exact right division in a PBW basis. For the larger complexes the [C₄ filtration](../../../tools/c4_filtered.py) uses the coefficient of the cominuscule root α₄. The grade is the triple consisting of its negative coefficient in the weight, the number of horizontal factors containing α₄ and the number of symmetric factors containing α₄. The [shared elimination algorithm](../b4/higher-bgg.md) checks the filtration entry by entry and retains the off-diagonal equations in the rank calculation. The incoming ranks must also agree with the independent negative-degree computation.
 
-Finally, at fixed i, multiplicities increase weakly toward j = 16. The verifier takes the largest applicable lower bound separately for each position and weight, then sums once per position. These bounds use neither an assumed invariant dimension nor a graded comparison with an isospectral fiber.
+At fixed i, multiplicities increase weakly toward j = 16. The verifier checks this for each Cartan table and checks the independent lower and upper bounds from the BGG calculation before including the exact multiplicities. A full total requires exhaustive screening of the other possible weights.

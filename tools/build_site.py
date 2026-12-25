@@ -177,7 +177,8 @@ def card(r, heading="h2"):
     extent = ''
     if 'invariant_dimension_lower_bound' in r:
         if r['dimension'] is None:
-            invariant = f"≥ {fmt(r['invariant_dimension_lower_bound'])}"
+            if r['invariant_dimension'] is None:
+                invariant = f"≥ {fmt(r['invariant_dimension_lower_bound'])}"
             dimension = f"≥ {fmt(r['dimension_lower_bound'])}"
             subtotal = fmt(r['known_dimension_subtotal'])
             extent = f'<p class="muted">The exact cells have combined dimension {subtotal}. The representation list covers those cells. The bound above is for the entire invariant center.</p>'
@@ -190,12 +191,24 @@ def card(r, heading="h2"):
                           repo_link('data/verification/b4/incoming-ranks.json', 'All interior incoming ranks'),
                           repo_link('tools/verify_b4.py', 'Python verifier')])
         elif r['lie_type'] == 'C4':
-            extent = (f'<p class="muted">The {fmt(r["known_dimension_subtotal"])} dimensions in the representation list '
-                      'come from all cells with exact totals. Superscripts identify the nontrivial constituents '
-                      'or their lower bounds. A question mark means the total dimension is open.</p>')
+            extent = (f'<p class="muted">The representation list covers the {fmt(r["known_dimension_subtotal"])} '
+                      'dimensions in cells with exact totals. A question mark leaves the total open. '
+                      'Superscripts link to the known summands.</p>'
+                      '<h3>Multiplicity tables</h3><p class="muted">Under the graded Cartan comparison, '
+                      'these three tables give the exact numbers of copies in every cell. '
+                      'An entry of zero excludes only the indicated representation.</p>')
+            modules = json.loads((ROOT/'data/verification/c4/cartan-multiplicities.json').read_text(encoding='utf-8'))
+            labels = ['Trivial representation', 'L(ω₂) · dimension 27', 'L(ω₄) · dimension 42']
+            for label, module in zip(labels, modules):
+                caption = f'{label} · {fmt(module["multiplicity"])} copies'
+                grid = table(dict(id='c4-multiplicities', lie_type='C4', table=module['table']))
+                extent += (f'<details><summary>{caption} <span>＋</span></summary>'
+                           + grid.replace('Bigraded dimensions', caption) + '</details>')
             links.extend([repo_link('data/verification/c4/README.md', 'Calculation and sources'),
                           repo_link('data/verification/c4/certified-computation.json', 'Chain dimensions and bounds'),
                           repo_link('data/verification/c4/differential-ranks.json', 'Differential ranks'),
+                          repo_link('data/verification/c4/cartan-multiplicities.json', 'Multiplicity tables'),
+                          repo_link('data/verification/c4/cartan.md', 'Graded comparison'),
                           repo_link('tools/c4_bgg.py', 'BGG calculator'),
                           repo_link('tools/verify_c4.py', 'Python verifier')])
         else:
@@ -358,9 +371,8 @@ def family_body(file,rows):
         entries = [v for row in c4['table'] for v in row]
         body += (f'<p class="family-note"><a href="#c4-principal">C₄ principal block</a> · '
                  f'{sum(v is not None for v in entries)} of {len(entries)} cell totals are exact. '
-                 'Columns 1 and 2 are complete. Column 3 is complete for the 42-dimensional representation. '
-                 'At (13, 3), the 1,502 dimensions comprise 140 trivial summands, '
-                 '24 copies of the 27-dimensional representation and 17 of the 42-dimensional representation. '
+                 'Columns 1–3 are complete. The graded Cartan calculation gives 6,561 trivial summands, '
+                 '417 copies of the 27-dimensional representation and 162 of the 42-dimensional representation. '
                  f'The full center has dimension at least {fmt(c4["dimension_lower_bound"])}.</p>')
     if len(rows)>1:
         body += filters(rows)

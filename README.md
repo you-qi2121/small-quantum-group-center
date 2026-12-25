@@ -130,4 +130,4 @@ The [C₃ calculation](data/verification/c3-singular/README.md) covers all seven
 
 ## C₄ principal block
 
-The [Type C page](https://you-qi2121.github.io/small-quantum-group-center/type-c.html#c4-principal) has 90 exact cell dimensions, including all of columns 1 and 2. Column 3 is complete for the 42-dimensional representation. The full dimension is at least 23,616. Run `python tools/verify_c4.py` to reproduce the [BGG ranks and bounds](data/verification/c4/README.md).
+The [Type C page](https://you-qi2121.github.io/small-quantum-group-center/type-c.html#c4-principal) has 111 exact cell dimensions, including all of columns 1–3. Under the [graded Cartan comparison](data/verification/c4/cartan.md), the principal block contains 6,561 trivial summands, 417 copies of the 27-dimensional representation and 162 of the 42-dimensional representation. This gives a full dimension of at least 24,624. Run `python tools/verify_c4.py` for the [calculation and checks](data/verification/c4/README.md).
