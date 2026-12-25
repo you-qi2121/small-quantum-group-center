@@ -14,6 +14,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  third_column:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        row: [6, 7, 8]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify all B4 weights at (${{ matrix.row }},3)
+        run: python tools/b4_bgg.py --verify-third ${{ matrix.row }}
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 330
@@ -25,6 +40,9 @@ jobs:
       - name: Install verification dependencies
         run: python -m pip install -r requirements.txt
       - name: Rebuild exports, website and packages; verify before publishing
+        # The three independent replays above must also pass before deployment.
+        env:
+          B4_PARALLEL_ROWS: '6,7,8'
         run: python tools/sync_site.py --check-certificates
       - name: Upload validated website
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -34,7 +52,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, third_column]
     runs-on: ubuntu-latest
     permissions:
       pages: write

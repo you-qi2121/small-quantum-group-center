@@ -1,13 +1,13 @@
 # Higher BGG calculations for the B₄ principal block
 
-The B₄ principal block has 101 exact cells out of 153, including the first two interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions. The exact entries sum to 11,939.
+The B₄ principal block has 111 exact cells out of 153, including the first three interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions. The exact entries sum to 12,189.
 
 ## Multiplicities
 
 V is the 9-dimensional vector representation and A is the 36-dimensional adjoint representation.
 Their highest weights in simple-root coordinates are (1,1,1,1) and (1,2,2,2).
 The table lists multiplicities. All other nontrivial multiplicities vanish in the displayed cells.
-At (8,3), all nontrivial candidates vanish. The question marks leave the invariant multiplicity and total open. Reflection sends (a,b) to
+Reflection sends (a,b) to
 (16−b,16−a) and preserves the decomposition. Each midpoint is counted once.
 
 | Atlas (a,b) | Sheaf (i,j) | Trivial | V | A | Dimension |
@@ -37,7 +37,11 @@ At (8,3), all nontrivial candidates vanish. The question marks leave the invaria
 | (12,2) | (10,14) | 127 | 32 | 4 | 559 |
 | (13,2) | (11,15) | 100 | 20 | 1 | 316 |
 | (14,2) | (12,16) | 64 | 5 | 0 | 109 |
-| (8,3) | (5,11) | ? | 0 | 0 | ? |
+| (4,3) | (1,7) | 4 | 0 | 0 | 4 |
+| (5,3) | (2,8) | 10 | 0 | 0 | 10 |
+| (6,3) | (3,9) | 20 | 0 | 0 | 20 |
+| (7,3) | (4,10) | 35 | 0 | 0 | 35 |
+| (8,3) | (5,11) | 56 | 0 | 0 | 56 |
 | (9,3) | (6,12) | 83 | 2 | 0 | 101 |
 | (10,3) | (7,13) | 112 | 12 | 0 | 220 |
 | (11,3) | (8,14) | 137 | 31 | 0 | 416 |
@@ -54,6 +58,10 @@ Thus the dimension is 127 + 32 × 9 + 4 × 36 = 559.
 ## Reconstruction and exactness
 
 Run `python tools/b4_bgg.py` for these matrices or `python tools/verify_b4.py` for all B₄ checks.
+To reproduce one third-column calculation, for example (7,3), run
+`python tools/b4_bgg.py --verify-third 7`. GitHub runs (6,3), (7,3) and (8,3)
+separately. All three checks and the main validation must pass before deployment.
+
 The [source](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/b4_bgg.py)
 reconstructs every matrix and compares the two ranks and matrix digests for each candidate with
 [the saved data](higher-bgg.json). The [combined computation](certified-computation.json)
@@ -111,7 +119,7 @@ Lefschetz reflection gives the same dimension 180 at (14,7). The previous
 bound of 92 invariant copies increases by 16 in each of the six positions
 from (9,2) to (14,7), adding 96 to the full-center lower bound.
 
-## Completing column two and continuing column three
+## Further ranks in columns two and three
 
 The larger calculations combine paired elimination with the filtration
 described below. For each diagonal block the algorithm samples both
@@ -140,6 +148,19 @@ This is a midpoint.
 
 | Atlas (a,b) | Weight | Middle dimension | Incoming rank | Outgoing rank | Multiplicity |
 |---|---|---:|---:|---:|---:|
+| (4,3) | Trivial | 175,398 | 43,263 | 132,131 | 4 |
+| (4,3) | V | 39,726 | 8,712 | 31,014 | 0 |
+| (4,3) | A | 9,456 | 1,868 | 7,588 | 0 |
+| (5,3) | Trivial | 293,577 | 89,963 | 203,604 | 10 |
+| (5,3) | V | 56,629 | 14,609 | 42,020 | 0 |
+| (5,3) | A | 11,953 | 2,484 | 9,469 | 0 |
+| (6,3) | Trivial | 338,671 | 108,865 | 229,786 | 20 |
+| (6,3) | V | 58,622 | 15,411 | 43,211 | 0 |
+| (6,3) | A | 11,563 | 2,366 | 9,197 | 0 |
+| (7,3) | Trivial | 298,214 | 97,937 | 200,242 | 35 |
+| (7,3) | V | 48,578 | 12,508 | 36,070 | 0 |
+| (7,3) | A | 9,642 | 1,787 | 7,855 | 0 |
+| (8,3) | Trivial | 218,871 | 70,145 | 148,670 | 56 |
 | (8,3) | V | 34,849 | 8,572 | 26,277 | 0 |
 | (8,3) | A | 7,301 | 1,293 | 6,008 | 0 |
 | (9,3) | Trivial | 133,944 | 43,333 | 90,528 | 83 |
@@ -158,10 +179,17 @@ This is a midpoint.
 | (12,4) | V | 6,591 | 1,733 | 4,824 | 34 |
 | (12,4) | A | 1,391 | 295 | 1,096 | 0 |
 
-At (8,3) all 11 nontrivial candidates vanish. In particular, the
-outgoing rank for V is 26,277, which exhausts the quotient by the
-incoming image. The totals at (8,3) and its reflection (13,8)
-remain open.
+At each of (4,3) through (8,3), all 11 nontrivial candidates vanish.
+For example, at (8,3) the outgoing rank for V is 26,277, which exhausts
+the quotient by the incoming image. The first nontrivial constituents
+in column three occur at (9,3), with two copies of V.
+
+For $3\le a\le 8$, the dimensions in this column equal $\binom{a}{3}$.
+Each Lefschetz injection from $(a-1,2)$ to $(a,3)$ in this range
+is therefore an isomorphism, by comparison of the two exact dimensions.
+At (9,3) the source (8,2) has 82 trivial copies and one vector copy.
+The target has 83 trivial copies and two vector copies, so the cokernel
+is the sum of a trivial copy and a vector copy.
 
 At (11,3) and its reflection (13,5), the center has 137 trivial copies
 and 31 vector copies, giving dimension 416 in each cell.
@@ -229,6 +257,84 @@ matrix digests and both full ranks agree.
 | (12,3) | Trivial | 211 | 59 | 152 |
 | (12,4) | Trivial | 285 | 145 | 140 |
 
+## A second filtration inside the B₃ Levi subgroup
+
+For the invariant calculation at $(a,3)$ with $4\le a\le8$, the
+program refines the preceding grade to $(d,p,s,d',p',s')$.
+The extra coordinate $d'$ is minus the second simple-root coefficient
+of the full weight. For $p'$ and $s'$, count factors on positive roots
+whose first simple-root coefficient is zero and whose second is one.
+These are the outer roots for the B₂ Levi subgroup of B₃. When $d$ and
+$d'$ stay fixed, every acting root belongs to B₂. The same reasoning
+as above proves triangularity, and the program tests it entry by entry.
+
+### Accounting for the extra incoming boundaries
+
+Let $u_0$ and $v_0$ be the sums of the two diagonal ranks for the
+refined filtration. The first sum can be strictly smaller than the
+full incoming rank $u$. The latter is determined independently by
+[exactness in negative Hochschild degrees](README.md#incoming-ranks-for-the-entire-interior).
+
+For each coarse grade, let $A_0,B_0$ be the two maps on that grade.
+Let $Q$ consist of the middle coordinates selected as outgoing pivots
+on the fine diagonal blocks. The corresponding columns of $B_0$ are
+independent by triangularity. Projection away from $Q$ is therefore
+injective on the image of $A_0$. Indeed a vector in that image
+supported on $Q$ lies in the kernel of $B_0$ and must vanish.
+
+The algorithm solves $A_0^{\mathsf T}y=0$ with $y_Q=0$, in decreasing
+order of fine grade. It first uses the selected incoming pivots, then
+pivots on independent residual equations. For this step only, work modulo
+the prime $2^{31}-1$. A minor nonzero modulo the prime is nonzero over
+the rationals. The selected rows of $A_0$ are independent on
+each coarse block, and their union gives a nonsingular
+minor of $A$ by block triangularity. The program checks that their
+total number equals $u$. This check would detect a rank contribution
+missed by working within coarse blocks or lost on reduction modulo
+the prime. We only use modular independence for a lower bound on
+rank. The subsequent outgoing elimination uses rational arithmetic.
+
+Set all these incoming pivot coordinates to zero. As in the preceding
+calculation, the forward sweep solves the outgoing pivot equations
+and imposes all residual equations, including those between coarse
+grades. This leaves $m=f-r$ invariant copies, where $f=n-u-v_0$ and
+$r$ is the number of independent residual constraints.
+
+| Position | Middle dimension | Extra incoming pivots | Parameters $f$ | Constraints $r$ | Multiplicity |
+|---|---:|---:|---:|---:|---:|
+| (4,3) | 175,398 | 46 | 679 | 675 | 4 |
+| (5,3) | 293,577 | 177 | 1,974 | 1,964 | 10 |
+| (6,3) | 338,671 | 493 | 4,048 | 4,028 | 20 |
+| (7,3) | 298,214 | 954 | 5,930 | 5,895 | 35 |
+| (8,3) | 218,871 | 1,326 | 6,318 | 6,262 | 56 |
+
+At (6,3) we also computed the outgoing rank using only the fine diagonal
+incoming pivots. This leaves 4,541 parameters with 4,028 independent
+constraints. Of the resulting 513 dimensions, 108,865 − 108,372 = 493
+are still incoming boundaries, leaving 20 invariant copies. The reverse
+pass removes these 493 directions before solving the outgoing equations.
+The two computations give the same rank, 229,786.
+
+### Matrix storage and exactness
+
+The verifier produces the sparse columns in the original basis and hashes
+each matrix in the same order as the unfiltered calculation. It writes
+incoming columns to a temporary file for the integral composition check.
+It retains the incoming coarse diagonal blocks for pivot selection and groups
+every outgoing entry by target grade. The packed fields hold indices
+and integer coefficients. Packing rejects values outside their ranges.
+All products, sums, pivot operations and divisibility checks use
+arbitrary-precision integers. Only one grade at a time needs expanded
+row dictionaries. The method still evaluates the ambient matrices.
+
+During the modular reverse pass, one integer stores a vector of residues
+in separate groups of 96 bits. A sum of fewer than $2^{32}$ products
+of two 31-bit residues is less than $2^{94}$, so there is no carry
+between groups. In each group add the three successive 31-bit pieces
+and the remaining three bits using $2^{31}\equiv1$ modulo the prime.
+Two further folds and replacement of the modulus by zero produce the
+canonical residue in each group.
+
 ## Bounds on the full center
 
 Apply Lefschetz injection and reflection to each computed multiplicity, taking the maximum
@@ -238,7 +344,7 @@ In particular, $625\cdot 9+26\cdot 36=6561=9^4$. The invariant and
 nontrivial lower bounds coincide. This arithmetic equality alone gives
 no upper bound.
 
-The latest increase of 24 in the invariant lower bound comes from
+The increase in the full bound from 13,098 to 13,122 comes from
 three Lefschetz strings. At (9,3), the increase from 82 to 83 adds
 one at each of five positions. At (10,3), the increase from 108 to
 112 adds four at each of four positions. The separate computation at
@@ -246,3 +352,6 @@ one at each of five positions. At (10,3), the increase from 108 to
 increase from 137 to 140 adds three. Thus $5+16+3=24$. The combined
 verifier checks these bounds against the known entries and keeps
 unresolved total dimensions null.
+
+The ten entries obtained from (4,3) through (8,3) and their reflections
+attain the previously propagated bounds. The other 42 totals remain open.

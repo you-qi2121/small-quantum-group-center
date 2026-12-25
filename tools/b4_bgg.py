@@ -4,7 +4,7 @@ import sys
 from rank_four_bgg import resolution
 import verify_b4 as b
 import b4_differentials as d
-from b4_filtered import compile_action, filtered_ranks
+import b4_filtered as filtered
 
 # Index elements by w(2 rho). Record a reduced word in application order.
 def reflect(i, x):
@@ -15,27 +15,16 @@ def reflect(i, x):
         y[i], y[i+1] = y[i+1], y[i]
     return tuple(y)
 
-_resolution = resolution(b, d, reflect, compile_action=compile_action)
+_resolution = resolution(b, d, reflect, compile_action=filtered.compile_action)
 
 def certify(row,col,weight,ch):
-    # The diagonal incoming ranks here must attain the independently
-    # computed ranks from the negative Hochschild degree recurrence.
+    if weight==b.ZERO and col==3 and 4<=row<=8:
+        return filtered.certify(_resolution,d,row,col,weight,ch,nested=True)
     invariant = {(5,2),(6,2),(7,2),(8,2),(9,2),(9,3),(10,3),(11,3),(12,3),(11,4),(12,4)}
-    vector = {(8,3),(11,4)}
+    vector = {(a,3) for a in range(4,9)} | {(11,4)}
     if ((weight==b.ZERO and (row,col) in invariant) or
             (weight==b.VECTOR and (row,col) in vector)):
-        result = _resolution.certify(row,col,weight,ch,filtered=filtered_ranks)
-        dims = [0]*(row-col)
-        for x,m in ch.items():
-            mu,i = b.dominant(x)
-            if mu==weight and i<row-col:
-                dims[i] += m
-        incoming = 0
-        for size in dims:
-            incoming = size-incoming
-            assert incoming>=0
-        assert result['ranks'][0]==incoming
-        return result
+        return filtered.certify(_resolution,d,row,col,weight,ch)
     adaptive = col>=3
     sample = 1 if col==2 and row==4 and weight==b.ZERO else None
     return _resolution.certify(row,col,weight,ch,adaptive,sample)
@@ -58,7 +47,15 @@ def targets():
     # (2,1) is an independent overlap with the low-degree verifier.
     return ([(r,1,False) for r in range(2,16)] +
             [(r,2,False) for r in range(4,15)] +
-            [(r,3,r==8) for r in range(8,14)] + [(11,4,False),(12,4,False)])
+            [(r,3,False) for r in range(4,14)] + [(11,4,False),(12,4,False)])
+
+def replay_jobs(saved, parallel_rows=()):
+    """Partition checks by atlas position. Local runs replay every entry."""
+    assert [(x['row'],x['column']) for x in saved] == [p[:2] for p in targets()]
+    rows = set(parallel_rows)
+    assert rows <= {6,7,8}
+    return [(x,p) for x,p in zip(saved,targets()) if p[1]!=3 or p[0] not in rows]
+
 
 def verify():
     saved = json.loads(FILE.read_text(encoding='utf-8'))
@@ -67,9 +64,13 @@ def verify():
     if os.environ.get('GITHUB_ACTIONS') == 'true' and sys.platform == 'linux':
         # Distribute the largest independent cells across the Linux runner.
         from concurrent.futures import ProcessPoolExecutor
-        order = {(11,4):-6, (9,3):-5, (10,3):-4, (12,4):-3, (8,3):-2, (11,3):-1,
+        order = {(8,3):-10, (7,3):-9, (11,4):-8, (6,3):-7, (9,3):-6, (10,3):-5,
+                 (5,3):-4, (12,4):-3, (11,3):-2, (4,3):-1,
                  (7,2):0, (6,2):1, (8,2):2, (12,3):3, (9,2):4, (5,2):5, (10,2):6}
-        jobs = sorted(zip(saved,targets()),key=lambda item:order.get(item[1][:2],3))
+        rows = os.environ.get('B4_PARALLEL_ROWS')
+        assert rows in (None,'6,7,8')
+        jobs = replay_jobs(saved, map(int,rows.split(',')) if rows else ())
+        jobs.sort(key=lambda item:order.get(item[1][:2],3))
         with ProcessPoolExecutor(max_workers=4) as pool:
             pending = [(pool.submit(cell,*params),entry) for entry,params in jobs]
             for task,entry in pending:
@@ -77,10 +78,16 @@ def verify():
     else:
         for entry,params in zip(saved,targets()):
             assert cell(*params) == entry
-    print('PASS B4 higher BGG matrices, integral compositions and rational ranks.')
+    print('PASS B4 higher BGG matrices, integral compositions and ranks for this job.')
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--write']:
+    if len(sys.argv)==3 and sys.argv[1]=='--verify-third':
+        row=int(sys.argv[2])
+        saved=json.loads(FILE.read_text(encoding='utf-8'))
+        entry, = [x for x,p in replay_jobs(saved) if p[:2]==(row,3)]
+        assert cell(row,3)==entry
+        print(f'PASS independent replay of B4 ({row},3).')
+    elif sys.argv[1:] == ['--write']:
         cells = [cell(*params) for params in targets()]
         FILE.write_text(json.dumps(cells,indent=2)+'\n',encoding='utf-8',newline='\n')
     else:

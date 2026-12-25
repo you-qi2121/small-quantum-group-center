@@ -5361,14 +5361,14 @@
           24,
           20,
           10,
-          null,
+          4,
           null
         ],
         [
           32,
           34,
           20,
-          null,
+          10,
           null,
           null
         ],
@@ -5376,7 +5376,7 @@
           39,
           52,
           35,
-          null,
+          20,
           null,
           null,
           null
@@ -5385,7 +5385,7 @@
           44,
           82,
           56,
-          null,
+          35,
           null,
           null,
           null,
@@ -5395,7 +5395,7 @@
           46,
           128,
           91,
-          null,
+          56,
           null,
           null,
           null,
@@ -5465,11 +5465,11 @@
           416,
           220,
           101,
-          null,
-          null,
-          null,
-          null,
-          null,
+          56,
+          35,
+          20,
+          10,
+          4,
           1
         ],
         [
@@ -5530,7 +5530,7 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 5432,
+          "multiplicity": 5682,
           "dimension": 1
         },
         {
@@ -6650,11 +6650,11 @@
           ]
         }
       ],
-      "known_dimension_subtotal": 11939,
+      "known_dimension_subtotal": 12189,
       "invariant_dimension_lower_bound": 6561,
       "nontrivial_dimension_lower_bound": 6561,
       "dimension_lower_bound": 13122,
-      "local_verification": "101 exact cells. The first two interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. All nontrivial candidates vanish at (8,3) and its reflection (13,8). Their invariant multiplicities remain open. The higher BGG calculations use integral composition checks and exact rational elimination, including reduction by the B\u2083 Levi subgroup. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+      "local_verification": "111 exact cells. The first three interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial summands in column three first occur at (9,3), with two copies of the vector representation. The larger calculations use the successive B\u2083 and B\u2082 Levi subgroups, integral composition checks and rational elimination. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
       "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
     },
     {

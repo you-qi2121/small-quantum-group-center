@@ -141,10 +141,9 @@ def resolution(b, d, reflect, compile_action=None):
                     break
             yield from vector.items()
 
-    def matrix(source,target,weight):
+    def columns(source,target,weight):
         apply = apply_terms if compile_action is None else compile_action(d.apply)
         indices = {(v,t):k for k,(v,t) in enumerate((v,t) for v in target for t in target[v])}
-        columns = []
         for u,terms in source.items():
             edges = [(v,signs[u,v],operator(u,v,weight)) for v in target if u in parents[v]]
             for t in terms:
@@ -152,10 +151,12 @@ def resolution(b, d, reflect, compile_action=None):
                 for v,sign,op in edges:
                     for s,a in apply(op,t):
                         image[indices[v,s]] += a*sign
-                columns.append({k:c for k,c in image.items() if c})
-        return columns
+                yield {k:c for k,c in image.items() if c}
 
-    def certify(row,col,weight,ch,use_pair=True,sample=None,filtered=None):
+    def matrix(source,target,weight):
+        return list(columns(source,target,weight))
+
+    def certify(row,col,weight,ch,use_pair=True,sample=None):
         degree = row-col
         spaces = [blocks(row,col,weight,i,ch) for i in range(degree-1,degree+2)]
         dims = [sum(map(len,s.values())) for s in spaces]
@@ -174,9 +175,7 @@ def resolution(b, d, reflect, compile_action=None):
                 h.update((repr(sorted(v.items()))+'\n').encode())
             return h.hexdigest()
         hashes = list(map(digest,(incoming,outgoing)))
-        if filtered is not None:
-            ranks = filtered(spaces, dot, weight, incoming, outgoing)
-        elif use_pair:
+        if use_pair:
             ranks = paired(incoming, outgoing, adaptive=True)
         elif sample:
             ranks = paired(incoming, outgoing, sample=sample)
@@ -187,7 +186,7 @@ def resolution(b, d, reflect, compile_action=None):
         return dict(weight=list(weight),dimension=b.dimension(weight),chain_dimensions=dims,
                     ranks=ranks,multiplicity=multiplicity,matrix_sha256=hashes)
 
-    return SimpleNamespace(certify=certify, matrix=matrix, blocks=blocks, dot=dot,
+    return SimpleNamespace(certify=certify, columns=columns, matrix=matrix, blocks=blocks, dot=dot,
                            operator=operator, levels=levels, words=words)
 
 def rank(columns):

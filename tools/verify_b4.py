@@ -375,7 +375,7 @@ def catalog_record(result):
             'invariant_dimension_lower_bound':result['invariant_dimension_lower_bound'],
             'nontrivial_dimension_lower_bound':result['nontrivial_dimension_lower_bound'],
             'dimension_lower_bound':result['dimension_lower_bound'],
-            'local_verification':f"{result['known_cells']} exact cells. The first two interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. All nontrivial candidates vanish at (8,3) and its reflection (13,8). Their invariant multiplicities remain open. The higher BGG calculations use integral composition checks and exact rational elimination, including reduction by the B₃ Levi subgroup. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+            'local_verification':f"{result['known_cells']} exact cells. The first three interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial summands in column three first occur at (9,3), with two copies of the vector representation. The larger calculations use the successive B₃ and B₂ Levi subgroups, integral composition checks and rational elimination. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
             'assumptions':'Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used.'}
 
 def verify():

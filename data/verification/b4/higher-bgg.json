@@ -2222,10 +2222,1165 @@
     ]
   },
   {
+    "row": 4,
+    "column": 3,
+    "dimension": 4,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dimension": 1,
+        "chain_dimensions": [
+          43263,
+          175398,
+          380867
+        ],
+        "matrix_sha256": [
+          "dac39911fa1dc838dcc4a08ac8143921a1a55e3e8b6a6cff5b911f8410d6f635",
+          "7c4bec21fac67edd01c901838624de04f3782d45aad936ae6d700d034a0a6028"
+        ],
+        "ranks": [
+          43263,
+          132131
+        ],
+        "multiplicity": 4
+      },
+      {
+        "weight": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dimension": 9,
+        "chain_dimensions": [
+          8712,
+          39726,
+          101729
+        ],
+        "matrix_sha256": [
+          "f3da6ddc6a761601a8f1b382c05a329e61f83f0a789540020e680b436e9c0b2c",
+          "64b65fcb33f77f51bfaf9d0bb5f2759674f72a098de9b43e420c1cf262a03364"
+        ],
+        "ranks": [
+          8712,
+          31014
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "dimension": 36,
+        "chain_dimensions": [
+          1868,
+          9456,
+          29102
+        ],
+        "ranks": [
+          1868,
+          7588
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "591c655fb3b8160b4db523ddd46e32a601f2512d180678814f9157969d747d80",
+          "0c9256383cfec3011050712c06d598c62a3b254ac95ea8f5d9010d0fc777d90c"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "dimension": 84,
+        "chain_dimensions": [
+          521,
+          2921,
+          10434
+        ],
+        "ranks": [
+          521,
+          2400
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "2b49c5a3c8086e45e8f954839658157c72583085717fd2ffd483d02dfb8eee26",
+          "e075d1282480d24a404c4efe64941f5f640a90f1cbfd91a2367db0842a7b93f9"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dimension": 126,
+        "chain_dimensions": [
+          267,
+          1557,
+          5785
+        ],
+        "ranks": [
+          267,
+          1290
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "94daeaa593fda2c3b8753a3c900fc896aa0171b7128c4b6cb2abea75e27915a3",
+          "6789e32851dfd926077e0ede1960c517c6a3f298642f37d99106af1771544e0e"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "dimension": 44,
+        "chain_dimensions": [
+          620,
+          3577,
+          11905
+        ],
+        "ranks": [
+          620,
+          2957
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "52c18e2ba13e9ea360ef1249f836d96ae683727520eac1c92faf833416dea5a8",
+          "5c815c73792cd340babeeb6d114ada2a1d5e9ff4d3176425278e889bc73c7368"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "dimension": 231,
+        "chain_dimensions": [
+          59,
+          466,
+          2266
+        ],
+        "ranks": [
+          59,
+          407
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "720214161abb39d273593c87d28c34a1b1b0fd4ff968c9e5f2af903a7b137ffb",
+          "b7535ff33a1b04e73736acd20ed539f5f79230dc22d6576d22085560167ff81d"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          4
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          7,
+          73,
+          502
+        ],
+        "ranks": [
+          7,
+          66
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "11e3d64659fc824db9b291b1af36a267fc65769b15882a0ef3a13a808f22142c",
+          "f067818b96780ff7408f08f734258795a26d2785a7074504cfa9290678e38605"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dimension": 924,
+        "chain_dimensions": [
+          2,
+          27,
+          222
+        ],
+        "ranks": [
+          2,
+          25
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "fed4efe6552c924dd948864c99c932ed014bc9adecc1828bb63fdc95867a780c",
+          "c1eacc8a1e2f1ff873026ecc1808d9a516dcb4ef407c9e52755be36bc7cd84ce"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "dimension": 495,
+        "chain_dimensions": [
+          1,
+          16,
+          150
+        ],
+        "ranks": [
+          1,
+          15
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "da6317061f579f6a9dbd05dbcc74b38db6694676bae897476b06c97c269ad9b9",
+          "85d058f4d50f5a897a41b3831a80380036c161550c8b92b8a3530839f3668a2d"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dimension": 156,
+        "chain_dimensions": [
+          4,
+          67,
+          406
+        ],
+        "ranks": [
+          4,
+          63
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "d3b8c3c53e855d77e85c0d2075fb18bca3ca1d6b20900e279cc621c765377636",
+          "642c7152b59b7207fef74efda13b4de269464618cad43b9ff860da90982b231e"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "dimension": 910,
+        "chain_dimensions": [
+          0,
+          1,
+          28
+        ],
+        "ranks": [
+          0,
+          1
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "70bf9d48ba0c62309d58a1ddf4ea807fedaf676f9c3a1257b38d189fa4e5c777"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 5,
+    "column": 3,
+    "dimension": 10,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dimension": 1,
+        "chain_dimensions": [
+          116481,
+          293577,
+          546506
+        ],
+        "matrix_sha256": [
+          "283b5f0328a295c30e03b38d01dea6666e45a167a2ddd7a6cd44545daf2740e7",
+          "33e7edb9dff74b5453d30f847d07ed89115957f088edcb04a4917c2cc5587198"
+        ],
+        "ranks": [
+          89963,
+          203604
+        ],
+        "multiplicity": 10
+      },
+      {
+        "weight": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dimension": 9,
+        "chain_dimensions": [
+          18103,
+          56629,
+          130307
+        ],
+        "matrix_sha256": [
+          "00e52679863af0d9aa0abd65173be885865740c483436ee3abdbfb856126d4ff",
+          "ae3efb37ec1a5385dee0ca42734fbffa26bdb56d3159367c1c3c6481110e9dbd"
+        ],
+        "ranks": [
+          14609,
+          42020
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "dimension": 36,
+        "chain_dimensions": [
+          3001,
+          11953,
+          34949
+        ],
+        "ranks": [
+          2484,
+          9469
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "786728e2c8eb973ee49584a496284045ab50a72d117c8b1678dc23de04c787fe",
+          "e47f56fa7f22ee59fdbbd6a767eaeb895192c3b6cb43e83335f4409d3faf2371"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "dimension": 84,
+        "chain_dimensions": [
+          675,
+          3400,
+          12469
+        ],
+        "ranks": [
+          579,
+          2821
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "ac282e27a183c78c69dce79ed2703026f793012e46ea29c938f30fc0137daf54",
+          "9a97c89738daeecae77c12d972d92748b1ed2cbf64494f4704d1cc7cd47ef410"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dimension": 126,
+        "chain_dimensions": [
+          321,
+          1664,
+          6739
+        ],
+        "ranks": [
+          274,
+          1390
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e393d2ab4fb3c3fd8865294d2bbb509a2f55542cc4891b801ae5a55bbf684ca3",
+          "5192bd47a84047327c97f507b2fdfbea722ec38b0cf1ae71c7ca31e138c3a363"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "dimension": 44,
+        "chain_dimensions": [
+          969,
+          4416,
+          13917
+        ],
+        "ranks": [
+          837,
+          3579
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "81082cb3d2818849509a5623374a0120642bf47bfb721a5d309e33fee7aa0ade",
+          "614d4a7242299e1c18c50e02ed17d8c782bb6175956e92865025f48b13dd4305"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "dimension": 231,
+        "chain_dimensions": [
+          56,
+          501,
+          2533
+        ],
+        "ranks": [
+          52,
+          449
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "7e85d770480467c2ef24c4061266c770abaf0db6ce71290314cd4e18f2b9b9ec",
+          "5de9486031a42043bd4aedfc637197b0890451c93048c3f1da7d2266e749ae88"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          4
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          4,
+          66,
+          571
+        ],
+        "ranks": [
+          4,
+          62
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "d45d6f5eb4461a40b1fd4e2ac661a3f9c050b8db218a39078734b1049bb0839d",
+          "a8a6da3e4c01d4b5818dc3a90f4f7cc44bf8fdc0d792366e4374aa0a35d9cfec"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dimension": 924,
+        "chain_dimensions": [
+          0,
+          22,
+          261
+        ],
+        "ranks": [
+          0,
+          22
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "9977339671a9798008b8334c8f0dd79d867bdc51a6d6e20e2cf16141134cfbd5"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "dimension": 495,
+        "chain_dimensions": [
+          0,
+          16,
+          162
+        ],
+        "ranks": [
+          0,
+          16
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "7b71fdb6f913ff1408b949cb4d16fa0981fb6cc97468abc7625215a638e3fd20"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dimension": 156,
+        "chain_dimensions": [
+          4,
+          78,
+          454
+        ],
+        "ranks": [
+          4,
+          74
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "fe4ab9a1fe9bbf18c77d94bff5f00522cf7a707b1a734c334f75dc4a0e315b06",
+          "c480c5c1edac2c0dbef166d106e5084065a8b25aa46f448527a25da66870c71b"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "dimension": 910,
+        "chain_dimensions": [
+          0,
+          1,
+          32
+        ],
+        "ranks": [
+          0,
+          1
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "7c3b352e73b537597ca20df1236135713878b0e86bc14a3c1274091c972be20d"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 6,
+    "column": 3,
+    "dimension": 20,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dimension": 1,
+        "chain_dimensions": [
+          148924,
+          338671,
+          581126
+        ],
+        "matrix_sha256": [
+          "87a9dbc527db3ee6dcf99c5398c00e31af513104c8be05c6d313b9790ac6a59d",
+          "655404cfdcc6e4fa59028a0414d4a7ce074a8a54302b1cfb8eb8ae0dbcbd2df9"
+        ],
+        "ranks": [
+          108865,
+          229786
+        ],
+        "multiplicity": 20
+      },
+      {
+        "weight": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dimension": 9,
+        "chain_dimensions": [
+          19559,
+          58622,
+          128995
+        ],
+        "matrix_sha256": [
+          "970531d22566df3539467394d77ac423cc7bdf3ab8b7c020cdb45e65935084b2",
+          "df2082b6c3061cedf7d075b6f908410549c0e716f5e931ee1cce38cb694f510e"
+        ],
+        "ranks": [
+          15411,
+          43211
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "dimension": 36,
+        "chain_dimensions": [
+          2788,
+          11563,
+          33990
+        ],
+        "ranks": [
+          2366,
+          9197
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "282b36fdfbb92bff6fc352f20997e8cd855a0e2e7593a45b557f75223071f70d",
+          "4eb578e8acbb6a826c89ebb9d6c48291cf22a3bf4834d3d3e77297bd4e202934"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "dimension": 84,
+        "chain_dimensions": [
+          555,
+          3335,
+          12270
+        ],
+        "ranks": [
+          497,
+          2838
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "38fda138f95418cdf2b68bcb13b7672e5eb606c60702cc7c79acb001d1e4ad3e",
+          "5fbd733391c97d16a12aff382744ea709a880df5f59ace4a64fbca23173044a3"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dimension": 126,
+        "chain_dimensions": [
+          226,
+          1628,
+          6659
+        ],
+        "ranks": [
+          204,
+          1424
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "5b43b0744cd327245b69b95c02722cd26537f8f67c9e62b2b022efb50fa4f796",
+          "3da359063b26ecedcf78507f62718fb13b846721be42987c0e4fc3650cd9499f"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "dimension": 44,
+        "chain_dimensions": [
+          882,
+          4206,
+          13170
+        ],
+        "ranks": [
+          772,
+          3434
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "70e15836f92dca302ef105149fa66a8b1b658be58037cb49645f1c0d9f0ece44",
+          "78ca60117463fc61ccf42306972f0fff0ee58c909efc6776ab633e02c8fc93a8"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "dimension": 231,
+        "chain_dimensions": [
+          41,
+          447,
+          2462
+        ],
+        "ranks": [
+          41,
+          406
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "2382dfd124c734ed5096429e5af0ac9cbaa0db4b78df965ceedd28394040fbfc",
+          "6c6ac10dcc12105080ab33d6022e65118ad54e5f58cb2443f1822bd0ba516b54"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          4
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          2,
+          61,
+          573
+        ],
+        "ranks": [
+          2,
+          59
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "ffc880f027dc7f9c6fa6cae56518c6257ae9154e87aac2ac41666a8b8e752972",
+          "12ecbaba3522e5f53c24a8a0b0742fa8eb2e7bf659e71b0e232f230151a26479"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dimension": 924,
+        "chain_dimensions": [
+          0,
+          22,
+          269
+        ],
+        "ranks": [
+          0,
+          22
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "319a206d96d3e45c4e1a0d235ae18fb152f0f894b4e577a6cbb3d5e53e7fdf67"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "dimension": 495,
+        "chain_dimensions": [
+          0,
+          16,
+          175
+        ],
+        "ranks": [
+          0,
+          16
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "9eee0a4acd0286d9ee8107ddc9f2064da97124af883f35c4757f6dc1876094ae"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dimension": 156,
+        "chain_dimensions": [
+          4,
+          77,
+          430
+        ],
+        "ranks": [
+          4,
+          73
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "f5a51a82793eb33e871c4713a523665883f19a8790eb42c776be3ca6a46590bb",
+          "c106b2e0b9ddfb4f1f32a6b001965c73553202783eac26436f8e7aae72ccdf75"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "dimension": 910,
+        "chain_dimensions": [
+          0,
+          1,
+          34
+        ],
+        "ranks": [
+          0,
+          1
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "2a8a07f9bc7c3994663490a4b72d6caaa144460860d51f67a57a8ce3facf995c"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 7,
+    "column": 3,
+    "dimension": 35,
+    "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dimension": 1,
+        "chain_dimensions": [
+          134479,
+          298214,
+          501025
+        ],
+        "matrix_sha256": [
+          "1e03b169953fa48be20cb7092fd493de5a9921023a1b175a236fbdda6e5b9961",
+          "e99283f6c3c41db792642b9e9fc6d59432d88060d553cd384c71a2a0abd00b7f"
+        ],
+        "ranks": [
+          97937,
+          200242
+        ],
+        "multiplicity": 35
+      },
+      {
+        "weight": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dimension": 9,
+        "chain_dimensions": [
+          15664,
+          48578,
+          107239
+        ],
+        "matrix_sha256": [
+          "c310dea28cea99b5ce0f2b869afd0b38d987c2847afe6e13c937f96168c4114f",
+          "2aaf9e6ff45cfc6597e8f61d2ea47b786bcf980dd7dc356f060c81daf962546a"
+        ],
+        "ranks": [
+          12508,
+          36070
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "dimension": 36,
+        "chain_dimensions": [
+          2064,
+          9642,
+          29086
+        ],
+        "ranks": [
+          1787,
+          7855
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "7048b3548cb91d769d8ad66ca0b834512d931b4828148b57f2318a5f74be6ab5",
+          "22f15bb156096cff85f9678392db2a6ffa5faff1d38a25af9a0407b57bfe83f9"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "dimension": 84,
+        "chain_dimensions": [
+          410,
+          2769,
+          10269
+        ],
+        "ranks": [
+          381,
+          2388
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "14f114f771a71f829c9df528eaf756b11cabebab7854ae8a5e23c512586bbcf4",
+          "d404db16584a4cc6d4e823f78023fb2f915592d41ca3347efa0219feb313fa4f"
+        ]
+      },
+      {
+        "weight": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dimension": 126,
+        "chain_dimensions": [
+          173,
+          1423,
+          5767
+        ],
+        "ranks": [
+          166,
+          1257
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "f10f292358322e32563cbda421b258ecf42a7cf51866f8c978077582fbbb9c80",
+          "22d0b47b750bed25dde5010302e94fb0ddac6be778644c620fd09900d2ce83f5"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "dimension": 44,
+        "chain_dimensions": [
+          659,
+          3413,
+          10777
+        ],
+        "ranks": [
+          593,
+          2820
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e5e9be15c18502b99a728092addb2b3870209aaed329f53a03a4e6b10fd9d4ed",
+          "44910456a2a01e6b7499f14f9824d99d383a83fc84976cd2c80a52011dd455e0"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "dimension": 231,
+        "chain_dimensions": [
+          27,
+          381,
+          2193
+        ],
+        "ranks": [
+          27,
+          354
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "40260b21ebe8f9e5c6c5d9b5b8228d4fe0b230605b6146952c1ac6a6b45b2767",
+          "168eef1618c3e64b7b8dab68434f89040c49074856f146ec197d1e7cca5002ce"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          4
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          2,
+          50,
+          506
+        ],
+        "ranks": [
+          2,
+          48
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "8b717cdfa02671da6ad3bd9c32fb7919cd1a0367883c725e58eed845f0c8495d",
+          "f7d438670f08e6f0b11618abf2df4d90afe1acaee861ec61c2d533e6e8b4df96"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dimension": 924,
+        "chain_dimensions": [
+          0,
+          20,
+          243
+        ],
+        "ranks": [
+          0,
+          20
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ffe03d81a4dd7f4d31f4106a8d706c8e2b09286d50b4c43ba0b77493ded9ea81"
+        ]
+      },
+      {
+        "weight": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "dimension": 495,
+        "chain_dimensions": [
+          0,
+          19,
+          176
+        ],
+        "ranks": [
+          0,
+          19
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "0c3f881d7293c55bd700a243407d81539f9d1a4c500aee1f98b44f959f6c0029"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "dimension": 156,
+        "chain_dimensions": [
+          4,
+          66,
+          354
+        ],
+        "ranks": [
+          4,
+          62
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "08187351d37a0087647fe50ffeab7a9006d77c4a8c3062c11498c43154676786",
+          "332d3eb8b389b417f29762d885444a958cad8233bfdc7639b4e50e9acf2ede8c"
+        ]
+      },
+      {
+        "weight": [
+          3,
+          4,
+          4,
+          4
+        ],
+        "dimension": 910,
+        "chain_dimensions": [
+          0,
+          1,
+          35
+        ],
+        "ranks": [
+          0,
+          1
+        ],
+        "multiplicity": 0,
+        "matrix_sha256": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bd1f044799f3f45ba1f22c9bb76ac7e4d50135b4be041eecd228dc894c8aeaed"
+        ]
+      }
+    ]
+  },
+  {
     "row": 8,
     "column": 3,
-    "dimension": null,
+    "dimension": 56,
     "weights": [
+      {
+        "weight": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dimension": 1,
+        "chain_dimensions": [
+          95023,
+          218871,
+          354326
+        ],
+        "matrix_sha256": [
+          "63d8ac8ec930695cc0f1803c2f786568205fb8d2c61569da143576e80f4ef94a",
+          "b978802ed1956d3208f65ae4f1598c528faf66df84d5c1d3d5896890ec978514"
+        ],
+        "ranks": [
+          70145,
+          148670
+        ],
+        "multiplicity": 56
+      },
       {
         "weight": [
           1,
