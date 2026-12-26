@@ -209,6 +209,7 @@ def card(r, heading="h2"):
                           repo_link('data/verification/c4/differential-ranks.json', 'Differential ranks'),
                           repo_link('data/verification/c4/cartan-multiplicities.json', 'Multiplicity tables'),
                           repo_link('data/verification/c4/cartan.md', 'Graded comparison'),
+                          repo_link('data/verification/c4/adjoint.md', 'Adjoint vanishing'),
                           repo_link('tools/c4_bgg.py', 'BGG calculator'),
                           repo_link('tools/verify_c4.py', 'Python verifier')])
         else:
@@ -371,7 +372,7 @@ def family_body(file,rows):
         entries = [v for row in c4['table'] for v in row]
         body += (f'<p class="family-note"><a href="#c4-principal">C₄ principal block</a> · '
                  f'{sum(v is not None for v in entries)} of {len(entries)} cell totals are exact. '
-                 'Columns 1–3 are complete. The graded Cartan calculation gives 6,561 trivial summands, '
+                 'Columns 1–4 are complete. The graded Cartan calculation gives 6,561 trivial summands, '
                  '417 copies of the 27-dimensional representation and 162 of the 42-dimensional representation. '
                  f'The full center has dimension at least {fmt(c4["dimension_lower_bound"])}.</p>')
     if len(rows)>1:

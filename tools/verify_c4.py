@@ -13,14 +13,15 @@ from functools import lru_cache
 from itertools import permutations, product
 from math import comb, prod
 
+from c4_bgg import ADJOINT, POSITIONS as SAMPLES
+
 N = 16
 ZERO = (0, 0, 0, 0)
 LITTLE = (1, 2, 2, 1)  # omega_2 = e_1+e_2 in simple roots
 FOURTH = (1, 2, 3, 2)  # omega_4 = e_1+e_2+e_3+e_4
 RHO = (4, 3, 2, 1)
-SAMPLES = [(r, c) for c in range(1, 4) for r in range(c, N-c+1)] + [(11, 4), (12, 4)]
 # A sum of distinct positive roots has coordinates bounded by 8. The
-# positive part contributes at most 2c <= 8 more, so balanced base 64 is exact.
+# positive part contributes at most 2c <= 16 more, so balanced base 64 is exact.
 BASIS = (1, 64, 64**2, 64**3)
 ROOTS = tuple(2*x for x in BASIS) + tuple(
     x + sign*y for i, x in enumerate(BASIS) for y in BASIS[i+1:] for sign in (1, -1))
@@ -30,7 +31,7 @@ def unpack(z):
     out = []
     for _ in BASIS:
         x = (z + 32) % 64 - 32
-        assert abs(x) <= 16
+        assert abs(x) <= 24
         out.append(x)
         z = (z-x)//64
     assert z == 0
@@ -233,11 +234,17 @@ def cartan_tables():
                          multiplicity=total, table=table))
     assert [x['multiplicity'] for x in data] == [6561, 417, 162]
     assert data == json.loads(RECEIPT.with_name('cartan-multiplicities.json').read_text(encoding='utf-8'))
-    return {tuple(x['weight']): x['table'] for x in data}
+    import c4_adjoint
+    c4_adjoint.main()
+    tables = {tuple(x['weight']): x['table'] for x in data}
+    tables[ADJOINT] = [[0]*(r+1) for r in range(N+1)]
+    return tables
 
 
 def compute(saved, cartan):
     assert len(set(ROOTS)) == N and dimension(LITTLE) == 27 and dimension(FOURTH) == 42
+    assert set(cartan) == {ZERO, LITTLE, FOURTH, ADJOINT}
+    assert dimension(ADJOINT) == 36
     dist = hodge()
     evidence = chain_evidence()
     bounds = {(e['row'], e['column'], tuple(e['weight'])): (e['lower'], e['upper'])
@@ -256,7 +263,7 @@ def compute(saved, cartan):
     for i in range(N+1):
         middle = (N-i)//2
         known = [b for b in range(middle+1) if (i+b, b) in sampled]
-        weights = sorted({w for r, c, w in bounds if r-c == i} | {ZERO, LITTLE, FOURTH})
+        weights = sorted({w for r, c, w in bounds if r-c == i} | set(cartan))
         for c in range(middle+1):
             r = i+c
             intervals = {}
@@ -295,8 +302,10 @@ def compute(saved, cartan):
     known_values = [v for row in table for v in row if v is not None]
     assert sum(known_values) == sum(dimension(w)*m for w, m in totals.items())
     assert sum(dist)*2-1 == 767
-    assert len(known_values) == 111 and sum(known_values) == 23460
-    assert len(SAMPLES) == 41 and len(sampled) == 41+N+1
+    assert len(known_values) == 128 and sum(known_values) == 24358
+    assert len(SAMPLES) == 50 and len(sampled) == 50+N+1
+    assert table[10][4] == 164 and table[11][5] == 206
+    assert all(row[c] is not None for row in table for c in range(min(5, len(row))))
     assert table[11][4] == 496 and table[12][4] == 1451
     assert table[13][3] == 1502 and table[12][3] == 1916
     assert table[12][2] == 991 and table[13][2] == 484
@@ -350,9 +359,9 @@ def record(e):
         'nontrivial_dimension_lower_bound': e['nontrivial_dimension_lower_bound'],
         'dimension_lower_bound': e['dimension_lower_bound'],
         'local_verification': (
-            '111 of 153 cell totals are exact, including columns 1–3 and positions (11,4) and (12,4). '
+            '128 of 153 cell totals are exact, including columns 1–4. '
             'The Cartan calculation gives all 6,561 invariant dimensions, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. '
-            'Other highest weights remain open in 42 cells.'),
+            'The adjoint multiplicity is zero in every cell. Other highest weights remain open in 25 cells.'),
         'assumptions': (
             'The fourth simple root is long. '
             'The quantum interpretation assumes odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. '
@@ -366,13 +375,13 @@ def verify():
         raise RuntimeError('Run the verifier without -O so all checks are enabled.')
     import c4_bgg
     saved = c4_bgg.load()
-    assert sum(len(c['weights']) for c in saved) == 199
+    assert sum(len(c['weights']) for c in saved) == 294
     e = compute(saved, cartan_tables())
     assert json.loads(RECEIPT.read_text(encoding='utf-8')) == e, 'C4 certificate mismatch'
     records = json.loads((ROOT / 'data/centers.json').read_text(encoding='utf-8'))['records']
     assert [r for r in records if r['id'] == 'c4-principal'] == [record(e)], 'C4 catalog mismatch'
     c4_bgg.verify(saved)
-    print('C4 verified. 111 exact totals, 199 BGG weight complexes, dimension at least 24624.')
+    print('C4 verified. 128 exact totals, 294 BGG weight complexes, dimension at least 24624.')
 
 
 if __name__ == '__main__':

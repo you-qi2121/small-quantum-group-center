@@ -1,14 +1,15 @@
 # C₄ principal block
 
-**111 of 153 cell totals are exact.** This includes the Hodge edges, columns 1–3, positions (11,4) and (12,4), and their Lefschetz reflections. We also compute three multiplicities in **every** cell under the [graded Cartan comparison](cartan.md).
+**128 of 153 cell totals are exact.** This includes the Hodge edges, columns 1–4, positions (10,5) and (11,5), and their Lefschetz reflections. Under the [graded Cartan comparison](cartan.md) we also determine the following multiplicities in every cell.
 
-| Representation of Sp₈ | Dimension | Copies in the 111 exact cells | Copies across all 153 cells |
+| Representation of Sp₈ | Dimension | Copies in the 128 exact cells | Copies across all 153 cells |
 |---|---:|---:|---:|
-| [Trivial](cartan.md) | 1 | 5,682 | 6,561 |
-| [L(ω₂)](omega2.md) | 27 | 408 | 417 |
-| [L(ω₄)](omega4.md) | 42 | 161 | 162 |
+| [Trivial](cartan.md) | 1 | 6,295 | 6,561 |
+| [L(ω₂)](omega2.md) | 27 | 417 | 417 |
+| [L(ω₄)](omega4.md) | 42 | 162 | 162 |
+| [Adjoint](adjoint.md) | 36 | 0 | 0 |
 
-The 111 known dimensions sum to **23,460**. The three complete [multiplicity tables](cartan-multiplicities.json) give a lower bound of **6,561 + 417 × 27 + 162 × 42 = 24,624** on the full dimension. Other highest weights remain possible in the 42 unresolved cells. For instance, (11,5) contains 83 trivial summands, three copies of L(ω₂) and one copy of L(ω₄), so its dimension is at least 206. Its total stays open.
+The exact totals sum to **24,358**. The 25 remaining cells contain 266 trivial summands in total. The [multiplicity tables](cartan-multiplicities.json) give a lower bound of **6,561 + 417 × 27 + 162 × 42 = 24,624** on the full dimension. Any additional summands in those cells would have other highest weights.
 
 The 27-dimensional little adjoint is the primitive exterior square of the defining representation of Sp₈. The 42-dimensional representation is the primitive fourth exterior power of that defining representation. In simple-root coordinates the two highest weights are (1,2,2,1) and (1,2,3,2). We use αᵢ = eᵢ − eᵢ₊₁ for i < 4 and α₄ = 2e₄.
 
@@ -35,14 +36,34 @@ Each entry below lists the multiplicities of the trivial representation, L(ω₂
 | 15 | 15, 0, 0 | 32, 0, 0 | 54, 1, 0 | 81 |
 | 16 | 4, 0, 0 | 9, 0, 0 | 16, 0, 0 | 16 |
 
-In column 4, the two additional calculations through the midpoint give
+Here are columns 4 and 5 through the Lefschetz midpoint wherever the total is known.
 
 | Cell | Trivial | L(ω₂) | L(ω₄) | Dimension |
 |---|---:|---:|---:|---:|
+| (4,4) | 1 | 0 | 0 | 1 |
+| (5,4) | 4 | 0 | 0 | 4 |
+| (6,4) | 10 | 0 | 0 | 10 |
+| (7,4) | 20 | 0 | 0 | 20 |
+| (8,4) | 35 | 0 | 0 | 35 |
+| (9,4) | 56 | 0 | 0 | 56 |
+| (10,4) | 83 | 3 | 0 | 164 |
 | (11,4) | 112 | 8 | 4 | 496 |
 | (12,4) | 140 | 19 | 19 | 1,451 |
+| (10,5) | 56 | 0 | 0 | 56 |
+| (11,5) | 83 | 3 | 1 | 206 |
 
-At all 111 common exact positions the invariant multiplicities agree with those in the [B₄ computation](../b4/README.md). In column 1, rows 7–13, the multiplicities of L(ω₂) are 3, 8, 11, 12, 9, 4, 1. This reverses the B₄ vector multiplicities. The C₄ verifier reads no B₄ results.
+At (11,5) the degree-six BGG terms for the two fundamental representations have dimensions 41,197 and 14,484. The adjacent ranks give 41,197 − 9,034 − 32,160 = 3 and 14,484 − 2,967 − 11,516 = 1. These agree with the independent Cartan calculation. The inclusion from (10,4) to (11,5) therefore adds exactly one copy of L(ω₄).
+
+## Comparison with B₄
+
+The invariant multiplicities agree at all 111 positions common to this calculation and the [B₄ table](../b4/README.md) with 111 exact cells. In column 1, rows 7–13, the C₄ multiplicities of L(ω₂) are 3, 8, 11, 12, 9, 4, 1. This reverses the B₄ vector multiplicities. Already in column 2, reading B₄ rows 8–14 and C₄ rows 14–8 gives different sequences.
+
+| B₄ row | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B₄ vector | 1 | 8 | 22 | 32 | 32 | 20 | 5 |
+| C₄ little adjoint, reversed | 1 | 8 | 18 | 20 | 14 | 8 | 3 |
+
+At (11,4) the invariant multiplicity is 112 in both types. B₄ has twelve vector summands, whereas C₄ has eight copies of L(ω₂) and four of L(ω₄). At (12,4) the invariant multiplicity is 140 in both types and the corresponding nontrivial copy counts are 34 and 19 + 19. Thus even summing the nontrivial multiplicities does not give equality in general. B₄ already contains 26 adjoint copies in its computed cells. The [C₄ adjoint calculation](adjoint.md) excludes the adjoint everywhere. The C₄ verifier uses no B₄ results.
 
 ## Reproduce the results
 
@@ -51,20 +72,24 @@ Use Python 3.10 or later with assertions enabled from the repository root. The C
 ```sh
 # Check the coefficient action and the direct BGG ranks in one cell.
 python tools/c4_coefficients.py
-python tools/c4_bgg.py 13 3
+python tools/c4_bgg.py 11 5
+# Prove adjoint vanishing in all degrees.
+python tools/c4_adjoint.py
 # Compute the three individual Cartan multiplicities at (11,5).
 python tools/c4_cartan.py 11 5
 python tools/c4_omega2.py 11 5
 python tools/c4_omega4.py 11 5
-# Recompute the bounds on generators, all tables and 199 BGG weight complexes.
+# Recompute the bounds on generators, all tables and 294 BGG weight complexes.
 python tools/verify_c4.py
 ```
 
-The [BGG rank file](differential-ranks.json) records the adjacent dimensions and ranks and the resulting multiplicity, indexed by position and highest weight. Two candidates at (11,4) and (12,4) have the same dimension 594 and distinct weights. Scope `full` includes all weights with a nonzero middle term. Scope `nontrivial` includes every such nontrivial weight. The latter applies in column 3, rows 5–10, and at (11,4) and (12,4). Here the trivial multiplicity is supplied by the Cartan calculation. The [direct replay](../../../tools/c4_bgg.py) constructs both integral matrices, checks that their composition vanishes and computes ranks over the rationals. It is independent of the graded comparison.
+The [BGG rank file](differential-ranks.json) records the adjacent dimensions and ranks and the resulting multiplicity, indexed by position and highest weight. Two candidates at (11,4) and (12,4) have the same dimension 594 and distinct weights. Scope `full` includes all weights with a nonzero middle term. Scope `nontrivial` includes every such nontrivial weight. This applies in column 3, rows 5–10, and at (11,4), (12,4) and (11,5). Scope `residual` applies at (4,4) through (10,4) and at (10,5). It checks every candidate outside the four representations treated by the Cartan and adjoint calculations. The [direct replay](../../../tools/c4_bgg.py) constructs both integral matrices, checks that their composition vanishes and computes ranks over the rationals. It is independent of the graded comparison.
+
+For the 92 residual complexes added in columns 4 and 5, including the remaining weights at (11,5), a separate calculation modulo 65,521 attains the outgoing rank upper bound given by negative Hochschild vanishing. A nonzero minor modulo that prime is nonzero in characteristic zero. This proves zero multiplicity in each of these complexes. The repository replay computes the ranks directly over the rationals.
 
 The [full verifier](../../../tools/verify_c4.py) evaluates all 81 invariant cells up to reflection. For each fundamental representation it verifies a generation bound and calculates through total degree eleven, including vanishing throughout degree eleven. The bounds then force vanishing in all higher degrees. See the [second fundamental](omega2.md) and [fourth fundamental](omega4.md) calculations for the wall equations, lifting arguments and degree checks. Every overlap with the BGG calculation is tested.
 
-The [certificate](certified-computation.json) retains the independent character bounds in `bgg_chain_bounds`. The field `propagated_multiplicity_bounds` includes the direct ranks and the Cartan tables. A missing weight in an unscreened cell is unknown. The field `exact_interior_cells` lists the 78 complete interior decompositions. The [catalog](../../centers.json) uses null for a missing total and counts only exact cells in the representation list. Its invariant dimension covers the full table.
+The [certificate](certified-computation.json) retains the independent character bounds in `bgg_chain_bounds`. The field `propagated_multiplicity_bounds` includes the direct ranks and the Cartan tables. A missing weight in an unscreened cell is unknown. The field `exact_interior_cells` lists the 95 complete interior decompositions. The [catalog](../../centers.json) uses null for a missing total and counts only exact cells in the representation list. Its invariant dimension covers the full table.
 
 ## Computation and hypotheses
 

@@ -60,4 +60,4 @@ The [C₃ calculation](verification/c3-singular/README.md) covers all seven none
 
 ## C₄ principal block
 
-The [C₄ certificate](verification/c4/certified-computation.json) gives exact cell dimensions and multiplicity bounds. The [BGG rank file](verification/c4/differential-ranks.json) covers 199 weight complexes. The [Cartan tables](verification/c4/cartan-multiplicities.json) give the three full multiplicity distributions with the hypotheses of the [graded comparison](verification/c4/cartan.md). See the [calculation](verification/c4/README.md) and [replay script](../tools/verify_c4.py).
+The [C₄ certificate](verification/c4/certified-computation.json) gives exact cell dimensions and multiplicity bounds. The [BGG rank file](verification/c4/differential-ranks.json) covers 294 weight complexes. The [Cartan tables](verification/c4/cartan-multiplicities.json) give the three full multiplicity distributions with the hypotheses of the [graded comparison](verification/c4/cartan.md). The [adjoint calculation](verification/c4/adjoint.md) gives zero in all degrees. See the [calculation](verification/c4/README.md) and [replay script](../tools/verify_c4.py).

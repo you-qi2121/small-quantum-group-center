@@ -6693,14 +6693,14 @@
           20,
           10,
           4,
-          null
+          1
         ],
         [
           32,
           34,
           20,
           10,
-          null,
+          4,
           null
         ],
         [
@@ -6708,7 +6708,7 @@
           52,
           35,
           20,
-          null,
+          10,
           null,
           null
         ],
@@ -6717,7 +6717,7 @@
           154,
           56,
           35,
-          null,
+          20,
           null,
           null,
           null
@@ -6727,7 +6727,7 @@
           308,
           163,
           56,
-          null,
+          35,
           null,
           null,
           null,
@@ -6738,7 +6738,7 @@
           400,
           324,
           164,
-          null,
+          56,
           null,
           null,
           null,
@@ -6750,8 +6750,8 @@
           428,
           590,
           328,
-          null,
-          null,
+          164,
+          56,
           null,
           null,
           null,
@@ -6764,8 +6764,8 @@
           1012,
           1031,
           496,
-          null,
-          null,
+          206,
+          56,
           null,
           null,
           null,
@@ -6779,13 +6779,13 @@
           1916,
           1451,
           496,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          164,
+          56,
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           16,
@@ -6861,25 +6861,25 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 5682,
+          "multiplicity": 6295,
           "dimension": 1
         },
         {
           "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+2\\alpha_{3}+\\alpha_{4}\\right)",
-          "multiplicity": 408,
+          "multiplicity": 417,
           "dimension": 27
         },
         {
           "highest_weight_latex": "L\\left(\\alpha_{1}+2\\alpha_{2}+3\\alpha_{3}+2\\alpha_{4}\\right)",
-          "multiplicity": 161,
+          "multiplicity": 162,
           "dimension": 42
         }
       ],
-      "known_dimension_subtotal": 23460,
+      "known_dimension_subtotal": 24358,
       "invariant_dimension_lower_bound": 6561,
       "nontrivial_dimension_lower_bound": 18063,
       "dimension_lower_bound": 24624,
-      "local_verification": "111 of 153 cell totals are exact, including columns 1–3 and positions (11,4) and (12,4). The Cartan calculation gives all 6,561 invariant dimensions, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. Other highest weights remain open in 42 cells.",
+      "local_verification": "128 of 153 cell totals are exact, including columns 1–4. The Cartan calculation gives all 6,561 invariant dimensions, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. The adjoint multiplicity is zero in every cell. Other highest weights remain open in 25 cells.",
       "assumptions": "The fourth simple root is long. The quantum interpretation assumes odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. The multiplicity tables use the graded comparison with the normalized isospectral fiber described in the calculation. The BGG checks use negative Hochschild vanishing and equivariant symplectic Lefschetz.",
       "nontrivial_cells": [
         {
@@ -7127,6 +7127,32 @@
           ]
         },
         {
+          "row": 10,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "dimension": 1,
+              "multiplicity": 83
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                1
+              ],
+              "dimension": 27,
+              "multiplicity": 3
+            }
+          ]
+        },
+        {
           "row": 11,
           "column": 1,
           "constituents": [
@@ -7257,6 +7283,42 @@
               ],
               "dimension": 42,
               "multiplicity": 4
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "column": 5,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "dimension": 1,
+              "multiplicity": 83
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                1
+              ],
+              "dimension": 27,
+              "multiplicity": 3
+            },
+            {
+              "weight": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "dimension": 42,
+              "multiplicity": 1
             }
           ]
         },
@@ -7427,6 +7489,32 @@
               ],
               "dimension": 42,
               "multiplicity": 4
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "column": 6,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "dimension": 1,
+              "multiplicity": 83
+            },
+            {
+              "weight": [
+                1,
+                2,
+                2,
+                1
+              ],
+              "dimension": 27,
+              "multiplicity": 3
             }
           ]
         },
