@@ -3,6 +3,7 @@ from pathlib import Path
 import os
 import shutil
 from functools import lru_cache
+import sys
 import struct
 import subprocess
 import tempfile
@@ -66,16 +67,15 @@ def certify(r,c,w,ch):
         assert rec['multiplicity']==0 and rec['ranks'][0]==left
         del rec['matrix_sha256']
         return rec
-    layered=dims[1]>=140000
+    layered=dims[1]>=20000
     spaces=[]
     for j,size in enumerate(dims):
         block=engine.blocks(r,c,w,degree-1+j,ch)
         assert sum(map(len,block.values()))==size
         if j==1:
-            tags,=g.filtered.filtration([block],engine.dot,w,layered)
+            tags,=g.filtered.filtration([block],engine.dot,w,True)
             grades=[256*t[0]+16*t[1]+t[2] for t in tags]
-            if layered:
-                fine=[65536*d+256*t[3]+16*t[4]+t[5] for d,t in zip(grades,tags)]
+            fine=[65536*d+256*t[3]+16*t[4]+t[5] for d,t in zip(grades,tags)]
             del tags
         for key,terms in block.items():
             block[key]=list(map(pack,terms))
@@ -90,15 +90,34 @@ def certify(r,c,w,ch):
             for src,dst in zip(spaces,spaces[1:]):
                 for column in columns(src,dst,w):
                     f.write(column)
-        if layered:
-            Path(str(raw)+'.fine').write_bytes(struct.pack(f'<{len(fine)}i',*fine))
-            args=rank_helper()[1]+[str(raw),'1' if r==10 else '10','10']
+        Path(str(raw)+'.fine').write_bytes(struct.pack(f'<{len(fine)}i',*fine))
+        # Equal-length rows need not sort identically on different runtimes.
+        # A fill cap can make one order inconclusive. Always retry on the
+        # identical integer input and require the same maximal rank.
+        standard=command+[str(raw),'10','-10']
+        ordered=[rank_helper()[1]+[str(raw),mode,'10'] for mode in ('10','1')]
+        if r==10 and dims[1]>=140000:
+            ordered.reverse()
+        attempts=ordered+[standard] if layered else [standard]+ordered
+        for args in attempts:
+            print('B4 rank', (r,c), w, dims, 'order', args[-2:], flush=True)
+            result=subprocess.run(args,stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE,text=True)
+            if result.returncode:
+                # Only a resource limit or an unsuccessful pivot choice
+                # can trigger a retry. Never suppress arithmetic errors.
+                reason=result.stderr
+                if not any('System.Exception: '+msg in reason for msg in
+                           ('fill limit','inc','inconclusive','budget','incoming budget')):
+                    print(reason,file=sys.stderr)
+                    result.check_returncode()
+                print('Retrying pivot selection:',reason.splitlines()[0],flush=True)
+                continue
+            answer=result.stdout.splitlines()[-1].split()
+            assert answer[1:5]==['rank',str(dims[1]-left),'gap','0']
+            break
         else:
-            args=command+[str(raw),'10','-10']
-        result=subprocess.run(args,check=True,
-                              stdout=subprocess.PIPE,text=True)
-        answer=result.stdout.splitlines()[-1].split()
-        assert answer[1:5]==['rank',str(dims[1]-left),'gap','0']
+            raise RuntimeError(f'No maximal minor at {(r,c,w)}')
     return dict(weight=list(w), dimension=b.dimension(w), chain_dimensions=dims,
                 ranks=[left,dims[1]-left], multiplicity=0)
 

@@ -193,8 +193,13 @@ all the retained columns are independent modulo the prime. Grade and
 sparsity control pivot order. No equation is discarded on the assumption
 that different filtration levels are independent.
 
-For middle dimensions of at least 140,000 the [ordered rank
-solver](../../../tools/b4_rank.cs) uses two levels of the Levi filtration.
+For middle dimensions of at least 20,000 we start with the [ordered rank
+solver](../../../tools/b4_rank.cs), using two levels of the Levi filtration.
+For smaller cases the ordinary sparse method runs first. Equal-length
+rows can sort differently across runtimes. If a pivot order hits the
+fill limit or fails to reach the required rank, the verifier tries other
+orders on the same integer matrices. Every success requires the same
+nonzero minor size. Exhausting all orders stops verification.
 To select coordinates it keeps just the terms of minimum coarse grade in
 each incoming column, then chooses pivot indices. This is a heuristic
 only. The rank of this auxiliary matrix is never used to deduce the
