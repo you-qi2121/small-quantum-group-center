@@ -12,13 +12,20 @@ MODULE = b.module()
 ENGINE = resolution(b, MODULE, b.reflect, compile_action=compile_action)
 
 
+MIDPOINTS = [(10, 6), (9, 6), (9, 7), (8, 7)]
 POSITIONS = ([(r, c) for c in (1, 2, 3) for r in range(c, b.N-c+1)]
              + [(11, 4), (12, 4)] + [(r, 4) for r in range(4, 11)]
-             + [(10, 5), (11, 5)])
+             + [(10, 5), (11, 5)] + MIDPOINTS)
 ADJOINT = (2, 2, 2, 1)
+V308 = (2, 4, 4, 2)
+V315 = (2, 3, 4, 2)
+# The two distinct 594-dimensional modules and Sym^4 of the defining module.
+SIGN_EXCLUSIONS = {(2, 4, 6, 4), (3, 4, 4, 2), (4, 4, 4, 2)}
 
 
 def coverage(row, column):
+    if (row, column) in MIDPOINTS:
+        return 'sign' if row-column == 1 else 'midpoint'
     if (column == 4 and row <= 10) or (row, column) == (10, 5):
         return 'residual'
     if column >= 4 or (column == 3 and 5 <= row <= 10):
@@ -29,6 +36,10 @@ def coverage(row, column):
 def selected(weight, scope):
     if scope == 'full':
         return True
+    if scope in ('midpoint', 'sign'):
+        if tuple(weight) in (V308, V315) or (scope == 'sign' and tuple(weight) in SIGN_EXCLUSIONS):
+            return False
+        scope = 'residual'
     if scope == 'residual':
         return tuple(weight) not in (b.ZERO, b.LITTLE, b.FOURTH, ADJOINT)
     assert scope == 'nontrivial'
@@ -36,6 +47,9 @@ def selected(weight, scope):
 
 
 def certify(row, column, weight, ch):
+    if (row, column) in MIDPOINTS:
+        import c4_sparse
+        return c4_sparse.certify(ENGINE, MODULE, row, column, weight, ch)
     # The larger weight complexes are reduced using the A3 Levi of Sp8.
     filtered = ((weight == b.ZERO and column == 2 and 4 <= row <= 10) or
                 (weight == b.ZERO and column == 3 and row <= 12) or

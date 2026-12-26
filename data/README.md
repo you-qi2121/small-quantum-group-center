@@ -51,6 +51,6 @@ The 15 nonempty standard subsets have separate records. Node 2 is central and tr
 
 The [C₃ calculation](verification/c3-singular/README.md) covers all seven nonempty standard parabolic subsets, with node 3 long. Run `python tools/c3_singular.py` to check all singular ranks and independently reproduce the published principal and J = {1,2} tables.
 
-## C₄ partial record
+## C₄ principal block
 
-The [C₄ certificate](verification/c4/certified-computation.json) includes 33 Hodge edge totals and 95 exact interior decompositions. The catalog representation list counts just those 128 cells. Under the graded comparison, the [multiplicity tables](verification/c4/cartan-multiplicities.json) and `invariant_dimension` cover all 153 cells. The [adjoint multiplicity](verification/c4/adjoint.md) vanishes everywhere. Each of the other 25 totals is null because additional highest weights remain open. The [rank file](verification/c4/differential-ranks.json) lists both adjacent ranks for 294 BGG weight complexes. See the [calculation](verification/c4/README.md) for hypotheses and conventions.
+The [C₄ certificate](verification/c4/certified-computation.json) includes 33 edge totals and 120 interior decompositions. The catalog counts all 153 cells. The [multiplicity tables](verification/c4/cartan-multiplicities.json) give 6,561 trivial summands and 417 and 162 copies of L(ω₂) and L(ω₄), respectively. These account for the full dimension 24,624 under the [stated comparisons](verification/c4/README.md#computation-and-hypotheses). The [rank file](verification/c4/differential-ranks.json) records both adjacent ranks for 354 BGG weight complexes. See [the last 25 entries](verification/c4/midpoints.md) for the completeness argument.

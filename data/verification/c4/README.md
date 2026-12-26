@@ -1,15 +1,14 @@
 # C₄ principal block
 
-**128 of 153 cell totals are exact.** This includes the Hodge edges, columns 1–4, positions (10,5) and (11,5), and their Lefschetz reflections. Under the [graded Cartan comparison](cartan.md) we also determine the following multiplicities in every cell.
+**All 153 cell totals are exact under the stated comparisons.** The center has dimension **24,624** and its invariant subspace has dimension **6,561**. The 42 cells with nontrivial action are marked on the [Type C page](https://you-qi2121.github.io/small-quantum-group-center/type-c.html#c4-principal).
 
-| Representation of Sp₈ | Dimension | Copies in the 128 exact cells | Copies across all 153 cells |
+| Representation of Sp₈ | Dimension | Multiplicity | Contribution |
 |---|---:|---:|---:|
-| [Trivial](cartan.md) | 1 | 6,295 | 6,561 |
-| [L(ω₂)](omega2.md) | 27 | 417 | 417 |
-| [L(ω₄)](omega4.md) | 42 | 162 | 162 |
-| [Adjoint](adjoint.md) | 36 | 0 | 0 |
+| [Trivial](cartan.md) | 1 | 6,561 | 6,561 |
+| [L(ω₂)](omega2.md) | 27 | 417 | 11,259 |
+| [L(ω₄)](omega4.md) | 42 | 162 | 6,804 |
 
-The exact totals sum to **24,358**. The 25 remaining cells contain 266 trivial summands in total. The [multiplicity tables](cartan-multiplicities.json) give a lower bound of **6,561 + 417 × 27 + 162 × 42 = 24,624** on the full dimension. Any additional summands in those cells would have other highest weights.
+The [multiplicity tables](cartan-multiplicities.json) determine each of these three summands in every position. To prove completeness we exclude all other possible summands. The [adjoint](adjoint.md), [L(ω₁+ω₃)](c4_315.md) and [L(2ω₂)](c4_308.md) vanish in all degrees. The [diagonal and Weyl sign arguments](sign.md) and [remaining BGG checks](midpoints.md) close the last 25 entries, which contribute 266 trivial summands.
 
 The 27-dimensional little adjoint is the primitive exterior square of the defining representation of Sp₈. The 42-dimensional representation is the primitive fourth exterior power of that defining representation. In simple-root coordinates the two highest weights are (1,2,2,1) and (1,2,3,2). We use αᵢ = eᵢ − eᵢ₊₁ for i < 4 and α₄ = 2e₄.
 
@@ -36,7 +35,7 @@ Each entry below lists the multiplicities of the trivial representation, L(ω₂
 | 15 | 15, 0, 0 | 32, 0, 0 | 54, 1, 0 | 81 |
 | 16 | 4, 0, 0 | 9, 0, 0 | 16, 0, 0 | 16 |
 
-Here are columns 4 and 5 through the Lefschetz midpoint wherever the total is known.
+Here are columns 4 and 5 through the Lefschetz midpoint.
 
 | Cell | Trivial | L(ω₂) | L(ω₄) | Dimension |
 |---|---:|---:|---:|---:|
@@ -49,6 +48,11 @@ Here are columns 4 and 5 through the Lefschetz midpoint wherever the total is kn
 | (10,4) | 83 | 3 | 0 | 164 |
 | (11,4) | 112 | 8 | 4 | 496 |
 | (12,4) | 140 | 19 | 19 | 1,451 |
+| (5,5) | 1 | 0 | 0 | 1 |
+| (6,5) | 4 | 0 | 0 | 4 |
+| (7,5) | 10 | 0 | 0 | 10 |
+| (8,5) | 20 | 0 | 0 | 20 |
+| (9,5) | 35 | 0 | 0 | 35 |
 | (10,5) | 56 | 0 | 0 | 56 |
 | (11,5) | 83 | 3 | 1 | 206 |
 
@@ -67,7 +71,7 @@ At (11,4) the invariant multiplicity is 112 in both types. B₄ has twelve vecto
 
 ## Reproduce the results
 
-Use Python 3.10 or later with assertions enabled from the repository root. The C₄ calculation uses the standard library.
+Run from the repository root with Python 3.10 or later and assertions enabled. The standard library suffices for the rational calculation. The [accelerated replay](midpoints.md) uses the .NET SDK (8 or later) or the Windows .NET Framework compiler.
 
 ```sh
 # Check the coefficient action and the direct BGG ranks in one cell.
@@ -75,25 +79,31 @@ python tools/c4_coefficients.py
 python tools/c4_bgg.py 11 5
 # Prove adjoint vanishing in all degrees.
 python tools/c4_adjoint.py
+# Check the two all-degree wall calculations and the degree-15 sign test.
+python tools/c4_315.py
+python tools/c4_308.py
+python tools/c4_sign.py
+# Check a midpoint with every remaining candidate.
+python tools/c4_bgg.py 9 7
 # Compute the three individual Cartan multiplicities at (11,5).
 python tools/c4_cartan.py 11 5
 python tools/c4_omega2.py 11 5
 python tools/c4_omega4.py 11 5
-# Recompute the bounds on generators, all tables and 294 BGG weight complexes.
+# Recompute the bounds on generators, all tables and 354 BGG weight complexes.
 python tools/verify_c4.py
 ```
 
-The [BGG rank file](differential-ranks.json) records the adjacent dimensions and ranks and the resulting multiplicity, indexed by position and highest weight. Two candidates at (11,4) and (12,4) have the same dimension 594 and distinct weights. Scope `full` includes all weights with a nonzero middle term. Scope `nontrivial` includes every such nontrivial weight. This applies in column 3, rows 5–10, and at (11,4), (12,4) and (11,5). Scope `residual` applies at (4,4) through (10,4) and at (10,5). It checks every candidate outside the four representations treated by the Cartan and adjoint calculations. The [direct replay](../../../tools/c4_bgg.py) constructs both integral matrices, checks that their composition vanishes and computes ranks over the rationals. It is independent of the graded comparison.
+The [BGG rank file](differential-ranks.json) records the adjacent dimensions and ranks and the resulting multiplicity, indexed by position and highest weight. Two candidates at (11,4) and (12,4) have the same dimension 594 and distinct weights. Scope `full` includes all weights with a nonzero middle term. Scope `nontrivial` includes every such nontrivial weight. This applies in column 3, rows 5–10, and at (11,4), (12,4) and (11,5). Scope `residual` applies at (4,4) through (10,4) and at (10,5). It checks every candidate outside the four representations treated by the Cartan and adjoint calculations. The [direct replay](../../../tools/c4_bgg.py) checks integral composition and rational ranks for these first 294 weight complexes. For the final 60 complexes the scopes `midpoint` and `sign` and the rank bounds are explained in [the last four BGG calculations](midpoints.md). The construction of the differentials is independent of the graded comparison.
 
-For the 92 residual complexes added in columns 4 and 5, including the remaining weights at (11,5), a separate calculation modulo 65,521 attains the outgoing rank upper bound given by negative Hochschild vanishing. A nonzero minor modulo that prime is nonzero in characteristic zero. This proves zero multiplicity in each of these complexes. The repository replay computes the ranks directly over the rationals.
+For 92 residual complexes checked in columns 4 and 5, including the remaining weights at (11,5), a separate calculation modulo 65,521 attains the outgoing rank upper bound given by negative Hochschild vanishing. A nonzero minor modulo that prime is nonzero in characteristic zero. This proves zero multiplicity in each of these complexes. The repository replay computes the ranks directly over the rationals.
 
 The [full verifier](../../../tools/verify_c4.py) evaluates all 81 invariant cells up to reflection. For each fundamental representation it verifies a generation bound and calculates through total degree eleven, including vanishing throughout degree eleven. The bounds then force vanishing in all higher degrees. See the [second fundamental](omega2.md) and [fourth fundamental](omega4.md) calculations for the wall equations, lifting arguments and degree checks. Every overlap with the BGG calculation is tested.
 
-The [certificate](certified-computation.json) retains the independent character bounds in `bgg_chain_bounds`. The field `propagated_multiplicity_bounds` includes the direct ranks and the Cartan tables. A missing weight in an unscreened cell is unknown. The field `exact_interior_cells` lists the 95 complete interior decompositions. The [catalog](../../centers.json) uses null for a missing total and counts only exact cells in the representation list. Its invariant dimension covers the full table.
+The [certificate](certified-computation.json) retains the independent character bounds in `bgg_chain_bounds`. The field `propagated_multiplicity_bounds` includes the direct ranks and the Cartan tables. The field `exact_interior_cells` lists all 120 interior decompositions. The [catalog](../../centers.json) counts every cell. The lower bounds retained for compatibility are now attained.
 
 ## Computation and hypotheses
 
-Use X = Sp₈/B, Y = T*X and N = dim X = 16. Row r and column c mean i = r − c, j = r + c and dilation weight −2r. The calculation uses the principal-block comparison of [Bezrukavnikov–Lachowska](https://arxiv.org/abs/math/0609819) and the BGG description and equivariant symplectic Lefschetz action in [Hemelsoet–Voorhaar](https://arxiv.org/abs/2104.05113), Theorems 2.5–2.6 and Corollary 2.18. For the quantum interpretation assume odd root order ℓ > 8 and the standard localization and Hochschild comparison hypotheses.
+Use X = Sp₈/B, Y = T*X and N = dim X = 16. Row r and column c mean i = r − c, j = r + c and dilation weight −2r. The calculation uses the principal-block comparison of [Bezrukavnikov–Lachowska](https://arxiv.org/abs/math/0609819) and the BGG description and equivariant symplectic Lefschetz action in [Hemelsoet–Voorhaar](https://arxiv.org/abs/2104.05113), Theorems 2.5–2.6 and Corollary 2.18. The graded calculation uses the [principal comparison](cartan.md) and, for the line r − c = 1, the [minimal parabolic comparison](sign.md). For the quantum interpretation assume odd root order ℓ > 8 and the standard localization and Hochschild comparison hypotheses.
 
 At c = 0 the Hodge entries are the coefficients of the Weyl length polynomial with exponents 1,3,5,7. Their representations are trivial. Reflection sends (r,c) to (16−c,16−r), giving the other edge. The two edges meet once.
 
@@ -117,6 +127,6 @@ For the selected weights the exact cohomology multiplicity is dᵢ minus both ad
 
 The [symplectic basis](../../../tools/c4_coefficients.py) uses $E_{ij}-E_{4+j,4+i}$, $E_{i,4+j}+E_{j,4+i}$ and $E_{i,4+i}$ for positive roots, and the transposes for negative roots. The [coefficient action](../../../tools/orthogonal_coefficients.py) uses the dual action on symmetric coordinates and includes the vertical correction when a horizontal factor brackets into the Borel. The character formula above describes the weights of this action.
 
-The [BGG construction](../../../tools/rank_four_bgg.py) uses signed Bruhat covers and exact right division in a PBW basis. For the larger complexes the [C₄ filtration](../../../tools/c4_filtered.py) uses the coefficient of the cominuscule root α₄. The grade is the triple consisting of its negative coefficient in the weight, the number of horizontal factors containing α₄ and the number of symmetric factors containing α₄. The [shared elimination algorithm](../b4/higher-bgg.md) checks the filtration entry by entry and retains the off-diagonal equations in the rank calculation. The incoming ranks must also agree with the independent negative-degree computation.
+The [BGG construction](../../../tools/rank_four_bgg.py) uses signed Bruhat covers and exact right division in a PBW basis. For the larger rational complexes the [C₄ filtration](../../../tools/c4_filtered.py) uses the coefficient of the cominuscule root α₄. The grade is the triple consisting of its negative coefficient in the weight, the number of horizontal factors containing α₄ and the number of symmetric factors containing α₄. The [shared elimination algorithm](../b4/higher-bgg.md) checks the filtration entry by entry and retains the off-diagonal equations in the rank calculation. The incoming ranks must also agree with the independent negative-degree computation.
 
 At fixed i, multiplicities increase weakly toward j = 16. The verifier checks this for each Cartan table and checks the independent lower and upper bounds from the BGG calculation before including the exact multiplicities. A full total requires exhaustive screening of the other possible weights.

@@ -191,9 +191,8 @@ def card(r, heading="h2"):
                           repo_link('data/verification/b4/incoming-ranks.json', 'All interior incoming ranks'),
                           repo_link('tools/verify_b4.py', 'Python verifier')])
         elif r['lie_type'] == 'C4':
-            extent = (f'<p class="muted">The representation list covers the {fmt(r["known_dimension_subtotal"])} '
-                      'dimensions in cells with exact totals. A question mark leaves the total open. '
-                      'Superscripts link to the known summands.</p>'
+            extent = ('<p class="muted">The representation list covers all 153 cells. '
+                      'Superscripts link to their decompositions.</p>'
                       '<h3>Multiplicity tables</h3><p class="muted">Under the graded Cartan comparison, '
                       'these three tables give the exact numbers of copies in every cell. '
                       'An entry of zero excludes only the indicated representation.</p>')
@@ -210,6 +209,10 @@ def card(r, heading="h2"):
                           repo_link('data/verification/c4/cartan-multiplicities.json', 'Multiplicity tables'),
                           repo_link('data/verification/c4/cartan.md', 'Graded comparison'),
                           repo_link('data/verification/c4/adjoint.md', 'Adjoint vanishing'),
+                          repo_link('data/verification/c4/midpoints.md', 'Final 25 entries'),
+                          repo_link('data/verification/c4/sign.md', 'Diagonal and Weyl sign'),
+                          repo_link('data/verification/c4/c4_315.md', 'Dimension 315'),
+                          repo_link('data/verification/c4/c4_308.md', 'Dimension 308'),
                           repo_link('tools/c4_bgg.py', 'BGG calculator'),
                           repo_link('tools/verify_c4.py', 'Python verifier')])
         else:
@@ -372,9 +375,9 @@ def family_body(file,rows):
         entries = [v for row in c4['table'] for v in row]
         body += (f'<p class="family-note"><a href="#c4-principal">C₄ principal block</a> · '
                  f'{sum(v is not None for v in entries)} of {len(entries)} cell totals are exact. '
-                 'Columns 1–4 are complete. The graded Cartan calculation gives 6,561 trivial summands, '
+                 'Under the graded comparison the center contains 6,561 trivial summands, '
                  '417 copies of the 27-dimensional representation and 162 of the 42-dimensional representation. '
-                 f'The full center has dimension at least {fmt(c4["dimension_lower_bound"])}.</p>')
+                 f'The full center has dimension {fmt(c4["dimension"])}.</p>')
     if len(rows)>1:
         body += filters(rows)
     for block,items in groups:
@@ -391,7 +394,7 @@ def family_body(file,rows):
 
 family_leads = {
     'type-b.html': 'Published decompositions for B₂ and B₃, and partial results for B₄.',
-    'type-c.html': 'The C₃ principal and seven singular blocks, with partial results for the C₄ principal block.',
+    'type-c.html': 'The C₃ principal and seven singular blocks, with the complete C₄ principal block.',
     'type-d.html': 'Bigraded dimensions and G-modules for the D₄ principal block and all 15 nonempty standard parabolic subsets.',
     'exceptional.html': 'Partial results for F₄ and published decompositions for G₂.',
 }

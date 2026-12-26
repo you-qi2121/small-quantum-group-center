@@ -13,7 +13,7 @@ from functools import lru_cache
 from itertools import permutations, product
 from math import comb, prod
 
-from c4_bgg import ADJOINT, POSITIONS as SAMPLES
+from c4_bgg import ADJOINT, V308, V315, SIGN_EXCLUSIONS, POSITIONS as SAMPLES
 
 N = 16
 ZERO = (0, 0, 0, 0)
@@ -235,15 +235,24 @@ def cartan_tables():
     assert [x['multiplicity'] for x in data] == [6561, 417, 162]
     assert data == json.loads(RECEIPT.with_name('cartan-multiplicities.json').read_text(encoding='utf-8'))
     import c4_adjoint
+    import c4_308
+    import c4_315
+    import c4_sign
     c4_adjoint.main()
+    c4_315.main()
+    c4_308.main()
+    c4_sign.main()
     tables = {tuple(x['weight']): x['table'] for x in data}
-    tables[ADJOINT] = [[0]*(r+1) for r in range(N+1)]
+    for weight in (ADJOINT, V308, V315):
+        tables[weight] = [[0]*(r+1) for r in range(N+1)]
     return tables
 
 
 def compute(saved, cartan):
     assert len(set(ROOTS)) == N and dimension(LITTLE) == 27 and dimension(FOURTH) == 42
-    assert set(cartan) == {ZERO, LITTLE, FOURTH, ADJOINT}
+    assert set(cartan) == {ZERO, LITTLE, FOURTH, ADJOINT, V308, V315}
+    assert (dimension(V308), dimension(V315)) == (308, 315)
+    assert sorted(map(dimension, SIGN_EXCLUSIONS)) == [330, 594, 594]
     assert dimension(ADJOINT) == 36
     dist = hodge()
     evidence = chain_evidence()
@@ -263,7 +272,11 @@ def compute(saved, cartan):
     for i in range(N+1):
         middle = (N-i)//2
         known = [b for b in range(middle+1) if (i+b, b) in sampled]
-        weights = sorted({w for r, c, w in bounds if r-c == i} | set(cartan))
+        # Every positive sheaf degree has an exhaustive midpoint.
+        # For i=0 use the main diagonal theorem directly (sign.md).
+        assert i == 0 or middle in known
+        weights = sorted({w for r, c, w in bounds if r-c == i} | set(cartan)
+                         | (SIGN_EXCLUSIONS if i == 1 else set()))
         for c in range(middle+1):
             r = i+c
             intervals = {}
@@ -277,6 +290,15 @@ def compute(saved, cartan):
                     m = cartan[w][r][c]
                     assert lo <= m and (hi is None or m <= hi), (r, c, w, lo, m, hi)
                     lo = hi = m
+                if i == 0:
+                    multiplicity = int(w == ZERO)
+                    assert lo <= multiplicity and (hi is None or multiplicity <= hi)
+                    lo = hi = multiplicity
+                if i == 1 and w in SIGN_EXCLUSIONS:
+                    # Minimal parabolics force Weyl sign. The longest
+                    # element and the two wall orders exclude these weights.
+                    assert lo == 0
+                    lo = hi = 0
                 intervals[w] = (lo, hi)
             for a, b in sorted({(r, c), reflected(r, c)}):
                 for w, (lo, hi) in intervals.items():
@@ -287,23 +309,24 @@ def compute(saved, cartan):
                         inv += lo
                     else:
                         nontriv += lo*dimension(w)
-                # Only the screened cells exclude every additional highest weight.
-                if c in known:
-                    assert all(lo == hi for lo, hi in intervals.values())
-                    parts = []
-                    for w, (lo, hi) in intervals.items():
-                        if lo:
-                            totals[w] += lo
-                            parts.append(dict(weight=list(w), dimension=dimension(w), multiplicity=lo))
-                    value = sum(t['dimension']*t['multiplicity'] for t in parts)
-                    table[a][b] = value
-                    if b > 0 and a < N:
-                        interior.append(dict(row=a, column=b, dimension=value, constituents=parts))
+                # The three full tables fix every surviving summand.
+                # Injectivity into the midpoint excludes every absent weight.
+                assert all(lo == hi for lo, hi in intervals.values())
+                parts = []
+                for w, (lo, hi) in intervals.items():
+                    if lo:
+                        totals[w] += lo
+                        parts.append(dict(weight=list(w), dimension=dimension(w), multiplicity=lo))
+                value = sum(t['dimension']*t['multiplicity'] for t in parts)
+                table[a][b] = value
+                if b > 0 and a < N:
+                    interior.append(dict(row=a, column=b, dimension=value, constituents=parts))
     known_values = [v for row in table for v in row if v is not None]
     assert sum(known_values) == sum(dimension(w)*m for w, m in totals.items())
     assert sum(dist)*2-1 == 767
-    assert len(known_values) == 128 and sum(known_values) == 24358
-    assert len(SAMPLES) == 50 and len(sampled) == 50+N+1
+    assert len(known_values) == 153 and sum(known_values) == 24624
+    assert len(SAMPLES) == 54 and len(sampled) == 54+N+1
+    assert [table[8][8], table[8][7], table[9][7], table[9][6], table[10][6]] == [1, 4, 10, 20, 35]
     assert table[10][4] == 164 and table[11][5] == 206
     assert all(row[c] is not None for row in table for c in range(min(5, len(row))))
     assert table[11][4] == 496 and table[12][4] == 1451
@@ -314,6 +337,7 @@ def compute(saved, cartan):
         mults[tuple(e['weight'])] += e['multiplicity_lower_bound']
     assert +mults == Counter({ZERO: 6561, LITTLE: 417, FOURTH: 162})
     assert inv == 6561 and nontriv == 18063
+    assert totals == +mults and sum(known_values) == inv+nontriv
 
     def order(e):
         return (e['row'], e['column'], e.get('weight', []))
@@ -337,15 +361,15 @@ RECEIPT = ROOT / 'data/verification/c4/certified-computation.json'
 
 
 def record(e):
-    """Build the partial catalog entry. Only full cell totals enter the representation list."""
+    """Build the complete catalog entry from the verified cells."""
     labels = {ZERO: r'\mathbb{C}',
               LITTLE: r'L\left(\alpha_{1}+2\alpha_{2}+2\alpha_{3}+\alpha_{4}\right)',
               FOURTH: r'L\left(\alpha_{1}+2\alpha_{2}+3\alpha_{3}+2\alpha_{4}\right)'}
     return {
         'id': 'c4-principal', 'lie_type': 'C4', 'm': None, 'block': 'Principal',
-        'parabolic_subset': [], 'dimension': None, 'invariant_dimension': 6561,
-        'g_action': 'Nontrivial', 'status': 'Partial computation',
-        'source': 'Hodge edges, exact BGG ranks and Cartan multiplicities',
+        'parabolic_subset': [], 'dimension': e['known_dimension_subtotal'], 'invariant_dimension': 6561,
+        'g_action': 'Nontrivial', 'status': 'Completed computation',
+        'source': 'BGG ranks, Cartan multiplicities and the diagonal theorem',
         'source_url': 'https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c4/README.md',
         'table': e['table'],
         'representations': [
@@ -359,13 +383,13 @@ def record(e):
         'nontrivial_dimension_lower_bound': e['nontrivial_dimension_lower_bound'],
         'dimension_lower_bound': e['dimension_lower_bound'],
         'local_verification': (
-            '128 of 153 cell totals are exact, including columns 1–4. '
-            'The Cartan calculation gives all 6,561 invariant dimensions, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. '
-            'The adjoint multiplicity is zero in every cell. Other highest weights remain open in 25 cells.'),
+            'All 153 cell totals are exact. The principal block contains 6,561 trivial summands, '
+            '417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. '
+            'The adjoint does not occur. The last 25 cells contribute 266 invariant dimensions.'),
         'assumptions': (
             'The fourth simple root is long. '
             'The quantum interpretation assumes odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. '
-            'The multiplicity tables use the graded comparison with the normalized isospectral fiber described in the calculation. '
+            'The calculation uses the graded comparison with the normalized isospectral fiber, including the parabolic trace for minimal parabolics. '
             'The BGG checks use negative Hochschild vanishing and equivariant symplectic Lefschetz.'),
     }
 
@@ -375,13 +399,13 @@ def verify():
         raise RuntimeError('Run the verifier without -O so all checks are enabled.')
     import c4_bgg
     saved = c4_bgg.load()
-    assert sum(len(c['weights']) for c in saved) == 294
+    assert sum(len(c['weights']) for c in saved) == 354
     e = compute(saved, cartan_tables())
     assert json.loads(RECEIPT.read_text(encoding='utf-8')) == e, 'C4 certificate mismatch'
     records = json.loads((ROOT / 'data/centers.json').read_text(encoding='utf-8'))['records']
     assert [r for r in records if r['id'] == 'c4-principal'] == [record(e)], 'C4 catalog mismatch'
     c4_bgg.verify(saved)
-    print('C4 verified. 128 exact totals, 294 BGG weight complexes, dimension at least 24624.')
+    print('C4 verified. 153 exact totals, 354 BGG weight complexes, dimension 24624.')
 
 
 if __name__ == '__main__':

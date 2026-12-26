@@ -5934,5 +5934,1173 @@
         "multiplicity": 0
       }
     ]
+  },
+  {
+    "row": 10,
+    "column": 6,
+    "scope": "midpoint",
+    "weights": [
+      {
+        "weight": [
+          2,
+          4,
+          5,
+          3
+        ],
+        "dimension": 792,
+        "chain_dimensions": [
+          191,
+          2450,
+          15228
+        ],
+        "ranks": [
+          187,
+          2263
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "dimension": 825,
+        "chain_dimensions": [
+          67,
+          1002,
+          6781
+        ],
+        "ranks": [
+          65,
+          937
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          27,
+          464,
+          2813
+        ],
+        "ranks": [
+          27,
+          437
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          4,
+          4,
+          2
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          412,
+          4229,
+          25789
+        ],
+        "ranks": [
+          387,
+          3842
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          4,
+          5,
+          3
+        ],
+        "dimension": 1155,
+        "chain_dimensions": [
+          47,
+          973,
+          7927
+        ],
+        "ranks": [
+          47,
+          926
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          6,
+          3
+        ],
+        "dimension": 4096,
+        "chain_dimensions": [
+          0,
+          89,
+          1642
+        ],
+        "ranks": [
+          0,
+          89
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "dimension": 6237,
+        "chain_dimensions": [
+          0,
+          10,
+          329
+        ],
+        "ranks": [
+          0,
+          10
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          6,
+          3
+        ],
+        "dimension": 2184,
+        "chain_dimensions": [
+          0,
+          15,
+          308
+        ],
+        "ranks": [
+          0,
+          15
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          7,
+          4
+        ],
+        "dimension": 7020,
+        "chain_dimensions": [
+          0,
+          1,
+          73
+        ],
+        "ranks": [
+          0,
+          1
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          4,
+          4,
+          2
+        ],
+        "dimension": 330,
+        "chain_dimensions": [
+          89,
+          919,
+          6630
+        ],
+        "ranks": [
+          87,
+          832
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          5,
+          6,
+          3
+        ],
+        "dimension": 3696,
+        "chain_dimensions": [
+          0,
+          10,
+          427
+        ],
+        "ranks": [
+          0,
+          10
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "dimension": 4914,
+        "chain_dimensions": [
+          0,
+          2,
+          143
+        ],
+        "ranks": [
+          0,
+          2
+        ],
+        "multiplicity": 0
+      }
+    ]
+  },
+  {
+    "row": 9,
+    "column": 6,
+    "scope": "midpoint",
+    "weights": [
+      {
+        "weight": [
+          2,
+          4,
+          5,
+          3
+        ],
+        "dimension": 792,
+        "chain_dimensions": [
+          568,
+          6555,
+          39108
+        ],
+        "ranks": [
+          516,
+          6039
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "dimension": 825,
+        "chain_dimensions": [
+          225,
+          2791,
+          18320
+        ],
+        "ranks": [
+          214,
+          2577
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          38,
+          1008,
+          7230
+        ],
+        "ranks": [
+          37,
+          971
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          4,
+          4,
+          2
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          2233,
+          15657,
+          78154
+        ],
+        "ranks": [
+          1966,
+          13691
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          4,
+          5,
+          3
+        ],
+        "dimension": 1155,
+        "chain_dimensions": [
+          191,
+          2917,
+          21501
+        ],
+        "ranks": [
+          181,
+          2736
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          6,
+          3
+        ],
+        "dimension": 4096,
+        "chain_dimensions": [
+          16,
+          379,
+          4556
+        ],
+        "ranks": [
+          16,
+          363
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "dimension": 6237,
+        "chain_dimensions": [
+          0,
+          41,
+          839
+        ],
+        "ranks": [
+          0,
+          41
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          6,
+          3
+        ],
+        "dimension": 2184,
+        "chain_dimensions": [
+          1,
+          63,
+          1147
+        ],
+        "ranks": [
+          1,
+          62
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          7,
+          4
+        ],
+        "dimension": 7020,
+        "chain_dimensions": [
+          0,
+          2,
+          208
+        ],
+        "ranks": [
+          0,
+          2
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          4,
+          4,
+          2
+        ],
+        "dimension": 330,
+        "chain_dimensions": [
+          551,
+          4911,
+          26359
+        ],
+        "ranks": [
+          508,
+          4403
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          5,
+          6,
+          3
+        ],
+        "dimension": 3696,
+        "chain_dimensions": [
+          2,
+          97,
+          1417
+        ],
+        "ranks": [
+          2,
+          95
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "dimension": 4914,
+        "chain_dimensions": [
+          0,
+          16,
+          467
+        ],
+        "ranks": [
+          0,
+          16
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          5,
+          6,
+          6,
+          3
+        ],
+        "dimension": 4290,
+        "chain_dimensions": [
+          0,
+          4,
+          69
+        ],
+        "ranks": [
+          0,
+          4
+        ],
+        "multiplicity": 0
+      }
+    ]
+  },
+  {
+    "row": 9,
+    "column": 7,
+    "scope": "midpoint",
+    "weights": [
+      {
+        "weight": [
+          2,
+          4,
+          5,
+          3
+        ],
+        "dimension": 792,
+        "chain_dimensions": [
+          3389,
+          20144,
+          116005
+        ],
+        "ranks": [
+          2992,
+          17152
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "dimension": 825,
+        "chain_dimensions": [
+          1212,
+          9072,
+          57667
+        ],
+        "ranks": [
+          1045,
+          8027
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          4
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          211,
+          2109,
+          19183
+        ],
+        "ranks": [
+          199,
+          1910
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          4,
+          4,
+          2
+        ],
+        "dimension": 594,
+        "chain_dimensions": [
+          12660,
+          62694,
+          275823
+        ],
+        "ranks": [
+          10866,
+          51828
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          4,
+          5,
+          3
+        ],
+        "dimension": 1155,
+        "chain_dimensions": [
+          1360,
+          9879,
+          66675
+        ],
+        "ranks": [
+          1246,
+          8633
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          6,
+          3
+        ],
+        "dimension": 4096,
+        "chain_dimensions": [
+          216,
+          2030,
+          17055
+        ],
+        "ranks": [
+          193,
+          1837
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "dimension": 6237,
+        "chain_dimensions": [
+          6,
+          140,
+          2654
+        ],
+        "ranks": [
+          6,
+          134
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          6,
+          3
+        ],
+        "dimension": 2184,
+        "chain_dimensions": [
+          52,
+          600,
+          5344
+        ],
+        "ranks": [
+          47,
+          553
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          7,
+          4
+        ],
+        "dimension": 7020,
+        "chain_dimensions": [
+          0,
+          27,
+          863
+        ],
+        "ranks": [
+          0,
+          27
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          8,
+          4
+        ],
+        "dimension": 10010,
+        "chain_dimensions": [
+          0,
+          11,
+          322
+        ],
+        "ranks": [
+          0,
+          11
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          4,
+          4,
+          2
+        ],
+        "dimension": 330,
+        "chain_dimensions": [
+          3847,
+          22508,
+          112010
+        ],
+        "ranks": [
+          3407,
+          19101
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          5,
+          6,
+          3
+        ],
+        "dimension": 3696,
+        "chain_dimensions": [
+          42,
+          610,
+          6655
+        ],
+        "ranks": [
+          40,
+          570
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "dimension": 4914,
+        "chain_dimensions": [
+          13,
+          189,
+          2442
+        ],
+        "ranks": [
+          12,
+          177
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          7,
+          4
+        ],
+        "dimension": 14300,
+        "chain_dimensions": [
+          0,
+          7,
+          308
+        ],
+        "ranks": [
+          0,
+          7
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          8,
+          4
+        ],
+        "dimension": 16848,
+        "chain_dimensions": [
+          0,
+          2,
+          107
+        ],
+        "ranks": [
+          0,
+          2
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          5,
+          6,
+          6,
+          3
+        ],
+        "dimension": 4290,
+        "chain_dimensions": [
+          1,
+          38,
+          655
+        ],
+        "ranks": [
+          1,
+          37
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          6,
+          6,
+          6,
+          3
+        ],
+        "dimension": 1716,
+        "chain_dimensions": [
+          0,
+          2,
+          109
+        ],
+        "ranks": [
+          0,
+          2
+        ],
+        "multiplicity": 0
+      }
+    ]
+  },
+  {
+    "row": 8,
+    "column": 7,
+    "scope": "sign",
+    "weights": [
+      {
+        "weight": [
+          2,
+          4,
+          5,
+          3
+        ],
+        "dimension": 792,
+        "chain_dimensions": [
+          9021,
+          61557,
+          272011
+        ],
+        "ranks": [
+          9021,
+          52536
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          2,
+          4,
+          6,
+          3
+        ],
+        "dimension": 825,
+        "chain_dimensions": [
+          4487,
+          27798,
+          137363
+        ],
+        "ranks": [
+          4487,
+          23311
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          4,
+          5,
+          3
+        ],
+        "dimension": 1155,
+        "chain_dimensions": [
+          4179,
+          32742,
+          159675
+        ],
+        "ranks": [
+          4179,
+          28563
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          6,
+          3
+        ],
+        "dimension": 4096,
+        "chain_dimensions": [
+          1204,
+          8497,
+          48991
+        ],
+        "ranks": [
+          1204,
+          7293
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          5,
+          7,
+          4
+        ],
+        "dimension": 6237,
+        "chain_dimensions": [
+          66,
+          704,
+          6077
+        ],
+        "ranks": [
+          66,
+          638
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          6,
+          3
+        ],
+        "dimension": 2184,
+        "chain_dimensions": [
+          402,
+          3124,
+          19814
+        ],
+        "ranks": [
+          402,
+          2722
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          7,
+          4
+        ],
+        "dimension": 7020,
+        "chain_dimensions": [
+          23,
+          270,
+          2473
+        ],
+        "ranks": [
+          23,
+          247
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          8,
+          4
+        ],
+        "dimension": 10010,
+        "chain_dimensions": [
+          7,
+          66,
+          1013
+        ],
+        "ranks": [
+          7,
+          59
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          3,
+          6,
+          8,
+          5
+        ],
+        "dimension": 9009,
+        "chain_dimensions": [
+          0,
+          8,
+          177
+        ],
+        "ranks": [
+          0,
+          8
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          5,
+          6,
+          3
+        ],
+        "dimension": 3696,
+        "chain_dimensions": [
+          352,
+          3056,
+          20681
+        ],
+        "ranks": [
+          352,
+          2704
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "dimension": 4914,
+        "chain_dimensions": [
+          158,
+          1350,
+          9535
+        ],
+        "ranks": [
+          158,
+          1192
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          7,
+          4
+        ],
+        "dimension": 14300,
+        "chain_dimensions": [
+          4,
+          81,
+          994
+        ],
+        "ranks": [
+          4,
+          77
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          8,
+          4
+        ],
+        "dimension": 16848,
+        "chain_dimensions": [
+          1,
+          17,
+          366
+        ],
+        "ranks": [
+          1,
+          16
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          6,
+          8,
+          5
+        ],
+        "dimension": 13728,
+        "chain_dimensions": [
+          0,
+          1,
+          56
+        ],
+        "ranks": [
+          0,
+          1
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          4,
+          7,
+          8,
+          4
+        ],
+        "dimension": 29106,
+        "chain_dimensions": [
+          0,
+          2,
+          86
+        ],
+        "ranks": [
+          0,
+          2
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          5,
+          6,
+          6,
+          3
+        ],
+        "dimension": 4290,
+        "chain_dimensions": [
+          29,
+          343,
+          2977
+        ],
+        "ranks": [
+          29,
+          314
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          5,
+          6,
+          7,
+          4
+        ],
+        "dimension": 9009,
+        "chain_dimensions": [
+          0,
+          10,
+          239
+        ],
+        "ranks": [
+          0,
+          10
+        ],
+        "multiplicity": 0
+      },
+      {
+        "weight": [
+          6,
+          6,
+          6,
+          3
+        ],
+        "dimension": 1716,
+        "chain_dimensions": [
+          2,
+          45,
+          604
+        ],
+        "ranks": [
+          2,
+          43
+        ],
+        "multiplicity": 0
+      }
+    ]
   }
 ]

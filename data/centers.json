@@ -6663,11 +6663,11 @@
       "m": null,
       "block": "Principal",
       "parabolic_subset": [],
-      "dimension": null,
+      "dimension": 24624,
       "invariant_dimension": 6561,
       "g_action": "Nontrivial",
-      "status": "Partial computation",
-      "source": "Hodge edges, exact BGG ranks and Cartan multiplicities",
+      "status": "Completed computation",
+      "source": "BGG ranks, Cartan multiplicities and the diagonal theorem",
       "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/c4/README.md",
       "table": [
         [
@@ -6701,7 +6701,7 @@
           20,
           10,
           4,
-          null
+          1
         ],
         [
           39,
@@ -6709,8 +6709,8 @@
           35,
           20,
           10,
-          null,
-          null
+          4,
+          1
         ],
         [
           44,
@@ -6718,9 +6718,9 @@
           56,
           35,
           20,
-          null,
-          null,
-          null
+          10,
+          4,
+          1
         ],
         [
           46,
@@ -6728,10 +6728,10 @@
           163,
           56,
           35,
-          null,
-          null,
-          null,
-          null
+          20,
+          10,
+          4,
+          1
         ],
         [
           44,
@@ -6739,11 +6739,11 @@
           324,
           164,
           56,
-          null,
-          null,
-          null,
-          null,
-          null
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           39,
@@ -6752,11 +6752,11 @@
           328,
           164,
           56,
-          null,
-          null,
-          null,
-          null,
-          null
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           32,
@@ -6766,11 +6766,11 @@
           496,
           206,
           56,
-          null,
-          null,
-          null,
-          null,
-          null
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           24,
@@ -6861,7 +6861,7 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 6295,
+          "multiplicity": 6561,
           "dimension": 1
         },
         {
@@ -6875,12 +6875,6 @@
           "dimension": 42
         }
       ],
-      "known_dimension_subtotal": 24358,
-      "invariant_dimension_lower_bound": 6561,
-      "nontrivial_dimension_lower_bound": 18063,
-      "dimension_lower_bound": 24624,
-      "local_verification": "128 of 153 cell totals are exact, including columns 1–4. The Cartan calculation gives all 6,561 invariant dimensions, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. The adjoint multiplicity is zero in every cell. Other highest weights remain open in 25 cells.",
-      "assumptions": "The fourth simple root is long. The quantum interpretation assumes odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. The multiplicity tables use the graded comparison with the normalized isospectral fiber described in the calculation. The BGG checks use negative Hochschild vanishing and equivariant symplectic Lefschetz.",
       "nontrivial_cells": [
         {
           "row": 7,
@@ -8154,7 +8148,13 @@
             }
           ]
         }
-      ]
+      ],
+      "known_dimension_subtotal": 24624,
+      "invariant_dimension_lower_bound": 6561,
+      "nontrivial_dimension_lower_bound": 18063,
+      "dimension_lower_bound": 24624,
+      "local_verification": "All 153 cell totals are exact. The principal block contains 6,561 trivial summands, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. The adjoint does not occur. The last 25 cells contribute 266 invariant dimensions.",
+      "assumptions": "The fourth simple root is long. The quantum interpretation assumes odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. The calculation uses the graded comparison with the normalized isospectral fiber, including the parabolic trace for minimal parabolics. The BGG checks use negative Hochschild vanishing and equivariant symplectic Lefschetz."
     },
     {
       "id": "d4-principal",
