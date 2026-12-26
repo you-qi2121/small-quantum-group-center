@@ -183,7 +183,32 @@ def card(r, heading="h2"):
             subtotal = fmt(r['known_dimension_subtotal'])
             extent = f'<p class="muted">The exact cells have combined dimension {subtotal}. The representation list covers those cells. The bound above is for the entire invariant center.</p>'
         if r['lie_type'] == 'B4':
+            extent = ('<p>Every diagonal entry is a copy of ℂ, spanned by a power of the Poisson bivector '
+                      '(Lachowska–Qi II, Theorem 3.6). Superscripts link to the nontrivial decompositions.</p>'
+                      '<h3>Multiplicity tables</h3>'
+                      '<p class="muted">Each table gives the number of copies in every bidegree '
+                      'under the graded Cartan comparison.</p>')
+            modules = json.loads((ROOT/'data/verification/b4/cartan-multiplicities.json').read_text(encoding='utf-8'))
+            adjoint = [[0]*(i+1) for i in range(17)]
+            for cell in r['nontrivial_cells']:
+                for t in cell['constituents']:
+                    if t['weight']==[1,2,2,2]:
+                        adjoint[cell['row']][cell['column']]=t['multiplicity']
+            assert sum(map(sum,adjoint))==26
+            modules.append(dict(table=adjoint,multiplicity=26))
+            labels = ['Trivial representation', 'Vector representation · dimension 9', 'Adjoint representation · dimension 36']
+            for label, module in zip(labels, modules):
+                caption = f'{label} · {fmt(module["multiplicity"])} copies'
+                grid = table(dict(id='b4-multiplicities', lie_type='B4', block='Multiplicity', table=module['table']))
+                extent += (f'<details><summary>{caption} <span>＋</span></summary>'
+                           + grid.replace('Bigraded dimensions', caption) + '</details>')
             links.extend([repo_link('data/verification/b4/README.md', 'Calculation and sources'),
+                          repo_link('data/verification/b4/exterior.md', 'Exterior powers'),
+                          repo_link('data/verification/b4/adjoint.md', 'Adjoint and symmetric square'),
+                          repo_link('data/verification/b4/cartan.md', 'B₄ Cartan calculation'),
+                          repo_link('data/verification/b4/cartan-multiplicities.json', 'Multiplicity tables'),
+                          repo_link('data/verification/b4/additional-bgg.json', 'Additional differential ranks'),
+                          repo_link('tools/b4_extension.py', 'Additional verifier'),
                           repo_link('data/verification/b4/certified-computation.json', 'Combined computation and bounds'),
                           repo_link('data/verification/b4/differential-certificate.json', 'Differential rank certificates'),
                           repo_link('data/verification/b4/higher-bgg.md', 'Higher BGG calculations'),
@@ -363,13 +388,10 @@ def family_body(file,rows):
     if file == 'type-b.html':
         b4 = next(r for r in rows if r['id']=='b4-principal')
         entries = [v for row in b4['table'] for v in row]
-        completed = next((j-1 for j in range(1,len(b4['table']))
-                          if any(row[j] is None for row in b4['table'][j:])),len(b4['table'])-1)
         body += (f'<p class="family-note"><a href="#b4-principal">B₄ principal block</a> · '
-                 f'{sum(v is not None for v in entries)} of {len(entries)} entries are exact. Interior columns 1–{completed} are complete. '
-                 f'The center has dimension at least {fmt(b4["dimension_lower_bound"])}, '
-                 f'including at least {fmt(b4["invariant_dimension_lower_bound"])} invariant dimensions. '
-                 'A question mark denotes an unresolved total.</p>')
+                 f'All {len(entries)} entries are determined under the graded Cartan comparison. '
+                 f'The center has dimension {fmt(b4["dimension"])}, with {fmt(b4["invariant_dimension"])} trivial summands, '
+                 '625 copies of the vector representation and 26 copies of the adjoint representation.</p>')
     if file == 'type-c.html':
         c4 = next(r for r in rows if r['id']=='c4-principal')
         entries = [v for row in c4['table'] for v in row]

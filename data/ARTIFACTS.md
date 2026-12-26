@@ -48,7 +48,7 @@ independently of the publication workflow.
 
 ## B4 computation and differential certificates
 
-The B₄ principal block has 111 exact cells out of 153, including the first three interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions. See the [proof and scope](verification/b4/README.md), [low-degree certificates](verification/b4/differential-certificate.json), [higher BGG certificates](verification/b4/higher-bgg.json), [combined computation](verification/b4/certified-computation.json) and [verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py).
+All 153 entries of the B₄ principal block are determined under the graded Cartan comparison. Its dimension is 13,122, with 6,561 trivial summands, 625 copies of the 9-dimensional vector representation and 26 copies of the 36-dimensional adjoint. See the [two Cartan multiplicity tables](verification/b4/cartan.md). See also the [proof and scope](verification/b4/README.md), [low-degree certificates](verification/b4/differential-certificate.json), [higher BGG certificates](verification/b4/higher-bgg.json), [combined computation](verification/b4/certified-computation.json) and [verifier](https://github.com/you-qi2121/small-quantum-group-center/blob/main/tools/verify_b4.py).
 
 ## D₄ singular blocks
 

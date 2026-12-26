@@ -1,13 +1,47 @@
 # B4 principal block: computations and certificates
 
-The B₄ principal block has 111 exact cells out of 153, including the first three interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions.
-The 111 exact cells have combined dimension 12,189. The remaining 42 totals are unknown.
+All 153 entries of the B₄ principal block are determined under the graded Cartan comparison. Its dimension is 13,122, with 6,561 trivial summands, 625 copies of the 9-dimensional vector representation and 26 copies of the 36-dimensional adjoint. See the [two Cartan multiplicity tables](cartan.md).
+The [diagonal theorem and midpoint checks](cartan.md#diagonal-and-midpoint-calculations)
+determine the final 25 totals. For sheaf degrees 0 through 4 they are
+respectively 1, 4, 10, 20 and 35, all trivial as group representations.
+The [adjoint calculation](adjoint.md) bounds the number of copies by 26
+and excludes the traceless symmetric square. The [exterior powers](exterior.md)
+of dimensions 84 and 126 vanish. The last two midpoint checks therefore
+need only 19 and 25 further weights respectively.
+
+## Columns four and five
+
+The [additional BGG ranks](additional-bgg.json) and [Cartan calculation](cartan.md)
+determine the following nine positions and eight distinct reflections.
+Here V is the 9-dimensional vector representation. Every other nontrivial
+candidate vanishes at these positions.
+
+| Position | Reflection | Trivial | V | Dimension |
+|---|---|---:|---:|---:|
+| (4,4) | (12,12) | 1 | 0 | 1 |
+| (5,4) | (12,11) | 4 | 0 | 4 |
+| (6,4) | (12,10) | 10 | 0 | 10 |
+| (7,4) | (12,9) | 20 | 0 | 20 |
+| (8,4) | (12,8) | 35 | 0 | 35 |
+| (9,4) | (12,7) | 56 | 0 | 56 |
+| (10,4) | (12,6) | 83 | 2 | 101 |
+| (10,5) | (11,6) | 56 | 0 | 56 |
+| (11,5) | midpoint | 83 | 2 | 101 |
+
+The total is 6,561 + 625 × 9 + 26 × 36 = 13,122. The [Type B page](https://you-qi2121.github.io/small-quantum-group-center/type-b.html#b4-principal)
+gives the full table and all three multiplicity tables.
+
+Run `python tools/b4_extension.py` to recompute both tables and the new ranks.
+For a directly tested position, a coordinate pair after the script name replays its BGG
+matrices. The full B₄ verifier also checks every earlier calculation.
+Publication requires both the new and earlier replays to pass.
+
+## Earlier computations
 
 The [higher BGG computation](higher-bgg.md) adds 68 full entries to the
 [low-degree computation](differential-certification.md), including reflections.
 See the [combined results](certified-computation.json) and [rational ranks](higher-bgg.json).
-The catalog lists representations in the exact cells. The propagated bounds
-also include evidence in unresolved cells.
+The catalog lists representations in the exact cells. The propagated multiplicities account for all 153 entries.
 
 ## Initial batch (preserved evidence)
 

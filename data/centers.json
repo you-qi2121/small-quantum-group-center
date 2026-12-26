@@ -5332,11 +5332,11 @@
       "m": null,
       "block": "Principal",
       "parabolic_subset": [],
-      "dimension": null,
-      "invariant_dimension": null,
+      "dimension": 13122,
+      "invariant_dimension": 6561,
       "g_action": "Nontrivial",
-      "status": "Partial computation",
-      "source": "Hodge\u2013Lefschetz, BGG chain bounds and certified differential ranks",
+      "status": "Completed computation",
+      "source": "Hodge\u2013Lefschetz, BGG ranks and graded Cartan comparison",
       "source_url": "https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/b4/README.md",
       "table": [
         [
@@ -5362,70 +5362,70 @@
           20,
           10,
           4,
-          null
+          1
         ],
         [
           32,
           34,
           20,
           10,
-          null,
-          null
+          4,
+          1
         ],
         [
           39,
           52,
           35,
           20,
-          null,
-          null,
-          null
+          10,
+          4,
+          1
         ],
         [
           44,
           82,
           56,
           35,
-          null,
-          null,
-          null,
-          null
+          20,
+          10,
+          4,
+          1
         ],
         [
           46,
           128,
           91,
           56,
-          null,
-          null,
-          null,
-          null,
-          null
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           44,
           184,
           180,
           101,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          56,
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           39,
           212,
           326,
           220,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          101,
+          56,
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           32,
@@ -5433,13 +5433,13 @@
           532,
           416,
           220,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          101,
+          56,
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           24,
@@ -5448,13 +5448,13 @@
           692,
           446,
           220,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          101,
+          56,
+          35,
+          20,
+          10,
+          4,
+          1
         ],
         [
           16,
@@ -5530,12 +5530,12 @@
       "representations": [
         {
           "highest_weight_latex": "\\mathbb{C}",
-          "multiplicity": 5682,
+          "multiplicity": 6561,
           "dimension": 1
         },
         {
           "highest_weight_latex": "L\\left(\\alpha_{1}+\\alpha_{2}+\\alpha_{3}+\\alpha_{4}\\right)",
-          "multiplicity": 619,
+          "multiplicity": 625,
           "dimension": 9
         },
         {
@@ -5780,6 +5780,32 @@
           ]
         },
         {
+          "row": 10,
+          "column": 4,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "dimension": 1,
+              "multiplicity": 83
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "dimension": 9,
+              "multiplicity": 2
+            }
+          ]
+        },
+        {
           "row": 11,
           "column": 1,
           "constituents": [
@@ -5890,6 +5916,32 @@
               ],
               "multiplicity": 12,
               "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 11,
+          "column": 5,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "dimension": 1,
+              "multiplicity": 83
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "dimension": 9,
+              "multiplicity": 2
             }
           ]
         },
@@ -6040,6 +6092,32 @@
               ],
               "multiplicity": 12,
               "dimension": 9
+            }
+          ]
+        },
+        {
+          "row": 12,
+          "column": 6,
+          "constituents": [
+            {
+              "weight": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "dimension": 1,
+              "multiplicity": 83
+            },
+            {
+              "weight": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "dimension": 9,
+              "multiplicity": 2
             }
           ]
         },
@@ -6650,12 +6728,12 @@
           ]
         }
       ],
-      "known_dimension_subtotal": 12189,
+      "known_dimension_subtotal": 13122,
       "invariant_dimension_lower_bound": 6561,
       "nontrivial_dimension_lower_bound": 6561,
       "dimension_lower_bound": 13122,
-      "local_verification": "111 exact cells. The first three interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial summands in column three first occur at (9,3), with two copies of the vector representation. The larger calculations use the successive B\u2083 and B\u2082 Levi subgroups, integral composition checks and rational elimination. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
-      "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used."
+      "local_verification": "153 exact cells. All entries are determined under the stated comparisons. The Cartan calculation gives all trivial and vector multiplicities. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial summands in column three first occur at (9,3), with two copies of the vector representation. The larger calculations use the successive B\u2083 and B\u2082 Levi subgroups, integral composition checks and rational elimination. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+      "assumptions": "Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. The two multiplicity tables use the graded Cartan comparison for the normalized isospectral commuting variety. Bounds also use Hodge cohomology, BGG and equivariant symplectic Lefschetz."
     },
     {
       "id": "c4-principal",
@@ -8153,8 +8231,8 @@
       "invariant_dimension_lower_bound": 6561,
       "nontrivial_dimension_lower_bound": 18063,
       "dimension_lower_bound": 24624,
-      "local_verification": "All 153 cell totals are exact. The principal block contains 6,561 trivial summands, 417 copies of L(ω₂) of dimension 27 and 162 copies of L(ω₄) of dimension 42. The adjoint does not occur. The last 25 cells contribute 266 invariant dimensions.",
-      "assumptions": "The fourth simple root is long. The quantum interpretation assumes odd root order ℓ > 8 and the standard principal-block Springer and Hochschild comparisons. The calculation uses the graded comparison with the normalized isospectral fiber, including the parabolic trace for minimal parabolics. The BGG checks use negative Hochschild vanishing and equivariant symplectic Lefschetz."
+      "local_verification": "All 153 cell totals are exact. The principal block contains 6,561 trivial summands, 417 copies of L(\u03c9\u2082) of dimension 27 and 162 copies of L(\u03c9\u2084) of dimension 42. The adjoint does not occur. The last 25 cells contribute 266 invariant dimensions.",
+      "assumptions": "The fourth simple root is long. The quantum interpretation assumes odd root order \u2113 > 8 and the standard principal-block Springer and Hochschild comparisons. The calculation uses the graded comparison with the normalized isospectral fiber, including the parabolic trace for minimal parabolics. The BGG checks use negative Hochschild vanishing and equivariant symplectic Lefschetz."
     },
     {
       "id": "d4-principal",

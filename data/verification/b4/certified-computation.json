@@ -55,9 +55,9 @@
     4,
     1
   ],
-  "known_cells": 111,
+  "known_cells": 153,
   "total_cells": 153,
-  "known_dimension_subtotal": 12189,
+  "known_dimension_subtotal": 13122,
   "table": [
     [
       1
@@ -82,70 +82,70 @@
       20,
       10,
       4,
-      null
+      1
     ],
     [
       32,
       34,
       20,
       10,
-      null,
-      null
+      4,
+      1
     ],
     [
       39,
       52,
       35,
       20,
-      null,
-      null,
-      null
+      10,
+      4,
+      1
     ],
     [
       44,
       82,
       56,
       35,
-      null,
-      null,
-      null,
-      null
+      20,
+      10,
+      4,
+      1
     ],
     [
       46,
       128,
       91,
       56,
-      null,
-      null,
-      null,
-      null,
-      null
+      35,
+      20,
+      10,
+      4,
+      1
     ],
     [
       44,
       184,
       180,
       101,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      56,
+      35,
+      20,
+      10,
+      4,
+      1
     ],
     [
       39,
       212,
       326,
       220,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      101,
+      56,
+      35,
+      20,
+      10,
+      4,
+      1
     ],
     [
       32,
@@ -153,13 +153,13 @@
       532,
       416,
       220,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      101,
+      56,
+      35,
+      20,
+      10,
+      4,
+      1
     ],
     [
       24,
@@ -168,13 +168,13 @@
       692,
       446,
       220,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      101,
+      56,
+      35,
+      20,
+      10,
+      4,
+      1
     ],
     [
       16,
@@ -6591,7 +6591,7 @@
   "invariant_dimension_lower_bound": 6561,
   "nontrivial_dimension_lower_bound": 6561,
   "dimension_lower_bound": 13122,
-  "scope": "Hodge edges, low-degree certificates and higher BGG ranks over Q. Bounds use Lefschetz injection and reflection. A null cell has unknown total dimension.",
+  "scope": "All entries determined by Hodge edges, the diagonal theorem, BGG ranks, equivariant Lefschetz and the graded Cartan comparison.",
   "differential_certificate": "differential-certificate.json",
   "exact_interior_cells": [
     {
@@ -7550,8 +7550,513 @@
           "dimension": 9
         }
       ]
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "column": 4,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "dimension": 10,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 10
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "dimension": 20,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 4,
+      "dimension": 35,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 35
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 4,
+      "dimension": 56,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 56
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "column": 4,
+      "dimension": 101,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 83
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 9,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "column": 5,
+      "dimension": 56,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 56
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "column": 5,
+      "dimension": 101,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 83
+        },
+        {
+          "weight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dimension": 9,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "column": 6,
+      "dimension": 35,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 35
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 6,
+      "dimension": 20,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 20
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 7,
+      "dimension": 10,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 10
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 7,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimension": 1,
+          "multiplicity": 4
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "column": 5,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "column": 7,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 8,
+      "dimension": 1,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 1,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "column": 5,
+      "dimension": 35,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 35,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "dimension": 20,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 20,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "column": 6,
+      "dimension": 10,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 10,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "dimension": 10,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 10,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "dimension": 1
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "dimension": 4,
+      "constituents": [
+        {
+          "weight": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "dimension": 1
+        }
+      ]
     }
   ],
   "incoming_rank_certificate": "incoming-ranks.json",
-  "higher_certificate": "higher-bgg.json"
+  "diagonal_theorem": "Lachowska-Qi II, Theorem 3.6",
+  "lefschetz_sources": [
+    {
+      "source": [
+        10,
+        6
+      ],
+      "positions": [
+        [
+          9,
+          5
+        ],
+        [
+          11,
+          7
+        ]
+      ]
+    },
+    {
+      "source": [
+        9,
+        6
+      ],
+      "positions": [
+        [
+          8,
+          5
+        ],
+        [
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "source": [
+        9,
+        7
+      ],
+      "positions": [
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          11,
+          9
+        ]
+      ]
+    },
+    {
+      "source": [
+        8,
+        7
+      ],
+      "positions": [
+        [
+          7,
+          6
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          11,
+          10
+        ]
+      ]
+    }
+  ],
+  "exterior_power_vanishing": [
+    3,
+    4
+  ],
+  "cartan_certificate": "cartan-multiplicities.json",
+  "additional_certificate": "additional-bgg.json",
+  "invariant_dimension": 6561,
+  "vector_multiplicity": 625,
+  "adjoint_multiplicity": 26,
+  "traceless_symmetric_square_multiplicity": 0,
+  "higher_certificate": "higher-bgg.json",
+  "dimension": 13122
 }

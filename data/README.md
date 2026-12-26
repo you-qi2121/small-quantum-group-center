@@ -41,7 +41,7 @@ Under odd root order ell > m and gcd(ell,m) = 1, every block center of u_q(sl_m)
 
 ## B4 partial record
 
-The B₄ principal block has 111 exact cells out of 153, including the first three interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions. The [combined computation](verification/b4/certified-computation.json) records the exact-cell subtotal of 12,189. The catalog representation list covers these exact cells. The field `propagated_multiplicity_bounds` covers both known and unresolved cells. The [higher BGG data](verification/b4/higher-bgg.json) record the ranks and multiplicities for every candidate weight in each of the 37 calculations.
+All 153 entries of the B₄ principal block are determined under the graded Cartan comparison. Its dimension is 13,122, with 6,561 trivial summands, 625 copies of the 9-dimensional vector representation and 26 copies of the 36-dimensional adjoint. See the [two Cartan multiplicity tables](verification/b4/cartan.md). The [combined computation](verification/b4/certified-computation.json) records the full dimension of 13,122. The catalog representation list covers these exact cells. The field `propagated_multiplicity_bounds` now gives all nonzero multiplicities. The [higher BGG data](verification/b4/higher-bgg.json) record the ranks and multiplicities for every candidate weight in each of the 37 earlier calculations. The [additional ranks](verification/b4/additional-bgg.json) complement the [two full tables](verification/b4/cartan-multiplicities.json) in columns four through seven.
 
 ## D₄ singular blocks
 

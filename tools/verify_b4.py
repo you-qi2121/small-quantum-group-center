@@ -323,6 +323,8 @@ def compute():
             if mult and (r,k)==(a,c):
                 assert w in entries
     result['incoming_rank_certificate'] = incoming_file.name
+    from b4_extension import include
+    include(result,profiles,lower)
     # Compare every available exact multiplicity with propagated bounds.
     for a,row in enumerate(result['table']):
         for c,value in enumerate(row):
@@ -345,7 +347,10 @@ def compute():
     result.update(known_cells=len(known),known_dimension_subtotal=sum(known),
                   invariant_dimension_lower_bound=inv,nontrivial_dimension_lower_bound=nontriv,
                   dimension_lower_bound=inv+nontriv,higher_certificate=FILE.name)
-    result['scope'] = 'Hodge edges, low-degree certificates and higher BGG ranks over Q. Bounds use Lefschetz injection and reflection. A null cell has unknown total dimension.'
+    assert len(known)==153 and sum(known)==inv+nontriv==13122
+    assert inv==6561 and nontriv==6561
+    result['dimension']=sum(known)
+    result['scope']='All entries determined by Hodge edges, the diagonal theorem, BGG ranks, equivariant Lefschetz and the graded Cartan comparison.'
     return result
 
 def catalog_record(result):
@@ -364,8 +369,8 @@ def catalog_record(result):
                 nontrivial.append(dict(row=r,column=k,constituents=cell['constituents']))
     nontrivial.sort(key=lambda x:(x['row'],x['column']))
     return {'id':'b4-principal','lie_type':'B4','m':None,'block':'Principal','parabolic_subset':[],
-            'dimension':None,'invariant_dimension':None,'g_action':'Nontrivial',
-            'status':'Partial computation','source':'Hodge–Lefschetz, BGG chain bounds and certified differential ranks',
+            'dimension':result['dimension'],'invariant_dimension':result['invariant_dimension'],'g_action':'Nontrivial',
+            'status':'Completed computation','source':'Hodge–Lefschetz, BGG ranks and graded Cartan comparison',
             'source_url':'https://github.com/you-qi2121/small-quantum-group-center/blob/main/data/verification/b4/README.md',
             'table':result['table'],'representations':[
                 dict(highest_weight_latex=labels[w],multiplicity=m,dimension=dimension(w))
@@ -375,8 +380,8 @@ def catalog_record(result):
             'invariant_dimension_lower_bound':result['invariant_dimension_lower_bound'],
             'nontrivial_dimension_lower_bound':result['nontrivial_dimension_lower_bound'],
             'dimension_lower_bound':result['dimension_lower_bound'],
-            'local_verification':f"{result['known_cells']} exact cells. The first three interior columns are complete. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial summands in column three first occur at (9,3), with two copies of the vector representation. The larger calculations use the successive B₃ and B₂ Levi subgroups, integral composition checks and rational elimination. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
-            'assumptions':'Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. Bounds use Hodge cohomology, the BGG resolution and G-equivariant symplectic Lefschetz; no conjectural affine Springer dimension is used.'}
+            'local_verification':f"{result['known_cells']} exact cells. All entries are determined under the stated comparisons. The Cartan calculation gives all trivial and vector multiplicities. Incoming ranks are available for all 64 interior positions up to reflection. The nontrivial summands in column three first occur at (9,3), with two copies of the vector representation. The larger calculations use the successive B₃ and B₂ Levi subgroups, integral composition checks and rational elimination. At (i,j)=(12,14) there are 54 trivial and three vector copies.",
+            'assumptions':'Odd root order ell > 8, with the standard Springer/Hochschild comparison. Alpha_4 is short. The two multiplicity tables use the graded Cartan comparison for the normalized isospectral commuting variety. Bounds also use Hodge cohomology, BGG and equivariant symplectic Lefschetz.'}
 
 def verify():
     assert json.loads(INITIAL_RECEIPT.read_text(encoding='utf-8')) == compute_initial()
@@ -386,11 +391,17 @@ def verify():
     verify_incoming()
     from b4_bgg import verify as verify_higher
     verify_higher()
+    import os
+    # In the publication workflow the additional replays run separately.
+    if not (sys.platform=='linux' and os.environ.get('GITHUB_ACTIONS')=='true'
+            and os.environ.get('B4_EXTENSION_JOB')=='separate'):
+        from b4_extension import verify as verify_extension
+        verify_extension()
     result = compute()
     assert json.loads(RECEIPT.read_text(encoding='utf-8')) == result
     catalog = json.loads((ROOT/'data/centers.json').read_text(encoding='utf-8'))
     assert next(r for r in catalog['records'] if r['id']=='b4-principal') == catalog_record(result)
-    print(f"PASS B4: {result['known_cells']}/153 exact cells; invariant dimension >= {result['invariant_dimension_lower_bound']}; nontrivial dimension >= {result['nontrivial_dimension_lower_bound']}; full dimension >= {result['dimension_lower_bound']}.")
+    print(f"PASS B4: {result['known_cells']}/153 exact cells; invariant dimension = {result['invariant_dimension']}; nontrivial dimension = {result['nontrivial_dimension_lower_bound']}; full dimension = {result['dimension_lower_bound']}.")
     return result
 
 if __name__ == '__main__':

@@ -54,7 +54,7 @@ def main():
         'source_commit': sha,
         'catalog_sha256': hashlib.sha256((ROOT / 'data/centers.json').read_bytes()).hexdigest(),
         'consistency_checks': 'passed',
-        'b4_initial_computation': 'passed: 111 exact cells, all incoming rank profiles checked, low-degree modular ranks and higher BGG rational ranks replayed, integral compositions checked',
+        'b4_initial_computation': 'passed: 153 exact cells, Cartan tables, adjoint bound and exterior powers, all incoming rank profiles checked, rational BGG replays with integral composition checks and modular rank certificates at four midpoints',
         'c4_principal': 'passed: 354 BGG weight complexes, Cartan tables, wall and Weyl sign tests, and all 153 totals under the stated comparisons.',
         'c3_singular': 'passed: all seven singular tables and independent comparison with both published C3 tables',
         'd4_singular': 'passed: all 15 standard singular subsets, triality, Hodge edges, integral compositions and rational BGG ranks',

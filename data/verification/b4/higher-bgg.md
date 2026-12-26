@@ -1,6 +1,6 @@
 # Higher BGG calculations for the B₄ principal block
 
-The B₄ principal block has 111 exact cells out of 153, including the first three interior columns. The full center has dimension at least 13,122, with at least 6,561 invariant and 6,561 nontrivial dimensions. The exact entries sum to 12,189.
+All 153 entries of the B₄ principal block are determined under the graded Cartan comparison. Its dimension is 13,122, with 6,561 trivial summands, 625 copies of the 9-dimensional vector representation and 26 copies of the 36-dimensional adjoint. See the [two Cartan multiplicity tables](cartan.md). The [additional calculations](README.md#columns-four-and-five) extend the 37 calculations below.
 
 ## Multiplicities
 
@@ -340,9 +340,8 @@ canonical residue in each group.
 Apply Lefschetz injection and reflection to each computed multiplicity, taking the maximum
 for each cell and highest weight before summing. This gives at least 6,561 trivial copies,
 625 vector copies and 26 adjoint copies, hence at least 13,122 dimensions.
-In particular, $625\cdot 9+26\cdot 36=6561=9^4$. The invariant and
-nontrivial lower bounds coincide. This arithmetic equality alone gives
-no upper bound.
+In particular, $625\cdot 9+26\cdot 36=6561=9^4$. The Cartan computation now gives equality for the invariant part.
+The nontrivial dimension remains a lower bound.
 
 The increase in the full bound from 13,098 to 13,122 comes from
 three Lefschetz strings. At (9,3), the increase from 82 to 83 adds
@@ -354,4 +353,4 @@ verifier checks these bounds against the known entries and keeps
 unresolved total dimensions null.
 
 The ten entries obtained from (4,3) through (8,3) and their reflections
-attain the previously propagated bounds. The other 42 totals remain open.
+attain the previously propagated bounds. The subsequent [fourth- and fifth-column calculations](README.md#columns-four-and-five) and the [midpoint calculations](cartan.md#diagonal-and-midpoint-calculations) complete the table.

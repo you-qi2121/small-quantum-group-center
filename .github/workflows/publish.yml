@@ -14,6 +14,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  b4_extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify both B4 multiplicity tables and all additional BGG matrices
+        run: python tools/b4_extension.py
+
   third_column:
     runs-on: ubuntu-latest
     timeout-minutes: 330
@@ -40,9 +51,10 @@ jobs:
       - name: Install verification dependencies
         run: python -m pip install -r requirements.txt
       - name: Rebuild exports, website and packages; verify before publishing
-        # The three independent replays above must also pass before deployment.
+        # The independent replays above must also pass before deployment.
         env:
           B4_PARALLEL_ROWS: '6,7,8'
+          B4_EXTENSION_JOB: 'separate'
         run: python tools/sync_site.py --check-certificates
       - name: Upload validated website
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -52,7 +64,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, third_column]
+    needs: [build, third_column, b4_extension]
     runs-on: ubuntu-latest
     permissions:
       pages: write

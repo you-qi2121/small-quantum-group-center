@@ -5,6 +5,7 @@ from rank_four_bgg import resolution
 import verify_b4 as b
 import b4_differentials as d
 import b4_filtered as filtered
+from b4_factor_action import separated
 
 # Index elements by w(2 rho). Record a reduced word in application order.
 def reflect(i, x):
@@ -15,16 +16,23 @@ def reflect(i, x):
         y[i], y[i+1] = y[i+1], y[i]
     return tuple(y)
 
-_resolution = resolution(b, d, reflect, compile_action=filtered.compile_action)
+def compile_separated(_):
+    # Use local factor caches per differential. Other types keep their own action.
+    return filtered.compile_action(separated(d))
+
+
+_resolution = resolution(b, d, reflect, compile_action=compile_separated)
 
 def certify(row,col,weight,ch):
     if weight==b.ZERO and col==3 and 4<=row<=8:
-        return filtered.certify(_resolution,d,row,col,weight,ch,nested=True)
+        from b4_sparse import accelerated
+        return filtered.certify(accelerated(_resolution),d,row,col,weight,ch,nested=True)
     invariant = {(5,2),(6,2),(7,2),(8,2),(9,2),(9,3),(10,3),(11,3),(12,3),(11,4),(12,4)}
     vector = {(a,3) for a in range(4,9)} | {(11,4)}
     if ((weight==b.ZERO and (row,col) in invariant) or
             (weight==b.VECTOR and (row,col) in vector)):
-        return filtered.certify(_resolution,d,row,col,weight,ch)
+        from b4_sparse import accelerated
+        return filtered.certify(accelerated(_resolution),d,row,col,weight,ch)
     adaptive = col>=3
     sample = 1 if col==2 and row==4 and weight==b.ZERO else None
     return _resolution.certify(row,col,weight,ch,adaptive,sample)
